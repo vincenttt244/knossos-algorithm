@@ -14,7 +14,7 @@ and Italian.**
 > (a) corroborated, (b) compatible but not proven, (c) not supported
 > stay visible where they matter.
 
-- Version: `0.1.0a1` (alpha prepared for TestPyPI; not uploaded yet)
+- Version: `0.1.0` (first official release)
 - Author: Vincenzo
 - Repository: https://github.com/vincenttt244/knossos-algorithm
 - Website / deployment: not published yet.
@@ -349,7 +349,7 @@ interattivi, in inglese e in italiano.**
 > valutazione (a) corroborato, (b) compatibile ma non provato,
 > (c) non supportato restano visibili dove contano.
 
-- Versione: `0.1.0a1` (alpha preparata per TestPyPI; non ancora caricata)
+- Versione: `0.1.0` (prima release ufficiale)
 - Autore: Vincenzo
 - Repository: https://github.com/vincenttt244/knossos-algorithm
 - Sito / deploy: non ancora pubblicato.

@@ -1,0 +1,72 @@
+# Pubblicazione ufficiale su PyPI tramite Trusted Publishing (OIDC).
+#
+# Nessun token o password: GitHub dimostra a PyPI di essere la
+# repository vincenttt244/knossos-algorithm e questo workflow
+# (publish-pypi.yml), come da registrare da Vincenzo in
+# PyPI &gt; Publishing (pending publisher knossos-algorithm,
+# environment: pypi).
+#
+# Avvio SOLO manuale (workflow_dispatch): nessun push pubblica nulla.
+# La versione caricata e' quella dichiarata in pyproject.toml
+# (0.1.0, prima versione ufficiale decisa da Vincenzo il 2026-12-16).
+# PyPI non accetta due volte la stessa versione: per una nuova
+# pubblicazione serve prima aumentare la versione.
+name: publish-pypi
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  PYTHONUTF8: "1"
+  PIP_DISABLE_PIP_VERSION_CHECK: "1"
+  PIP_NO_INPUT: "1"
+
+jobs:
+  build:
+    name: Costruisci wheel e sdist
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: pyproject.toml
+      - name: Costruisci e controlla il pacchetto
+        run: |
+          python -m pip install build twine
+          python -m build
+          python -m twine check dist/*
+          ls -l dist/
+      - uses: actions/upload-artifact@v7
+        with:
+          name: knossos-algorithm-pypi-dist
+          path: dist/
+          if-no-files-found: error
+          compression-level: 0
+          retention-days: 7
+
+  publish-pypi:
+    name: Pubblica su PyPI (Trusted Publishing)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment: pypi
+    permissions:
+      # Richiesto da Trusted Publishing: GitHub emette un token OIDC
+      # temporaneo che PyPI verifica. Nessun segreto da conservare.
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v7
+        with:
+          name: knossos-algorithm-pypi-dist
+          path: dist/
+      - name: Carica su PyPI
+        uses: pypa/gh-action-pypi-publish@release/v1

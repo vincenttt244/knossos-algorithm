@@ -6,7 +6,7 @@ authors:
   - name: Vincenzo
     # Full name, ORCID and affiliation to be completed by the author
     # before the first archived release; not invented here.
-version: 0.1.0a1
+version: 0.1.0
 repository-code: "https://github.com/vincenttt244/knossos-algorithm"
 license: MIT
 keywords:

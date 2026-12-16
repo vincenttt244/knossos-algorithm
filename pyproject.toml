@@ -4,9 +4,8 @@ build-backend = "hatchling.build"
 
 [project]
 name = "knossos-algorithm"
-# 0.1.0a1: alpha preparata per TestPyPI (2026-12-13), non ancora caricata.
-# La versione 0.1.0 resta riservata alla prima release pubblica decisa da Vincenzo.
-version = "0.1.0a1"
+# 0.1.0: prima release ufficiale decisa da Vincenzo il 2026-12-16.
+version = "0.1.0"
 description = "Research platform for Linear A: explore 1,712 Bronze Age Cretan tablets, check totals, compare signs, goods and editions, and test hypotheses on real data, with certain data, calculations and hypotheses kept separate."
 readme = "README.md"
 # Minimo 3.10 (verificato 2026-12-11 su 3.10/3.11/3.12 reali, vedi marker

@@ -1092,14 +1092,15 @@ def main() -> int:
                       "knossos_cli.py", "main.py",
                       "notebooks/knossos_algorithm_en.ipynb",
                       "notebooks/knossos_algorithm_it.ipynb"]
-    check("Documenti bugfix: STRATEGY corrente con Vercel escluso; CITATION dichiara API 40 percorsi; versione 0.1.0a1 coerente in 8 file",
+    check("Documenti bugfix: STRATEGY corrente con Vercel escluso; CITATION dichiara API 40 percorsi; versione 0.1.0 coerente in 8 file",
           "Aggiornato: 2026-12-14" in _strategy
           and "Vercel è escluso proprio" in _strategy
           and "94,0/100" in _strategy
           and "FastAPI API with 40 routes" in _citation
           and "38 routes" not in _citation
-          and all("0.1.0a1" in (BASE / _f).read_text(encoding="utf-8")
-                  for _f in _version_files), "")
+          and all("0.1.0" in _v and "0.1.0a1" not in _v
+                  for _v in ((BASE / _f).read_text(encoding="utf-8")
+                             for _f in _version_files)), "")
 
     print("== 5. UI statica ==")
     html = (BASE / "static" / "index.html").read_text(encoding="utf-8")

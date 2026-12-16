@@ -39,7 +39,7 @@ from datetime import date
 from pathlib import Path
 from typing import Optional
 
-__version__ = "0.1.0a1"
+__version__ = "0.1.0"
 
 EXPECTED = {"tavolette": 1712, "unita": 7984, "token": 11025, "siti": 62}
 PROVENANCE_LINE = ("Provenienza: lineara.xyz / LinearAInscriptions.js "

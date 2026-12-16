@@ -689,7 +689,7 @@ def create_app(db_path: str = DB_PATH):
     from fastapi.staticfiles import StaticFiles
 
     S = State(db_path)
-    app = FastAPI(title="Piattaforma epigrafica Lineare A", version="0.1.0a1",
+    app = FastAPI(title="Piattaforma epigrafica Lineare A", version="0.1.0",
                   description="Esplora e verifica ipotesi su 1.712 tavolette in Lineare A: motore deterministico a regole (nessun LLM). Dati, calcoli e ipotesi separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata.")
 
     def guard(fn, *a, **kw):
