@@ -56,6 +56,7 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    environment: testpypi
     permissions:
       # Richiesto da Trusted Publishing: GitHub emette un token OIDC
       # temporaneo che TestPyPI verifica. Nessun segreto da conservare.
