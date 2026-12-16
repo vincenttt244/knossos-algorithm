@@ -1,0 +1,118 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "knossos-algorithm"
+# 0.1.0a1: alpha preparata per TestPyPI (2026-12-13), non ancora caricata.
+# La versione 0.1.0 resta riservata alla prima release pubblica decisa da Vincenzo.
+version = "0.1.0a1"
+description = "Research platform for Linear A: explore 1,712 Bronze Age Cretan tablets, check totals, compare signs, goods and editions, and test hypotheses on real data, with certain data, calculations and hypotheses kept separate."
+readme = "README.md"
+# Minimo 3.10 (verificato 2026-12-11 su 3.10/3.11/3.12 reali, vedi marker
+# sotto). Il core algoritmi gira anche su 3.9 (solo libreria standard,
+# self-test verificati), ma 3.9 e' fuori supporto da ottobre 2025 e lo
+# stack web pinnato richiederebbe versioni vecchie: non dichiarato.
+requires-python = ">=3.10,<3.13"
+license = { text = "MIT" }
+authors = [
+    { name = "Vincenzo" },
+]
+keywords = ["linear-a", "minoan", "crete", "epigraphy", "digital-humanities",
+            "computational-epigraphy", "bronze-age", "undeciphered-script", "fastapi"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Scientific/Engineering",
+]
+# Versioni pinnate. Su 3.12 identiche a requirements.txt (testate
+# 2026-12-11). Marker perche' le ultime release richiedono Python piu'
+# recente del minimo dichiarato (metadati PyPI verificati 2026-12-11):
+# fastapi 0.166/uvicorn 0.56 richiedono >=3.11, networkx 3.7 >=3.12,
+# httpx 0.29 >=3.10. Per 3.10: ultime release compatibili della stessa
+# linea (fastapi 0.162.5, uvicorn 0.54.0, networkx 3.4.2); per 3.11
+# networkx 3.6.1. Ogni combinazione va riverificata a ogni aggiornamento
+# dei pin: vedi .github/workflows/check.yml (matrice 3.10/3.11/3.12).
+dependencies = [
+    "fastapi==0.166.0; python_version >= '3.11'",
+    "fastapi==0.162.5; python_version == '3.10'",
+    "uvicorn==0.56.0; python_version >= '3.11'",
+    "uvicorn==0.54.0; python_version == '3.10'",
+    "httpx==0.29.0",
+    "beautifulsoup4==4.15.0",
+    "networkx==3.7; python_version >= '3.12'",
+    "networkx==3.6.1; python_version == '3.11'",
+    "networkx==3.4.2; python_version == '3.10'",
+]
+
+[project.optional-dependencies]
+notebook = ["ipython>=8"]
+
+[project.scripts]
+knossos = "knossos_cli:main"
+
+# Layout piatto storico del progetto: moduli alla radice + package algorithms/.
+# Il wheel contiene SOLO codice runtime e dati runtime propri.
+# Esclusi di proposito: corpus di terzi (snapshot LinearAInscriptions.js,
+# SigLA, DAMOS, JSON kaphtor, Younger, cross_corpus dati), archivio ml/
+# (esperimenti, report, grafici, modelli), corpus.db, documentazione interna.
+# Il corpus si reperisce con `knossos init` da lineara.xyz (provenienza
+# dichiarata) o da file locale. Eccezione runtime: ml/sign_type_nb.json,
+# pesi del classificatore tipo-segno caricati da algorithms/ml_signtype.py.
+# Eccezione derivata: cross_corpus_2026-12-10/alignment.json, solo esiti
+# aggregati e liste di divergenze, nessun testo di terzi, serve allo
+# strumento 18 confronto edizioni nel pacchetto installato.
+[tool.hatch.build.targets.wheel]
+packages = ["algorithms"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"knossos_cli.py" = "knossos_cli.py"
+"tablet_3d.py" = "tablet_3d.py"
+"rich_output.py" = "rich_output.py"
+"context_hypotheses.py" = "context_hypotheses.py"
+"smart_query.py" = "smart_query.py"
+"main.py" = "main.py"
+"database.py" = "database.py"
+"tokenizer.py" = "tokenizer.py"
+"corpus_tools.py" = "corpus_tools.py"
+"corpus_parser.py" = "corpus_parser.py"
+"analyzer.py" = "analyzer.py"
+"advanced_algorithms.py" = "advanced_algorithms.py"
+"scraper.py" = "scraper.py"
+"signs_db.json" = "signs_db.json"
+"academic_sources.json" = "academic_sources.json"
+"minoan_imprint.json" = "minoan_imprint.json"
+"static/index.html" = "static/index.html"
+"LICENSING.md" = "LICENSING.md"
+"ml/sign_type_nb.json" = "ml/sign_type_nb.json"
+"cross_corpus_2026-12-10/alignment.json" = "cross_corpus_2026-12-10/alignment.json"
+
+# La sdist deve poter ricostruire il wheel: stessi file sorgente, niente altro.
+[tool.hatch.build.targets.sdist]
+packages = ["algorithms"]
+
+[tool.hatch.build.targets.sdist.force-include]
+"knossos_cli.py" = "knossos_cli.py"
+"tablet_3d.py" = "tablet_3d.py"
+"rich_output.py" = "rich_output.py"
+"context_hypotheses.py" = "context_hypotheses.py"
+"smart_query.py" = "smart_query.py"
+"main.py" = "main.py"
+"database.py" = "database.py"
+"tokenizer.py" = "tokenizer.py"
+"corpus_tools.py" = "corpus_tools.py"
+"corpus_parser.py" = "corpus_parser.py"
+"analyzer.py" = "analyzer.py"
+"advanced_algorithms.py" = "advanced_algorithms.py"
+"scraper.py" = "scraper.py"
+"signs_db.json" = "signs_db.json"
+"academic_sources.json" = "academic_sources.json"
+"minoan_imprint.json" = "minoan_imprint.json"
+"static/index.html" = "static/index.html"
+"LICENSING.md" = "LICENSING.md"
+"ml/sign_type_nb.json" = "ml/sign_type_nb.json"
+"cross_corpus_2026-12-10/alignment.json" = "cross_corpus_2026-12-10/alignment.json"

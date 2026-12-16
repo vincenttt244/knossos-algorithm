@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "Knossos Algorithm — Linear A"
+message: "If you use this software, cite it as below. Cite the corpus separately: lineara.xyz by Robert Hogan (GORILA transcriptions by Godart and Olivier, via G. Douros). Repository: https://github.com/vincenttt244/knossos-algorithm. The Zenodo DOI is not published yet; no DOI is claimed."
+type: software
+authors:
+  - name: Vincenzo
+    # Full name, ORCID and affiliation to be completed by the author
+    # before the first archived release; not invented here.
+version: 0.1.0a1
+repository-code: "https://github.com/vincenttt244/knossos-algorithm"
+license: MIT
+keywords:
+  - Linear A
+  - Lineare A
+  - epigraphy
+  - Digital Humanities
+  - computational epigraphy
+  - Minoan Crete
+  - Bronze Age
+  - undeciphered script
+  - research software
+abstract: "Research platform for Linear A: explore the tablets of Bronze Age Crete, check administrative totals, compare signs, words, goods and editions, and test hypotheses on 1,712 real tablets (7,984 units, 11,025 tokens, 62 sites); 21 tools numbered 1-22 (no. 14 removed, never reused), including similar expressions even when damaged as candidates to check, context hypotheses for symbols at level (b), and a careful small-site sign view, 55 verified academic sources, bilingual IT/EN interface with interactive example tablets, FastAPI API with 40 routes, command and notebooks as the main use. Certain data, deterministic calculations and hypotheses are always kept separate and labelled. Small print: Linear A remains undeciphered and no invented translation is offered. Code MIT, documentation CC BY 4.0; corpus not licensed by this project, to be cited separately."

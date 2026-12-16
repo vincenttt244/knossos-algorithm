@@ -1,0 +1,3254 @@
+{
+  "meta": {
+    "version": "minimal-verified-2026-12-09+corazza2021",
+    "source": "Unicode 15 / Python unicodedata + HT1 README (mwenge/lineara.xyz) + corpus lineara.xyz (LinearAInscriptions.js, 2026-12-09) + Corazza et al. 2021, JAS 125, 105214",
+    "method": "sign_id dal nome Unicode; translit solo se sillaba LB con stesso numero Bennett esiste; pa3 da HT1; logogrammi VIR/VIN/GRA/OLIV/OLE verificati da Unicode NamesList + corpus lineara.xyz (conteggi in note); FIC=AB122 corretto in OLIV=AB122 (FIC non occorre mai nel corpus)",
+    "coverage": "341 segni Linear A con nome Unicode + 2 divisori + 29 interi egei; translitterazioni sillabiche solo dove LB omografa esiste; segni senza equivalente LB restano senza translit (*NNN)",
+    "limitations": "DB minimo, non il signs_db.json originale di Claude. I significati dei logogrammi sono glosse convenzionali latine da Lineare B, non parole minoiche decifrate. Legature singole non classificate come tali.",
+    "fractions": "In SignDB solo i valori di consenso: J=1/2, E=1/4, F=1/8, JE=3/4 (combinazione J+E). B/D/K/L* sono proposta Corazza 2021 (non consenso), H/A tentativi: valorizzati solo in advanced_algorithms.FRACTION_TABLE"
+  },
+  "linear_a_signs": {
+    "10600": {
+      "glyph": "𐘀",
+      "sign_id": "AB001",
+      "unicode_name": "LINEAR A SIGN AB001",
+      "codepoint": "U+10600",
+      "category": "syllabogram",
+      "translit": "da",
+      "lb": {
+        "glyph": "𐀅",
+        "value": "da",
+        "bnum": "B001"
+      }
+    },
+    "10601": {
+      "glyph": "𐘁",
+      "sign_id": "AB002",
+      "unicode_name": "LINEAR A SIGN AB002",
+      "codepoint": "U+10601",
+      "category": "syllabogram",
+      "translit": "ro",
+      "lb": {
+        "glyph": "𐀫",
+        "value": "ro",
+        "bnum": "B002"
+      }
+    },
+    "10602": {
+      "glyph": "𐘂",
+      "sign_id": "AB003",
+      "unicode_name": "LINEAR A SIGN AB003",
+      "codepoint": "U+10602",
+      "category": "syllabogram",
+      "translit": "pa",
+      "lb": {
+        "glyph": "𐀞",
+        "value": "pa",
+        "bnum": "B003"
+      }
+    },
+    "10603": {
+      "glyph": "𐘃",
+      "sign_id": "AB004",
+      "unicode_name": "LINEAR A SIGN AB004",
+      "codepoint": "U+10603",
+      "category": "syllabogram",
+      "translit": "te",
+      "lb": {
+        "glyph": "𐀳",
+        "value": "te",
+        "bnum": "B004"
+      }
+    },
+    "10604": {
+      "glyph": "𐘄",
+      "sign_id": "AB005",
+      "unicode_name": "LINEAR A SIGN AB005",
+      "codepoint": "U+10604",
+      "category": "syllabogram",
+      "translit": "to",
+      "lb": {
+        "glyph": "𐀵",
+        "value": "to",
+        "bnum": "B005"
+      }
+    },
+    "10605": {
+      "glyph": "𐘅",
+      "sign_id": "AB006",
+      "unicode_name": "LINEAR A SIGN AB006",
+      "codepoint": "U+10605",
+      "category": "syllabogram",
+      "translit": "na",
+      "lb": {
+        "glyph": "𐀙",
+        "value": "na",
+        "bnum": "B006"
+      }
+    },
+    "10606": {
+      "glyph": "𐘆",
+      "sign_id": "AB007",
+      "unicode_name": "LINEAR A SIGN AB007",
+      "codepoint": "U+10606",
+      "category": "syllabogram",
+      "translit": "di",
+      "lb": {
+        "glyph": "𐀇",
+        "value": "di",
+        "bnum": "B007"
+      }
+    },
+    "10607": {
+      "glyph": "𐘇",
+      "sign_id": "AB008",
+      "unicode_name": "LINEAR A SIGN AB008",
+      "codepoint": "U+10607",
+      "category": "syllabogram",
+      "translit": "a",
+      "lb": {
+        "glyph": "𐀀",
+        "value": "a",
+        "bnum": "B008"
+      }
+    },
+    "10608": {
+      "glyph": "𐘈",
+      "sign_id": "AB009",
+      "unicode_name": "LINEAR A SIGN AB009",
+      "codepoint": "U+10608",
+      "category": "syllabogram",
+      "translit": "se",
+      "lb": {
+        "glyph": "𐀮",
+        "value": "se",
+        "bnum": "B009"
+      }
+    },
+    "10609": {
+      "glyph": "𐘉",
+      "sign_id": "AB010",
+      "unicode_name": "LINEAR A SIGN AB010",
+      "codepoint": "U+10609",
+      "category": "syllabogram",
+      "translit": "u",
+      "lb": {
+        "glyph": "𐀄",
+        "value": "u",
+        "bnum": "B010"
+      }
+    },
+    "1060A": {
+      "glyph": "𐘊",
+      "sign_id": "AB011",
+      "unicode_name": "LINEAR A SIGN AB011",
+      "codepoint": "U+1060A",
+      "category": "syllabogram",
+      "translit": "po",
+      "lb": {
+        "glyph": "𐀡",
+        "value": "po",
+        "bnum": "B011"
+      }
+    },
+    "1060B": {
+      "glyph": "𐘋",
+      "sign_id": "AB013",
+      "unicode_name": "LINEAR A SIGN AB013",
+      "codepoint": "U+1060B",
+      "category": "syllabogram",
+      "translit": "me",
+      "lb": {
+        "glyph": "𐀕",
+        "value": "me",
+        "bnum": "B013"
+      }
+    },
+    "1060C": {
+      "glyph": "𐘌",
+      "sign_id": "AB016",
+      "unicode_name": "LINEAR A SIGN AB016",
+      "codepoint": "U+1060C",
+      "category": "syllabogram",
+      "translit": "qa",
+      "lb": {
+        "glyph": "𐀣",
+        "value": "qa",
+        "bnum": "B016"
+      }
+    },
+    "1060D": {
+      "glyph": "𐘍",
+      "sign_id": "AB017",
+      "unicode_name": "LINEAR A SIGN AB017",
+      "codepoint": "U+1060D",
+      "category": "syllabogram",
+      "translit": "za",
+      "lb": {
+        "glyph": "𐀼",
+        "value": "za",
+        "bnum": "B017"
+      }
+    },
+    "1060E": {
+      "glyph": "𐘎",
+      "sign_id": "AB020",
+      "unicode_name": "LINEAR A SIGN AB020",
+      "codepoint": "U+1060E",
+      "category": "syllabogram",
+      "translit": "zo",
+      "lb": {
+        "glyph": "𐀿",
+        "value": "zo",
+        "bnum": "B020"
+      }
+    },
+    "1060F": {
+      "glyph": "𐘏",
+      "sign_id": "AB021",
+      "unicode_name": "LINEAR A SIGN AB021",
+      "codepoint": "U+1060F",
+      "category": "syllabogram",
+      "translit": "qi",
+      "lb": {
+        "glyph": "𐀥",
+        "value": "qi",
+        "bnum": "B021"
+      }
+    },
+    "10610": {
+      "glyph": "𐘐",
+      "sign_id": "AB021F",
+      "unicode_name": "LINEAR A SIGN AB021F",
+      "codepoint": "U+10610",
+      "category": "syllabogram",
+      "translit": "qi",
+      "lb": {
+        "glyph": "𐀥",
+        "value": "qi",
+        "bnum": "B021"
+      }
+    },
+    "10611": {
+      "glyph": "𐘑",
+      "sign_id": "AB021M",
+      "unicode_name": "LINEAR A SIGN AB021M",
+      "codepoint": "U+10611",
+      "category": "syllabogram",
+      "translit": "qi",
+      "lb": {
+        "glyph": "𐀥",
+        "value": "qi",
+        "bnum": "B021"
+      }
+    },
+    "10612": {
+      "glyph": "𐘒",
+      "sign_id": "AB022",
+      "unicode_name": "LINEAR A SIGN AB022",
+      "codepoint": "U+10612",
+      "category": "syllabogram"
+    },
+    "10613": {
+      "glyph": "𐘓",
+      "sign_id": "AB022F",
+      "unicode_name": "LINEAR A SIGN AB022F",
+      "codepoint": "U+10613",
+      "category": "syllabogram"
+    },
+    "10614": {
+      "glyph": "𐘔",
+      "sign_id": "AB022M",
+      "unicode_name": "LINEAR A SIGN AB022M",
+      "codepoint": "U+10614",
+      "category": "syllabogram"
+    },
+    "10615": {
+      "glyph": "𐘕",
+      "sign_id": "AB023",
+      "unicode_name": "LINEAR A SIGN AB023",
+      "codepoint": "U+10615",
+      "category": "syllabogram",
+      "translit": "mu",
+      "lb": {
+        "glyph": "𐀘",
+        "value": "mu",
+        "bnum": "B023"
+      }
+    },
+    "10616": {
+      "glyph": "𐘖",
+      "sign_id": "AB023M",
+      "unicode_name": "LINEAR A SIGN AB023M",
+      "codepoint": "U+10616",
+      "category": "syllabogram",
+      "translit": "mu",
+      "lb": {
+        "glyph": "𐀘",
+        "value": "mu",
+        "bnum": "B023"
+      }
+    },
+    "10617": {
+      "glyph": "𐘗",
+      "sign_id": "AB024",
+      "unicode_name": "LINEAR A SIGN AB024",
+      "codepoint": "U+10617",
+      "category": "syllabogram",
+      "translit": "ne",
+      "lb": {
+        "glyph": "𐀚",
+        "value": "ne",
+        "bnum": "B024"
+      }
+    },
+    "10618": {
+      "glyph": "𐘘",
+      "sign_id": "AB026",
+      "unicode_name": "LINEAR A SIGN AB026",
+      "codepoint": "U+10618",
+      "category": "syllabogram",
+      "translit": "ru",
+      "lb": {
+        "glyph": "𐀬",
+        "value": "ru",
+        "bnum": "B026"
+      }
+    },
+    "10619": {
+      "glyph": "𐘙",
+      "sign_id": "AB027",
+      "unicode_name": "LINEAR A SIGN AB027",
+      "codepoint": "U+10619",
+      "category": "syllabogram",
+      "translit": "re",
+      "lb": {
+        "glyph": "𐀩",
+        "value": "re",
+        "bnum": "B027"
+      }
+    },
+    "1061A": {
+      "glyph": "𐘚",
+      "sign_id": "AB028",
+      "unicode_name": "LINEAR A SIGN AB028",
+      "codepoint": "U+1061A",
+      "category": "syllabogram",
+      "translit": "i",
+      "lb": {
+        "glyph": "𐀂",
+        "value": "i",
+        "bnum": "B028"
+      }
+    },
+    "1061B": {
+      "glyph": "𐘛",
+      "sign_id": "A028B",
+      "unicode_name": "LINEAR A SIGN A028B",
+      "codepoint": "U+1061B",
+      "category": "syllabogram",
+      "translit": "i",
+      "lb": {
+        "glyph": "𐀂",
+        "value": "i",
+        "bnum": "B028"
+      }
+    },
+    "1061C": {
+      "glyph": "𐘜",
+      "sign_id": "AB029",
+      "unicode_name": "LINEAR A SIGN AB029",
+      "codepoint": "U+1061C",
+      "category": "syllabogram",
+      "translit": "pu2",
+      "lb": {
+        "glyph": "𐁆",
+        "value": "pu2",
+        "bnum": "B029"
+      }
+    },
+    "1061D": {
+      "glyph": "𐘝",
+      "sign_id": "AB030",
+      "unicode_name": "LINEAR A SIGN AB030",
+      "codepoint": "U+1061D",
+      "category": "syllabogram",
+      "translit": "ni",
+      "lb": {
+        "glyph": "𐀛",
+        "value": "ni",
+        "bnum": "B030"
+      }
+    },
+    "1061E": {
+      "glyph": "𐘞",
+      "sign_id": "AB031",
+      "unicode_name": "LINEAR A SIGN AB031",
+      "codepoint": "U+1061E",
+      "category": "syllabogram",
+      "translit": "sa",
+      "lb": {
+        "glyph": "𐀭",
+        "value": "sa",
+        "bnum": "B031"
+      }
+    },
+    "1061F": {
+      "glyph": "𐘟",
+      "sign_id": "AB034",
+      "unicode_name": "LINEAR A SIGN AB034",
+      "codepoint": "U+1061F",
+      "category": "syllabogram"
+    },
+    "10620": {
+      "glyph": "𐘠",
+      "sign_id": "AB037",
+      "unicode_name": "LINEAR A SIGN AB037",
+      "codepoint": "U+10620",
+      "category": "syllabogram",
+      "translit": "ti",
+      "lb": {
+        "glyph": "𐀴",
+        "value": "ti",
+        "bnum": "B037"
+      }
+    },
+    "10621": {
+      "glyph": "𐘡",
+      "sign_id": "AB038",
+      "unicode_name": "LINEAR A SIGN AB038",
+      "codepoint": "U+10621",
+      "category": "syllabogram",
+      "translit": "e",
+      "lb": {
+        "glyph": "𐀁",
+        "value": "e",
+        "bnum": "B038"
+      }
+    },
+    "10622": {
+      "glyph": "𐘢",
+      "sign_id": "AB039",
+      "unicode_name": "LINEAR A SIGN AB039",
+      "codepoint": "U+10622",
+      "category": "syllabogram",
+      "translit": "pi",
+      "lb": {
+        "glyph": "𐀠",
+        "value": "pi",
+        "bnum": "B039"
+      }
+    },
+    "10623": {
+      "glyph": "𐘣",
+      "sign_id": "AB040",
+      "unicode_name": "LINEAR A SIGN AB040",
+      "codepoint": "U+10623",
+      "category": "syllabogram",
+      "translit": "wi",
+      "lb": {
+        "glyph": "𐀹",
+        "value": "wi",
+        "bnum": "B040"
+      }
+    },
+    "10624": {
+      "glyph": "𐘤",
+      "sign_id": "AB041",
+      "unicode_name": "LINEAR A SIGN AB041",
+      "codepoint": "U+10624",
+      "category": "syllabogram",
+      "translit": "si",
+      "lb": {
+        "glyph": "𐀯",
+        "value": "si",
+        "bnum": "B041"
+      }
+    },
+    "10625": {
+      "glyph": "𐘥",
+      "sign_id": "AB044",
+      "unicode_name": "LINEAR A SIGN AB044",
+      "codepoint": "U+10625",
+      "category": "syllabogram",
+      "translit": "ke",
+      "lb": {
+        "glyph": "𐀐",
+        "value": "ke",
+        "bnum": "B044"
+      }
+    },
+    "10626": {
+      "glyph": "𐘦",
+      "sign_id": "AB045",
+      "unicode_name": "LINEAR A SIGN AB045",
+      "codepoint": "U+10626",
+      "category": "syllabogram",
+      "translit": "de",
+      "lb": {
+        "glyph": "𐀆",
+        "value": "de",
+        "bnum": "B045"
+      }
+    },
+    "10627": {
+      "glyph": "𐘧",
+      "sign_id": "AB046",
+      "unicode_name": "LINEAR A SIGN AB046",
+      "codepoint": "U+10627",
+      "category": "syllabogram",
+      "translit": "je",
+      "lb": {
+        "glyph": "𐀋",
+        "value": "je",
+        "bnum": "B046"
+      }
+    },
+    "10628": {
+      "glyph": "𐘨",
+      "sign_id": "AB047",
+      "unicode_name": "LINEAR A SIGN AB047",
+      "codepoint": "U+10628",
+      "category": "syllabogram"
+    },
+    "10629": {
+      "glyph": "𐘩",
+      "sign_id": "AB048",
+      "unicode_name": "LINEAR A SIGN AB048",
+      "codepoint": "U+10629",
+      "category": "syllabogram",
+      "translit": "nwa",
+      "lb": {
+        "glyph": "𐁅",
+        "value": "nwa",
+        "bnum": "B048"
+      }
+    },
+    "1062A": {
+      "glyph": "𐘪",
+      "sign_id": "AB049",
+      "unicode_name": "LINEAR A SIGN AB049",
+      "codepoint": "U+1062A",
+      "category": "syllabogram"
+    },
+    "1062B": {
+      "glyph": "𐘫",
+      "sign_id": "AB050",
+      "unicode_name": "LINEAR A SIGN AB050",
+      "codepoint": "U+1062B",
+      "category": "syllabogram",
+      "translit": "pu",
+      "lb": {
+        "glyph": "𐀢",
+        "value": "pu",
+        "bnum": "B050"
+      }
+    },
+    "1062C": {
+      "glyph": "𐘬",
+      "sign_id": "AB051",
+      "unicode_name": "LINEAR A SIGN AB051",
+      "codepoint": "U+1062C",
+      "category": "syllabogram",
+      "translit": "du",
+      "lb": {
+        "glyph": "𐀉",
+        "value": "du",
+        "bnum": "B051"
+      }
+    },
+    "1062D": {
+      "glyph": "𐘭",
+      "sign_id": "AB053",
+      "unicode_name": "LINEAR A SIGN AB053",
+      "codepoint": "U+1062D",
+      "category": "syllabogram",
+      "translit": "ri",
+      "lb": {
+        "glyph": "𐀪",
+        "value": "ri",
+        "bnum": "B053"
+      }
+    },
+    "1062E": {
+      "glyph": "𐘮",
+      "sign_id": "AB054",
+      "unicode_name": "LINEAR A SIGN AB054",
+      "codepoint": "U+1062E",
+      "category": "syllabogram",
+      "translit": "wa",
+      "lb": {
+        "glyph": "𐀷",
+        "value": "wa",
+        "bnum": "B054"
+      }
+    },
+    "1062F": {
+      "glyph": "𐘯",
+      "sign_id": "AB055",
+      "unicode_name": "LINEAR A SIGN AB055",
+      "codepoint": "U+1062F",
+      "category": "syllabogram",
+      "translit": "nu",
+      "lb": {
+        "glyph": "𐀝",
+        "value": "nu",
+        "bnum": "B055"
+      }
+    },
+    "10630": {
+      "glyph": "𐘰",
+      "sign_id": "AB056",
+      "unicode_name": "LINEAR A SIGN AB056",
+      "codepoint": "U+10630",
+      "category": "syllabogram",
+      "translit": "pa3"
+    },
+    "10631": {
+      "glyph": "𐘱",
+      "sign_id": "AB057",
+      "unicode_name": "LINEAR A SIGN AB057",
+      "codepoint": "U+10631",
+      "category": "syllabogram",
+      "translit": "ja",
+      "lb": {
+        "glyph": "𐀊",
+        "value": "ja",
+        "bnum": "B057"
+      }
+    },
+    "10632": {
+      "glyph": "𐘲",
+      "sign_id": "AB058",
+      "unicode_name": "LINEAR A SIGN AB058",
+      "codepoint": "U+10632",
+      "category": "syllabogram",
+      "translit": "su",
+      "lb": {
+        "glyph": "𐀱",
+        "value": "su",
+        "bnum": "B058"
+      }
+    },
+    "10633": {
+      "glyph": "𐘳",
+      "sign_id": "AB059",
+      "unicode_name": "LINEAR A SIGN AB059",
+      "codepoint": "U+10633",
+      "category": "syllabogram",
+      "translit": "ta",
+      "lb": {
+        "glyph": "𐀲",
+        "value": "ta",
+        "bnum": "B059"
+      }
+    },
+    "10634": {
+      "glyph": "𐘴",
+      "sign_id": "AB060",
+      "unicode_name": "LINEAR A SIGN AB060",
+      "codepoint": "U+10634",
+      "category": "syllabogram",
+      "translit": "ra",
+      "lb": {
+        "glyph": "𐀨",
+        "value": "ra",
+        "bnum": "B060"
+      }
+    },
+    "10635": {
+      "glyph": "𐘵",
+      "sign_id": "AB061",
+      "unicode_name": "LINEAR A SIGN AB061",
+      "codepoint": "U+10635",
+      "category": "syllabogram",
+      "translit": "o",
+      "lb": {
+        "glyph": "𐀃",
+        "value": "o",
+        "bnum": "B061"
+      }
+    },
+    "10636": {
+      "glyph": "𐘶",
+      "sign_id": "AB065",
+      "unicode_name": "LINEAR A SIGN AB065",
+      "codepoint": "U+10636",
+      "category": "syllabogram",
+      "translit": "ju",
+      "lb": {
+        "glyph": "𐀎",
+        "value": "ju",
+        "bnum": "B065"
+      }
+    },
+    "10637": {
+      "glyph": "𐘷",
+      "sign_id": "AB066",
+      "unicode_name": "LINEAR A SIGN AB066",
+      "codepoint": "U+10637",
+      "category": "syllabogram",
+      "translit": "ta2",
+      "lb": {
+        "glyph": "𐁋",
+        "value": "ta2",
+        "bnum": "B066"
+      }
+    },
+    "10638": {
+      "glyph": "𐘸",
+      "sign_id": "AB067",
+      "unicode_name": "LINEAR A SIGN AB067",
+      "codepoint": "U+10638",
+      "category": "syllabogram",
+      "translit": "ki",
+      "lb": {
+        "glyph": "𐀑",
+        "value": "ki",
+        "bnum": "B067"
+      }
+    },
+    "10639": {
+      "glyph": "𐘹",
+      "sign_id": "AB069",
+      "unicode_name": "LINEAR A SIGN AB069",
+      "codepoint": "U+10639",
+      "category": "syllabogram",
+      "translit": "tu",
+      "lb": {
+        "glyph": "𐀶",
+        "value": "tu",
+        "bnum": "B069"
+      }
+    },
+    "1063A": {
+      "glyph": "𐘺",
+      "sign_id": "AB070",
+      "unicode_name": "LINEAR A SIGN AB070",
+      "codepoint": "U+1063A",
+      "category": "syllabogram",
+      "translit": "ko",
+      "lb": {
+        "glyph": "𐀒",
+        "value": "ko",
+        "bnum": "B070"
+      }
+    },
+    "1063B": {
+      "glyph": "𐘻",
+      "sign_id": "AB073",
+      "unicode_name": "LINEAR A SIGN AB073",
+      "codepoint": "U+1063B",
+      "category": "syllabogram",
+      "translit": "mi",
+      "lb": {
+        "glyph": "𐀖",
+        "value": "mi",
+        "bnum": "B073"
+      }
+    },
+    "1063C": {
+      "glyph": "𐘼",
+      "sign_id": "AB074",
+      "unicode_name": "LINEAR A SIGN AB074",
+      "codepoint": "U+1063C",
+      "category": "syllabogram",
+      "translit": "ze",
+      "lb": {
+        "glyph": "𐀽",
+        "value": "ze",
+        "bnum": "B074"
+      }
+    },
+    "1063D": {
+      "glyph": "𐘽",
+      "sign_id": "AB076",
+      "unicode_name": "LINEAR A SIGN AB076",
+      "codepoint": "U+1063D",
+      "category": "syllabogram",
+      "translit": "ra2",
+      "lb": {
+        "glyph": "𐁈",
+        "value": "ra2",
+        "bnum": "B076"
+      }
+    },
+    "1063E": {
+      "glyph": "𐘾",
+      "sign_id": "AB077",
+      "unicode_name": "LINEAR A SIGN AB077",
+      "codepoint": "U+1063E",
+      "category": "syllabogram",
+      "translit": "ka",
+      "lb": {
+        "glyph": "𐀏",
+        "value": "ka",
+        "bnum": "B077"
+      }
+    },
+    "1063F": {
+      "glyph": "𐘿",
+      "sign_id": "AB078",
+      "unicode_name": "LINEAR A SIGN AB078",
+      "codepoint": "U+1063F",
+      "category": "syllabogram",
+      "translit": "qe",
+      "lb": {
+        "glyph": "𐀤",
+        "value": "qe",
+        "bnum": "B078"
+      }
+    },
+    "10640": {
+      "glyph": "𐙀",
+      "sign_id": "AB079",
+      "unicode_name": "LINEAR A SIGN AB079",
+      "codepoint": "U+10640",
+      "category": "syllabogram"
+    },
+    "10641": {
+      "glyph": "𐙁",
+      "sign_id": "AB080",
+      "unicode_name": "LINEAR A SIGN AB080",
+      "codepoint": "U+10641",
+      "category": "syllabogram",
+      "translit": "ma",
+      "lb": {
+        "glyph": "𐀔",
+        "value": "ma",
+        "bnum": "B080"
+      }
+    },
+    "10642": {
+      "glyph": "𐙂",
+      "sign_id": "AB081",
+      "unicode_name": "LINEAR A SIGN AB081",
+      "codepoint": "U+10642",
+      "category": "syllabogram",
+      "translit": "ku",
+      "lb": {
+        "glyph": "𐀓",
+        "value": "ku",
+        "bnum": "B081"
+      }
+    },
+    "10643": {
+      "glyph": "𐙃",
+      "sign_id": "AB082",
+      "unicode_name": "LINEAR A SIGN AB082",
+      "codepoint": "U+10643",
+      "category": "syllabogram"
+    },
+    "10644": {
+      "glyph": "𐙄",
+      "sign_id": "AB085",
+      "unicode_name": "LINEAR A SIGN AB085",
+      "codepoint": "U+10644",
+      "category": "syllabogram",
+      "translit": "au",
+      "lb": {
+        "glyph": "𐁂",
+        "value": "au",
+        "bnum": "B085"
+      }
+    },
+    "10645": {
+      "glyph": "𐙅",
+      "sign_id": "AB086",
+      "unicode_name": "LINEAR A SIGN AB086",
+      "codepoint": "U+10645",
+      "category": "syllabogram"
+    },
+    "10646": {
+      "glyph": "𐙆",
+      "sign_id": "AB087",
+      "unicode_name": "LINEAR A SIGN AB087",
+      "codepoint": "U+10646",
+      "category": "syllabogram",
+      "translit": "twe",
+      "lb": {
+        "glyph": "𐁌",
+        "value": "twe",
+        "bnum": "B087"
+      }
+    },
+    "10647": {
+      "glyph": "𐙇",
+      "sign_id": "A100-102",
+      "unicode_name": "LINEAR A SIGN A100-102",
+      "codepoint": "U+10647",
+      "category": "logogram",
+      "translit": "VIR"
+    },
+    "10648": {
+      "glyph": "𐙈",
+      "sign_id": "AB118",
+      "unicode_name": "LINEAR A SIGN AB118",
+      "codepoint": "U+10648",
+      "category": "syllabogram"
+    },
+    "10649": {
+      "glyph": "𐙉",
+      "sign_id": "AB120",
+      "unicode_name": "LINEAR A SIGN AB120",
+      "codepoint": "U+10649",
+      "category": "logogram",
+      "translit": "GRA",
+      "note": "conventional gloss: Unicode 'grain' -> LB B120 WHEAT; corpus lineara.xyz: 60 occorrenze come GRA"
+    },
+    "1064A": {
+      "glyph": "𐙊",
+      "sign_id": "A120B",
+      "unicode_name": "LINEAR A SIGN A120B",
+      "codepoint": "U+1064A",
+      "category": "logogram",
+      "translit": "GRA",
+      "note": "variante di GRA (AB120); Unicode 'grain'"
+    },
+    "1064B": {
+      "glyph": "𐙋",
+      "sign_id": "AB122",
+      "unicode_name": "LINEAR A SIGN AB122",
+      "codepoint": "U+1064B",
+      "category": "logogram",
+      "translit": "OLIV",
+      "note": "conventional gloss: Unicode 'olives' -> LB B122 OLIVE; corpus: 24 occorrenze come OLIV. La vecchia etichetta FIC=AB122 era sbagliata: FIC non occorre mai nel corpus"
+    },
+    "1064C": {
+      "glyph": "𐙌",
+      "sign_id": "AB123",
+      "unicode_name": "LINEAR A SIGN AB123",
+      "codepoint": "U+1064C",
+      "category": "syllabogram"
+    },
+    "1064D": {
+      "glyph": "𐙍",
+      "sign_id": "AB131A",
+      "unicode_name": "LINEAR A SIGN AB131A",
+      "codepoint": "U+1064D",
+      "category": "logogram",
+      "translit": "VIN"
+    },
+    "1064E": {
+      "glyph": "𐙎",
+      "sign_id": "AB131B",
+      "unicode_name": "LINEAR A SIGN AB131B",
+      "codepoint": "U+1064E",
+      "category": "syllabogram"
+    },
+    "1064F": {
+      "glyph": "𐙏",
+      "sign_id": "A131C",
+      "unicode_name": "LINEAR A SIGN A131C",
+      "codepoint": "U+1064F",
+      "category": "syllabogram"
+    },
+    "10650": {
+      "glyph": "𐙐",
+      "sign_id": "AB164",
+      "unicode_name": "LINEAR A SIGN AB164",
+      "codepoint": "U+10650",
+      "category": "syllabogram"
+    },
+    "10651": {
+      "glyph": "𐙑",
+      "sign_id": "AB171",
+      "unicode_name": "LINEAR A SIGN AB171",
+      "codepoint": "U+10651",
+      "category": "syllabogram"
+    },
+    "10652": {
+      "glyph": "𐙒",
+      "sign_id": "AB180",
+      "unicode_name": "LINEAR A SIGN AB180",
+      "codepoint": "U+10652",
+      "category": "syllabogram"
+    },
+    "10653": {
+      "glyph": "𐙓",
+      "sign_id": "AB188",
+      "unicode_name": "LINEAR A SIGN AB188",
+      "codepoint": "U+10653",
+      "category": "syllabogram"
+    },
+    "10654": {
+      "glyph": "𐙔",
+      "sign_id": "AB191",
+      "unicode_name": "LINEAR A SIGN AB191",
+      "codepoint": "U+10654",
+      "category": "syllabogram"
+    },
+    "10655": {
+      "glyph": "𐙕",
+      "sign_id": "A301",
+      "unicode_name": "LINEAR A SIGN A301",
+      "codepoint": "U+10655",
+      "category": "syllabogram"
+    },
+    "10656": {
+      "glyph": "𐙖",
+      "sign_id": "A302",
+      "unicode_name": "LINEAR A SIGN A302",
+      "codepoint": "U+10656",
+      "category": "logogram",
+      "translit": "OLE",
+      "note": "conventional gloss: Unicode 'olive oil' -> LB B130 OIL; corpus: OLE in 22 occorrenze (anche OLE+U/A/E)"
+    },
+    "10657": {
+      "glyph": "𐙗",
+      "sign_id": "A303",
+      "unicode_name": "LINEAR A SIGN A303",
+      "codepoint": "U+10657",
+      "category": "syllabogram"
+    },
+    "10658": {
+      "glyph": "𐙘",
+      "sign_id": "A304",
+      "unicode_name": "LINEAR A SIGN A304",
+      "codepoint": "U+10658",
+      "category": "syllabogram"
+    },
+    "10659": {
+      "glyph": "𐙙",
+      "sign_id": "A305",
+      "unicode_name": "LINEAR A SIGN A305",
+      "codepoint": "U+10659",
+      "category": "syllabogram"
+    },
+    "1065A": {
+      "glyph": "𐙚",
+      "sign_id": "A306",
+      "unicode_name": "LINEAR A SIGN A306",
+      "codepoint": "U+1065A",
+      "category": "syllabogram"
+    },
+    "1065B": {
+      "glyph": "𐙛",
+      "sign_id": "A307",
+      "unicode_name": "LINEAR A SIGN A307",
+      "codepoint": "U+1065B",
+      "category": "syllabogram"
+    },
+    "1065C": {
+      "glyph": "𐙜",
+      "sign_id": "A308",
+      "unicode_name": "LINEAR A SIGN A308",
+      "codepoint": "U+1065C",
+      "category": "syllabogram"
+    },
+    "1065D": {
+      "glyph": "𐙝",
+      "sign_id": "A309A",
+      "unicode_name": "LINEAR A SIGN A309A",
+      "codepoint": "U+1065D",
+      "category": "syllabogram"
+    },
+    "1065E": {
+      "glyph": "𐙞",
+      "sign_id": "A309B",
+      "unicode_name": "LINEAR A SIGN A309B",
+      "codepoint": "U+1065E",
+      "category": "syllabogram"
+    },
+    "1065F": {
+      "glyph": "𐙟",
+      "sign_id": "A309C",
+      "unicode_name": "LINEAR A SIGN A309C",
+      "codepoint": "U+1065F",
+      "category": "syllabogram"
+    },
+    "10660": {
+      "glyph": "𐙠",
+      "sign_id": "A310",
+      "unicode_name": "LINEAR A SIGN A310",
+      "codepoint": "U+10660",
+      "category": "syllabogram"
+    },
+    "10661": {
+      "glyph": "𐙡",
+      "sign_id": "A311",
+      "unicode_name": "LINEAR A SIGN A311",
+      "codepoint": "U+10661",
+      "category": "syllabogram"
+    },
+    "10662": {
+      "glyph": "𐙢",
+      "sign_id": "A312",
+      "unicode_name": "LINEAR A SIGN A312",
+      "codepoint": "U+10662",
+      "category": "syllabogram"
+    },
+    "10663": {
+      "glyph": "𐙣",
+      "sign_id": "A313A",
+      "unicode_name": "LINEAR A SIGN A313A",
+      "codepoint": "U+10663",
+      "category": "syllabogram"
+    },
+    "10664": {
+      "glyph": "𐙤",
+      "sign_id": "A313B",
+      "unicode_name": "LINEAR A SIGN A313B",
+      "codepoint": "U+10664",
+      "category": "syllabogram"
+    },
+    "10665": {
+      "glyph": "𐙥",
+      "sign_id": "A313C",
+      "unicode_name": "LINEAR A SIGN A313C",
+      "codepoint": "U+10665",
+      "category": "syllabogram"
+    },
+    "10666": {
+      "glyph": "𐙦",
+      "sign_id": "A314",
+      "unicode_name": "LINEAR A SIGN A314",
+      "codepoint": "U+10666",
+      "category": "syllabogram"
+    },
+    "10667": {
+      "glyph": "𐙧",
+      "sign_id": "A315",
+      "unicode_name": "LINEAR A SIGN A315",
+      "codepoint": "U+10667",
+      "category": "syllabogram"
+    },
+    "10668": {
+      "glyph": "𐙨",
+      "sign_id": "A316",
+      "unicode_name": "LINEAR A SIGN A316",
+      "codepoint": "U+10668",
+      "category": "syllabogram"
+    },
+    "10669": {
+      "glyph": "𐙩",
+      "sign_id": "A317",
+      "unicode_name": "LINEAR A SIGN A317",
+      "codepoint": "U+10669",
+      "category": "syllabogram"
+    },
+    "1066A": {
+      "glyph": "𐙪",
+      "sign_id": "A318",
+      "unicode_name": "LINEAR A SIGN A318",
+      "codepoint": "U+1066A",
+      "category": "syllabogram"
+    },
+    "1066B": {
+      "glyph": "𐙫",
+      "sign_id": "A319",
+      "unicode_name": "LINEAR A SIGN A319",
+      "codepoint": "U+1066B",
+      "category": "syllabogram"
+    },
+    "1066C": {
+      "glyph": "𐙬",
+      "sign_id": "A320",
+      "unicode_name": "LINEAR A SIGN A320",
+      "codepoint": "U+1066C",
+      "category": "syllabogram"
+    },
+    "1066D": {
+      "glyph": "𐙭",
+      "sign_id": "A321",
+      "unicode_name": "LINEAR A SIGN A321",
+      "codepoint": "U+1066D",
+      "category": "syllabogram"
+    },
+    "1066E": {
+      "glyph": "𐙮",
+      "sign_id": "A322",
+      "unicode_name": "LINEAR A SIGN A322",
+      "codepoint": "U+1066E",
+      "category": "syllabogram"
+    },
+    "1066F": {
+      "glyph": "𐙯",
+      "sign_id": "A323",
+      "unicode_name": "LINEAR A SIGN A323",
+      "codepoint": "U+1066F",
+      "category": "syllabogram"
+    },
+    "10670": {
+      "glyph": "𐙰",
+      "sign_id": "A324",
+      "unicode_name": "LINEAR A SIGN A324",
+      "codepoint": "U+10670",
+      "category": "syllabogram"
+    },
+    "10671": {
+      "glyph": "𐙱",
+      "sign_id": "A325",
+      "unicode_name": "LINEAR A SIGN A325",
+      "codepoint": "U+10671",
+      "category": "syllabogram"
+    },
+    "10672": {
+      "glyph": "𐙲",
+      "sign_id": "A326",
+      "unicode_name": "LINEAR A SIGN A326",
+      "codepoint": "U+10672",
+      "category": "syllabogram"
+    },
+    "10673": {
+      "glyph": "𐙳",
+      "sign_id": "A327",
+      "unicode_name": "LINEAR A SIGN A327",
+      "codepoint": "U+10673",
+      "category": "syllabogram"
+    },
+    "10674": {
+      "glyph": "𐙴",
+      "sign_id": "A328",
+      "unicode_name": "LINEAR A SIGN A328",
+      "codepoint": "U+10674",
+      "category": "syllabogram"
+    },
+    "10675": {
+      "glyph": "𐙵",
+      "sign_id": "A329",
+      "unicode_name": "LINEAR A SIGN A329",
+      "codepoint": "U+10675",
+      "category": "syllabogram"
+    },
+    "10676": {
+      "glyph": "𐙶",
+      "sign_id": "A330",
+      "unicode_name": "LINEAR A SIGN A330",
+      "codepoint": "U+10676",
+      "category": "syllabogram"
+    },
+    "10677": {
+      "glyph": "𐙷",
+      "sign_id": "A331",
+      "unicode_name": "LINEAR A SIGN A331",
+      "codepoint": "U+10677",
+      "category": "syllabogram"
+    },
+    "10678": {
+      "glyph": "𐙸",
+      "sign_id": "A332",
+      "unicode_name": "LINEAR A SIGN A332",
+      "codepoint": "U+10678",
+      "category": "syllabogram"
+    },
+    "10679": {
+      "glyph": "𐙹",
+      "sign_id": "A333",
+      "unicode_name": "LINEAR A SIGN A333",
+      "codepoint": "U+10679",
+      "category": "syllabogram"
+    },
+    "1067A": {
+      "glyph": "𐙺",
+      "sign_id": "A334",
+      "unicode_name": "LINEAR A SIGN A334",
+      "codepoint": "U+1067A",
+      "category": "syllabogram"
+    },
+    "1067B": {
+      "glyph": "𐙻",
+      "sign_id": "A335",
+      "unicode_name": "LINEAR A SIGN A335",
+      "codepoint": "U+1067B",
+      "category": "syllabogram"
+    },
+    "1067C": {
+      "glyph": "𐙼",
+      "sign_id": "A336",
+      "unicode_name": "LINEAR A SIGN A336",
+      "codepoint": "U+1067C",
+      "category": "syllabogram"
+    },
+    "1067D": {
+      "glyph": "𐙽",
+      "sign_id": "A337",
+      "unicode_name": "LINEAR A SIGN A337",
+      "codepoint": "U+1067D",
+      "category": "syllabogram"
+    },
+    "1067E": {
+      "glyph": "𐙾",
+      "sign_id": "A338",
+      "unicode_name": "LINEAR A SIGN A338",
+      "codepoint": "U+1067E",
+      "category": "syllabogram"
+    },
+    "1067F": {
+      "glyph": "𐙿",
+      "sign_id": "A339",
+      "unicode_name": "LINEAR A SIGN A339",
+      "codepoint": "U+1067F",
+      "category": "syllabogram"
+    },
+    "10680": {
+      "glyph": "𐚀",
+      "sign_id": "A340",
+      "unicode_name": "LINEAR A SIGN A340",
+      "codepoint": "U+10680",
+      "category": "syllabogram"
+    },
+    "10681": {
+      "glyph": "𐚁",
+      "sign_id": "A341",
+      "unicode_name": "LINEAR A SIGN A341",
+      "codepoint": "U+10681",
+      "category": "syllabogram"
+    },
+    "10682": {
+      "glyph": "𐚂",
+      "sign_id": "A342",
+      "unicode_name": "LINEAR A SIGN A342",
+      "codepoint": "U+10682",
+      "category": "syllabogram"
+    },
+    "10683": {
+      "glyph": "𐚃",
+      "sign_id": "A343",
+      "unicode_name": "LINEAR A SIGN A343",
+      "codepoint": "U+10683",
+      "category": "syllabogram"
+    },
+    "10684": {
+      "glyph": "𐚄",
+      "sign_id": "A344",
+      "unicode_name": "LINEAR A SIGN A344",
+      "codepoint": "U+10684",
+      "category": "syllabogram"
+    },
+    "10685": {
+      "glyph": "𐚅",
+      "sign_id": "A345",
+      "unicode_name": "LINEAR A SIGN A345",
+      "codepoint": "U+10685",
+      "category": "syllabogram"
+    },
+    "10686": {
+      "glyph": "𐚆",
+      "sign_id": "A346",
+      "unicode_name": "LINEAR A SIGN A346",
+      "codepoint": "U+10686",
+      "category": "syllabogram"
+    },
+    "10687": {
+      "glyph": "𐚇",
+      "sign_id": "A347",
+      "unicode_name": "LINEAR A SIGN A347",
+      "codepoint": "U+10687",
+      "category": "syllabogram"
+    },
+    "10688": {
+      "glyph": "𐚈",
+      "sign_id": "A348",
+      "unicode_name": "LINEAR A SIGN A348",
+      "codepoint": "U+10688",
+      "category": "syllabogram"
+    },
+    "10689": {
+      "glyph": "𐚉",
+      "sign_id": "A349",
+      "unicode_name": "LINEAR A SIGN A349",
+      "codepoint": "U+10689",
+      "category": "syllabogram"
+    },
+    "1068A": {
+      "glyph": "𐚊",
+      "sign_id": "A350",
+      "unicode_name": "LINEAR A SIGN A350",
+      "codepoint": "U+1068A",
+      "category": "syllabogram"
+    },
+    "1068B": {
+      "glyph": "𐚋",
+      "sign_id": "A351",
+      "unicode_name": "LINEAR A SIGN A351",
+      "codepoint": "U+1068B",
+      "category": "syllabogram"
+    },
+    "1068C": {
+      "glyph": "𐚌",
+      "sign_id": "A352",
+      "unicode_name": "LINEAR A SIGN A352",
+      "codepoint": "U+1068C",
+      "category": "syllabogram"
+    },
+    "1068D": {
+      "glyph": "𐚍",
+      "sign_id": "A353",
+      "unicode_name": "LINEAR A SIGN A353",
+      "codepoint": "U+1068D",
+      "category": "syllabogram"
+    },
+    "1068E": {
+      "glyph": "𐚎",
+      "sign_id": "A354",
+      "unicode_name": "LINEAR A SIGN A354",
+      "codepoint": "U+1068E",
+      "category": "syllabogram"
+    },
+    "1068F": {
+      "glyph": "𐚏",
+      "sign_id": "A355",
+      "unicode_name": "LINEAR A SIGN A355",
+      "codepoint": "U+1068F",
+      "category": "syllabogram"
+    },
+    "10690": {
+      "glyph": "𐚐",
+      "sign_id": "A356",
+      "unicode_name": "LINEAR A SIGN A356",
+      "codepoint": "U+10690",
+      "category": "syllabogram"
+    },
+    "10691": {
+      "glyph": "𐚑",
+      "sign_id": "A357",
+      "unicode_name": "LINEAR A SIGN A357",
+      "codepoint": "U+10691",
+      "category": "syllabogram"
+    },
+    "10692": {
+      "glyph": "𐚒",
+      "sign_id": "A358",
+      "unicode_name": "LINEAR A SIGN A358",
+      "codepoint": "U+10692",
+      "category": "syllabogram"
+    },
+    "10693": {
+      "glyph": "𐚓",
+      "sign_id": "A359",
+      "unicode_name": "LINEAR A SIGN A359",
+      "codepoint": "U+10693",
+      "category": "syllabogram"
+    },
+    "10694": {
+      "glyph": "𐚔",
+      "sign_id": "A360",
+      "unicode_name": "LINEAR A SIGN A360",
+      "codepoint": "U+10694",
+      "category": "syllabogram"
+    },
+    "10695": {
+      "glyph": "𐚕",
+      "sign_id": "A361",
+      "unicode_name": "LINEAR A SIGN A361",
+      "codepoint": "U+10695",
+      "category": "syllabogram"
+    },
+    "10696": {
+      "glyph": "𐚖",
+      "sign_id": "A362",
+      "unicode_name": "LINEAR A SIGN A362",
+      "codepoint": "U+10696",
+      "category": "syllabogram"
+    },
+    "10697": {
+      "glyph": "𐚗",
+      "sign_id": "A363",
+      "unicode_name": "LINEAR A SIGN A363",
+      "codepoint": "U+10697",
+      "category": "syllabogram"
+    },
+    "10698": {
+      "glyph": "𐚘",
+      "sign_id": "A364",
+      "unicode_name": "LINEAR A SIGN A364",
+      "codepoint": "U+10698",
+      "category": "syllabogram"
+    },
+    "10699": {
+      "glyph": "𐚙",
+      "sign_id": "A365",
+      "unicode_name": "LINEAR A SIGN A365",
+      "codepoint": "U+10699",
+      "category": "syllabogram"
+    },
+    "1069A": {
+      "glyph": "𐚚",
+      "sign_id": "A366",
+      "unicode_name": "LINEAR A SIGN A366",
+      "codepoint": "U+1069A",
+      "category": "syllabogram"
+    },
+    "1069B": {
+      "glyph": "𐚛",
+      "sign_id": "A367",
+      "unicode_name": "LINEAR A SIGN A367",
+      "codepoint": "U+1069B",
+      "category": "syllabogram"
+    },
+    "1069C": {
+      "glyph": "𐚜",
+      "sign_id": "A368",
+      "unicode_name": "LINEAR A SIGN A368",
+      "codepoint": "U+1069C",
+      "category": "syllabogram"
+    },
+    "1069D": {
+      "glyph": "𐚝",
+      "sign_id": "A369",
+      "unicode_name": "LINEAR A SIGN A369",
+      "codepoint": "U+1069D",
+      "category": "syllabogram"
+    },
+    "1069E": {
+      "glyph": "𐚞",
+      "sign_id": "A370",
+      "unicode_name": "LINEAR A SIGN A370",
+      "codepoint": "U+1069E",
+      "category": "syllabogram"
+    },
+    "1069F": {
+      "glyph": "𐚟",
+      "sign_id": "A371",
+      "unicode_name": "LINEAR A SIGN A371",
+      "codepoint": "U+1069F",
+      "category": "syllabogram"
+    },
+    "106A0": {
+      "glyph": "𐚠",
+      "sign_id": "A400-VAS",
+      "unicode_name": "LINEAR A SIGN A400-VAS",
+      "codepoint": "U+106A0",
+      "category": "syllabogram"
+    },
+    "106A1": {
+      "glyph": "𐚡",
+      "sign_id": "A401-VAS",
+      "unicode_name": "LINEAR A SIGN A401-VAS",
+      "codepoint": "U+106A1",
+      "category": "syllabogram"
+    },
+    "106A2": {
+      "glyph": "𐚢",
+      "sign_id": "A402-VAS",
+      "unicode_name": "LINEAR A SIGN A402-VAS",
+      "codepoint": "U+106A2",
+      "category": "syllabogram"
+    },
+    "106A3": {
+      "glyph": "𐚣",
+      "sign_id": "A403-VAS",
+      "unicode_name": "LINEAR A SIGN A403-VAS",
+      "codepoint": "U+106A3",
+      "category": "syllabogram"
+    },
+    "106A4": {
+      "glyph": "𐚤",
+      "sign_id": "A404-VAS",
+      "unicode_name": "LINEAR A SIGN A404-VAS",
+      "codepoint": "U+106A4",
+      "category": "syllabogram"
+    },
+    "106A5": {
+      "glyph": "𐚥",
+      "sign_id": "A405-VAS",
+      "unicode_name": "LINEAR A SIGN A405-VAS",
+      "codepoint": "U+106A5",
+      "category": "syllabogram"
+    },
+    "106A6": {
+      "glyph": "𐚦",
+      "sign_id": "A406-VAS",
+      "unicode_name": "LINEAR A SIGN A406-VAS",
+      "codepoint": "U+106A6",
+      "category": "syllabogram"
+    },
+    "106A7": {
+      "glyph": "𐚧",
+      "sign_id": "A407-VAS",
+      "unicode_name": "LINEAR A SIGN A407-VAS",
+      "codepoint": "U+106A7",
+      "category": "syllabogram"
+    },
+    "106A8": {
+      "glyph": "𐚨",
+      "sign_id": "A408-VAS",
+      "unicode_name": "LINEAR A SIGN A408-VAS",
+      "codepoint": "U+106A8",
+      "category": "syllabogram"
+    },
+    "106A9": {
+      "glyph": "𐚩",
+      "sign_id": "A409-VAS",
+      "unicode_name": "LINEAR A SIGN A409-VAS",
+      "codepoint": "U+106A9",
+      "category": "syllabogram"
+    },
+    "106AA": {
+      "glyph": "𐚪",
+      "sign_id": "A410-VAS",
+      "unicode_name": "LINEAR A SIGN A410-VAS",
+      "codepoint": "U+106AA",
+      "category": "syllabogram"
+    },
+    "106AB": {
+      "glyph": "𐚫",
+      "sign_id": "A411-VAS",
+      "unicode_name": "LINEAR A SIGN A411-VAS",
+      "codepoint": "U+106AB",
+      "category": "syllabogram"
+    },
+    "106AC": {
+      "glyph": "𐚬",
+      "sign_id": "A412-VAS",
+      "unicode_name": "LINEAR A SIGN A412-VAS",
+      "codepoint": "U+106AC",
+      "category": "syllabogram"
+    },
+    "106AD": {
+      "glyph": "𐚭",
+      "sign_id": "A413-VAS",
+      "unicode_name": "LINEAR A SIGN A413-VAS",
+      "codepoint": "U+106AD",
+      "category": "syllabogram"
+    },
+    "106AE": {
+      "glyph": "𐚮",
+      "sign_id": "A414-VAS",
+      "unicode_name": "LINEAR A SIGN A414-VAS",
+      "codepoint": "U+106AE",
+      "category": "syllabogram"
+    },
+    "106AF": {
+      "glyph": "𐚯",
+      "sign_id": "A415-VAS",
+      "unicode_name": "LINEAR A SIGN A415-VAS",
+      "codepoint": "U+106AF",
+      "category": "syllabogram"
+    },
+    "106B0": {
+      "glyph": "𐚰",
+      "sign_id": "A416-VAS",
+      "unicode_name": "LINEAR A SIGN A416-VAS",
+      "codepoint": "U+106B0",
+      "category": "syllabogram"
+    },
+    "106B1": {
+      "glyph": "𐚱",
+      "sign_id": "A417-VAS",
+      "unicode_name": "LINEAR A SIGN A417-VAS",
+      "codepoint": "U+106B1",
+      "category": "syllabogram"
+    },
+    "106B2": {
+      "glyph": "𐚲",
+      "sign_id": "A418-VAS",
+      "unicode_name": "LINEAR A SIGN A418-VAS",
+      "codepoint": "U+106B2",
+      "category": "syllabogram"
+    },
+    "106B3": {
+      "glyph": "𐚳",
+      "sign_id": "A501",
+      "unicode_name": "LINEAR A SIGN A501",
+      "codepoint": "U+106B3",
+      "category": "syllabogram"
+    },
+    "106B4": {
+      "glyph": "𐚴",
+      "sign_id": "A502",
+      "unicode_name": "LINEAR A SIGN A502",
+      "codepoint": "U+106B4",
+      "category": "syllabogram"
+    },
+    "106B5": {
+      "glyph": "𐚵",
+      "sign_id": "A503",
+      "unicode_name": "LINEAR A SIGN A503",
+      "codepoint": "U+106B5",
+      "category": "syllabogram"
+    },
+    "106B6": {
+      "glyph": "𐚶",
+      "sign_id": "A504",
+      "unicode_name": "LINEAR A SIGN A504",
+      "codepoint": "U+106B6",
+      "category": "syllabogram"
+    },
+    "106B7": {
+      "glyph": "𐚷",
+      "sign_id": "A505",
+      "unicode_name": "LINEAR A SIGN A505",
+      "codepoint": "U+106B7",
+      "category": "syllabogram"
+    },
+    "106B8": {
+      "glyph": "𐚸",
+      "sign_id": "A506",
+      "unicode_name": "LINEAR A SIGN A506",
+      "codepoint": "U+106B8",
+      "category": "syllabogram"
+    },
+    "106B9": {
+      "glyph": "𐚹",
+      "sign_id": "A508",
+      "unicode_name": "LINEAR A SIGN A508",
+      "codepoint": "U+106B9",
+      "category": "syllabogram"
+    },
+    "106BA": {
+      "glyph": "𐚺",
+      "sign_id": "A509",
+      "unicode_name": "LINEAR A SIGN A509",
+      "codepoint": "U+106BA",
+      "category": "syllabogram"
+    },
+    "106BB": {
+      "glyph": "𐚻",
+      "sign_id": "A510",
+      "unicode_name": "LINEAR A SIGN A510",
+      "codepoint": "U+106BB",
+      "category": "syllabogram"
+    },
+    "106BC": {
+      "glyph": "𐚼",
+      "sign_id": "A511",
+      "unicode_name": "LINEAR A SIGN A511",
+      "codepoint": "U+106BC",
+      "category": "syllabogram"
+    },
+    "106BD": {
+      "glyph": "𐚽",
+      "sign_id": "A512",
+      "unicode_name": "LINEAR A SIGN A512",
+      "codepoint": "U+106BD",
+      "category": "syllabogram"
+    },
+    "106BE": {
+      "glyph": "𐚾",
+      "sign_id": "A513",
+      "unicode_name": "LINEAR A SIGN A513",
+      "codepoint": "U+106BE",
+      "category": "syllabogram"
+    },
+    "106BF": {
+      "glyph": "𐚿",
+      "sign_id": "A515",
+      "unicode_name": "LINEAR A SIGN A515",
+      "codepoint": "U+106BF",
+      "category": "syllabogram"
+    },
+    "106C0": {
+      "glyph": "𐛀",
+      "sign_id": "A516",
+      "unicode_name": "LINEAR A SIGN A516",
+      "codepoint": "U+106C0",
+      "category": "syllabogram"
+    },
+    "106C1": {
+      "glyph": "𐛁",
+      "sign_id": "A520",
+      "unicode_name": "LINEAR A SIGN A520",
+      "codepoint": "U+106C1",
+      "category": "syllabogram"
+    },
+    "106C2": {
+      "glyph": "𐛂",
+      "sign_id": "A521",
+      "unicode_name": "LINEAR A SIGN A521",
+      "codepoint": "U+106C2",
+      "category": "syllabogram"
+    },
+    "106C3": {
+      "glyph": "𐛃",
+      "sign_id": "A523",
+      "unicode_name": "LINEAR A SIGN A523",
+      "codepoint": "U+106C3",
+      "category": "syllabogram"
+    },
+    "106C4": {
+      "glyph": "𐛄",
+      "sign_id": "A524",
+      "unicode_name": "LINEAR A SIGN A524",
+      "codepoint": "U+106C4",
+      "category": "syllabogram"
+    },
+    "106C5": {
+      "glyph": "𐛅",
+      "sign_id": "A525",
+      "unicode_name": "LINEAR A SIGN A525",
+      "codepoint": "U+106C5",
+      "category": "syllabogram"
+    },
+    "106C6": {
+      "glyph": "𐛆",
+      "sign_id": "A526",
+      "unicode_name": "LINEAR A SIGN A526",
+      "codepoint": "U+106C6",
+      "category": "syllabogram"
+    },
+    "106C7": {
+      "glyph": "𐛇",
+      "sign_id": "A527",
+      "unicode_name": "LINEAR A SIGN A527",
+      "codepoint": "U+106C7",
+      "category": "syllabogram"
+    },
+    "106C8": {
+      "glyph": "𐛈",
+      "sign_id": "A528",
+      "unicode_name": "LINEAR A SIGN A528",
+      "codepoint": "U+106C8",
+      "category": "syllabogram"
+    },
+    "106C9": {
+      "glyph": "𐛉",
+      "sign_id": "A529",
+      "unicode_name": "LINEAR A SIGN A529",
+      "codepoint": "U+106C9",
+      "category": "syllabogram"
+    },
+    "106CA": {
+      "glyph": "𐛊",
+      "sign_id": "A530",
+      "unicode_name": "LINEAR A SIGN A530",
+      "codepoint": "U+106CA",
+      "category": "syllabogram"
+    },
+    "106CB": {
+      "glyph": "𐛋",
+      "sign_id": "A531",
+      "unicode_name": "LINEAR A SIGN A531",
+      "codepoint": "U+106CB",
+      "category": "syllabogram"
+    },
+    "106CC": {
+      "glyph": "𐛌",
+      "sign_id": "A532",
+      "unicode_name": "LINEAR A SIGN A532",
+      "codepoint": "U+106CC",
+      "category": "syllabogram"
+    },
+    "106CD": {
+      "glyph": "𐛍",
+      "sign_id": "A534",
+      "unicode_name": "LINEAR A SIGN A534",
+      "codepoint": "U+106CD",
+      "category": "syllabogram"
+    },
+    "106CE": {
+      "glyph": "𐛎",
+      "sign_id": "A535",
+      "unicode_name": "LINEAR A SIGN A535",
+      "codepoint": "U+106CE",
+      "category": "syllabogram"
+    },
+    "106CF": {
+      "glyph": "𐛏",
+      "sign_id": "A536",
+      "unicode_name": "LINEAR A SIGN A536",
+      "codepoint": "U+106CF",
+      "category": "syllabogram"
+    },
+    "106D0": {
+      "glyph": "𐛐",
+      "sign_id": "A537",
+      "unicode_name": "LINEAR A SIGN A537",
+      "codepoint": "U+106D0",
+      "category": "syllabogram"
+    },
+    "106D1": {
+      "glyph": "𐛑",
+      "sign_id": "A538",
+      "unicode_name": "LINEAR A SIGN A538",
+      "codepoint": "U+106D1",
+      "category": "syllabogram"
+    },
+    "106D2": {
+      "glyph": "𐛒",
+      "sign_id": "A539",
+      "unicode_name": "LINEAR A SIGN A539",
+      "codepoint": "U+106D2",
+      "category": "syllabogram"
+    },
+    "106D3": {
+      "glyph": "𐛓",
+      "sign_id": "A540",
+      "unicode_name": "LINEAR A SIGN A540",
+      "codepoint": "U+106D3",
+      "category": "syllabogram"
+    },
+    "106D4": {
+      "glyph": "𐛔",
+      "sign_id": "A541",
+      "unicode_name": "LINEAR A SIGN A541",
+      "codepoint": "U+106D4",
+      "category": "syllabogram"
+    },
+    "106D5": {
+      "glyph": "𐛕",
+      "sign_id": "A542",
+      "unicode_name": "LINEAR A SIGN A542",
+      "codepoint": "U+106D5",
+      "category": "syllabogram"
+    },
+    "106D6": {
+      "glyph": "𐛖",
+      "sign_id": "A545",
+      "unicode_name": "LINEAR A SIGN A545",
+      "codepoint": "U+106D6",
+      "category": "syllabogram"
+    },
+    "106D7": {
+      "glyph": "𐛗",
+      "sign_id": "A547",
+      "unicode_name": "LINEAR A SIGN A547",
+      "codepoint": "U+106D7",
+      "category": "syllabogram"
+    },
+    "106D8": {
+      "glyph": "𐛘",
+      "sign_id": "A548",
+      "unicode_name": "LINEAR A SIGN A548",
+      "codepoint": "U+106D8",
+      "category": "syllabogram"
+    },
+    "106D9": {
+      "glyph": "𐛙",
+      "sign_id": "A549",
+      "unicode_name": "LINEAR A SIGN A549",
+      "codepoint": "U+106D9",
+      "category": "syllabogram"
+    },
+    "106DA": {
+      "glyph": "𐛚",
+      "sign_id": "A550",
+      "unicode_name": "LINEAR A SIGN A550",
+      "codepoint": "U+106DA",
+      "category": "syllabogram"
+    },
+    "106DB": {
+      "glyph": "𐛛",
+      "sign_id": "A551",
+      "unicode_name": "LINEAR A SIGN A551",
+      "codepoint": "U+106DB",
+      "category": "syllabogram"
+    },
+    "106DC": {
+      "glyph": "𐛜",
+      "sign_id": "A552",
+      "unicode_name": "LINEAR A SIGN A552",
+      "codepoint": "U+106DC",
+      "category": "syllabogram"
+    },
+    "106DD": {
+      "glyph": "𐛝",
+      "sign_id": "A553",
+      "unicode_name": "LINEAR A SIGN A553",
+      "codepoint": "U+106DD",
+      "category": "syllabogram"
+    },
+    "106DE": {
+      "glyph": "𐛞",
+      "sign_id": "A554",
+      "unicode_name": "LINEAR A SIGN A554",
+      "codepoint": "U+106DE",
+      "category": "syllabogram"
+    },
+    "106DF": {
+      "glyph": "𐛟",
+      "sign_id": "A555",
+      "unicode_name": "LINEAR A SIGN A555",
+      "codepoint": "U+106DF",
+      "category": "syllabogram"
+    },
+    "106E0": {
+      "glyph": "𐛠",
+      "sign_id": "A556",
+      "unicode_name": "LINEAR A SIGN A556",
+      "codepoint": "U+106E0",
+      "category": "syllabogram"
+    },
+    "106E1": {
+      "glyph": "𐛡",
+      "sign_id": "A557",
+      "unicode_name": "LINEAR A SIGN A557",
+      "codepoint": "U+106E1",
+      "category": "syllabogram"
+    },
+    "106E2": {
+      "glyph": "𐛢",
+      "sign_id": "A559",
+      "unicode_name": "LINEAR A SIGN A559",
+      "codepoint": "U+106E2",
+      "category": "syllabogram"
+    },
+    "106E3": {
+      "glyph": "𐛣",
+      "sign_id": "A563",
+      "unicode_name": "LINEAR A SIGN A563",
+      "codepoint": "U+106E3",
+      "category": "syllabogram"
+    },
+    "106E4": {
+      "glyph": "𐛤",
+      "sign_id": "A564",
+      "unicode_name": "LINEAR A SIGN A564",
+      "codepoint": "U+106E4",
+      "category": "syllabogram"
+    },
+    "106E5": {
+      "glyph": "𐛥",
+      "sign_id": "A565",
+      "unicode_name": "LINEAR A SIGN A565",
+      "codepoint": "U+106E5",
+      "category": "syllabogram"
+    },
+    "106E6": {
+      "glyph": "𐛦",
+      "sign_id": "A566",
+      "unicode_name": "LINEAR A SIGN A566",
+      "codepoint": "U+106E6",
+      "category": "syllabogram"
+    },
+    "106E7": {
+      "glyph": "𐛧",
+      "sign_id": "A568",
+      "unicode_name": "LINEAR A SIGN A568",
+      "codepoint": "U+106E7",
+      "category": "syllabogram"
+    },
+    "106E8": {
+      "glyph": "𐛨",
+      "sign_id": "A569",
+      "unicode_name": "LINEAR A SIGN A569",
+      "codepoint": "U+106E8",
+      "category": "syllabogram"
+    },
+    "106E9": {
+      "glyph": "𐛩",
+      "sign_id": "A570",
+      "unicode_name": "LINEAR A SIGN A570",
+      "codepoint": "U+106E9",
+      "category": "syllabogram"
+    },
+    "106EA": {
+      "glyph": "𐛪",
+      "sign_id": "A571",
+      "unicode_name": "LINEAR A SIGN A571",
+      "codepoint": "U+106EA",
+      "category": "syllabogram"
+    },
+    "106EB": {
+      "glyph": "𐛫",
+      "sign_id": "A572",
+      "unicode_name": "LINEAR A SIGN A572",
+      "codepoint": "U+106EB",
+      "category": "syllabogram"
+    },
+    "106EC": {
+      "glyph": "𐛬",
+      "sign_id": "A573",
+      "unicode_name": "LINEAR A SIGN A573",
+      "codepoint": "U+106EC",
+      "category": "syllabogram"
+    },
+    "106ED": {
+      "glyph": "𐛭",
+      "sign_id": "A574",
+      "unicode_name": "LINEAR A SIGN A574",
+      "codepoint": "U+106ED",
+      "category": "syllabogram"
+    },
+    "106EE": {
+      "glyph": "𐛮",
+      "sign_id": "A575",
+      "unicode_name": "LINEAR A SIGN A575",
+      "codepoint": "U+106EE",
+      "category": "syllabogram"
+    },
+    "106EF": {
+      "glyph": "𐛯",
+      "sign_id": "A576",
+      "unicode_name": "LINEAR A SIGN A576",
+      "codepoint": "U+106EF",
+      "category": "syllabogram"
+    },
+    "106F0": {
+      "glyph": "𐛰",
+      "sign_id": "A577",
+      "unicode_name": "LINEAR A SIGN A577",
+      "codepoint": "U+106F0",
+      "category": "syllabogram"
+    },
+    "106F1": {
+      "glyph": "𐛱",
+      "sign_id": "A578",
+      "unicode_name": "LINEAR A SIGN A578",
+      "codepoint": "U+106F1",
+      "category": "syllabogram"
+    },
+    "106F2": {
+      "glyph": "𐛲",
+      "sign_id": "A579",
+      "unicode_name": "LINEAR A SIGN A579",
+      "codepoint": "U+106F2",
+      "category": "syllabogram"
+    },
+    "106F3": {
+      "glyph": "𐛳",
+      "sign_id": "A580",
+      "unicode_name": "LINEAR A SIGN A580",
+      "codepoint": "U+106F3",
+      "category": "syllabogram"
+    },
+    "106F4": {
+      "glyph": "𐛴",
+      "sign_id": "A581",
+      "unicode_name": "LINEAR A SIGN A581",
+      "codepoint": "U+106F4",
+      "category": "syllabogram"
+    },
+    "106F5": {
+      "glyph": "𐛵",
+      "sign_id": "A582",
+      "unicode_name": "LINEAR A SIGN A582",
+      "codepoint": "U+106F5",
+      "category": "syllabogram"
+    },
+    "106F6": {
+      "glyph": "𐛶",
+      "sign_id": "A583",
+      "unicode_name": "LINEAR A SIGN A583",
+      "codepoint": "U+106F6",
+      "category": "syllabogram"
+    },
+    "106F7": {
+      "glyph": "𐛷",
+      "sign_id": "A584",
+      "unicode_name": "LINEAR A SIGN A584",
+      "codepoint": "U+106F7",
+      "category": "syllabogram"
+    },
+    "106F8": {
+      "glyph": "𐛸",
+      "sign_id": "A585",
+      "unicode_name": "LINEAR A SIGN A585",
+      "codepoint": "U+106F8",
+      "category": "syllabogram"
+    },
+    "106F9": {
+      "glyph": "𐛹",
+      "sign_id": "A586",
+      "unicode_name": "LINEAR A SIGN A586",
+      "codepoint": "U+106F9",
+      "category": "syllabogram"
+    },
+    "106FA": {
+      "glyph": "𐛺",
+      "sign_id": "A587",
+      "unicode_name": "LINEAR A SIGN A587",
+      "codepoint": "U+106FA",
+      "category": "syllabogram"
+    },
+    "106FB": {
+      "glyph": "𐛻",
+      "sign_id": "A588",
+      "unicode_name": "LINEAR A SIGN A588",
+      "codepoint": "U+106FB",
+      "category": "syllabogram"
+    },
+    "106FC": {
+      "glyph": "𐛼",
+      "sign_id": "A589",
+      "unicode_name": "LINEAR A SIGN A589",
+      "codepoint": "U+106FC",
+      "category": "syllabogram"
+    },
+    "106FD": {
+      "glyph": "𐛽",
+      "sign_id": "A591",
+      "unicode_name": "LINEAR A SIGN A591",
+      "codepoint": "U+106FD",
+      "category": "syllabogram"
+    },
+    "106FE": {
+      "glyph": "𐛾",
+      "sign_id": "A592",
+      "unicode_name": "LINEAR A SIGN A592",
+      "codepoint": "U+106FE",
+      "category": "syllabogram"
+    },
+    "106FF": {
+      "glyph": "𐛿",
+      "sign_id": "A594",
+      "unicode_name": "LINEAR A SIGN A594",
+      "codepoint": "U+106FF",
+      "category": "syllabogram"
+    },
+    "10700": {
+      "glyph": "𐜀",
+      "sign_id": "A595",
+      "unicode_name": "LINEAR A SIGN A595",
+      "codepoint": "U+10700",
+      "category": "syllabogram"
+    },
+    "10701": {
+      "glyph": "𐜁",
+      "sign_id": "A596",
+      "unicode_name": "LINEAR A SIGN A596",
+      "codepoint": "U+10701",
+      "category": "syllabogram"
+    },
+    "10702": {
+      "glyph": "𐜂",
+      "sign_id": "A598",
+      "unicode_name": "LINEAR A SIGN A598",
+      "codepoint": "U+10702",
+      "category": "syllabogram"
+    },
+    "10703": {
+      "glyph": "𐜃",
+      "sign_id": "A600",
+      "unicode_name": "LINEAR A SIGN A600",
+      "codepoint": "U+10703",
+      "category": "syllabogram"
+    },
+    "10704": {
+      "glyph": "𐜄",
+      "sign_id": "A601",
+      "unicode_name": "LINEAR A SIGN A601",
+      "codepoint": "U+10704",
+      "category": "syllabogram"
+    },
+    "10705": {
+      "glyph": "𐜅",
+      "sign_id": "A602",
+      "unicode_name": "LINEAR A SIGN A602",
+      "codepoint": "U+10705",
+      "category": "syllabogram"
+    },
+    "10706": {
+      "glyph": "𐜆",
+      "sign_id": "A603",
+      "unicode_name": "LINEAR A SIGN A603",
+      "codepoint": "U+10706",
+      "category": "syllabogram"
+    },
+    "10707": {
+      "glyph": "𐜇",
+      "sign_id": "A604",
+      "unicode_name": "LINEAR A SIGN A604",
+      "codepoint": "U+10707",
+      "category": "syllabogram"
+    },
+    "10708": {
+      "glyph": "𐜈",
+      "sign_id": "A606",
+      "unicode_name": "LINEAR A SIGN A606",
+      "codepoint": "U+10708",
+      "category": "syllabogram"
+    },
+    "10709": {
+      "glyph": "𐜉",
+      "sign_id": "A608",
+      "unicode_name": "LINEAR A SIGN A608",
+      "codepoint": "U+10709",
+      "category": "syllabogram"
+    },
+    "1070A": {
+      "glyph": "𐜊",
+      "sign_id": "A609",
+      "unicode_name": "LINEAR A SIGN A609",
+      "codepoint": "U+1070A",
+      "category": "syllabogram"
+    },
+    "1070B": {
+      "glyph": "𐜋",
+      "sign_id": "A610",
+      "unicode_name": "LINEAR A SIGN A610",
+      "codepoint": "U+1070B",
+      "category": "syllabogram"
+    },
+    "1070C": {
+      "glyph": "𐜌",
+      "sign_id": "A611",
+      "unicode_name": "LINEAR A SIGN A611",
+      "codepoint": "U+1070C",
+      "category": "syllabogram"
+    },
+    "1070D": {
+      "glyph": "𐜍",
+      "sign_id": "A612",
+      "unicode_name": "LINEAR A SIGN A612",
+      "codepoint": "U+1070D",
+      "category": "syllabogram"
+    },
+    "1070E": {
+      "glyph": "𐜎",
+      "sign_id": "A613",
+      "unicode_name": "LINEAR A SIGN A613",
+      "codepoint": "U+1070E",
+      "category": "syllabogram"
+    },
+    "1070F": {
+      "glyph": "𐜏",
+      "sign_id": "A614",
+      "unicode_name": "LINEAR A SIGN A614",
+      "codepoint": "U+1070F",
+      "category": "syllabogram"
+    },
+    "10710": {
+      "glyph": "𐜐",
+      "sign_id": "A615",
+      "unicode_name": "LINEAR A SIGN A615",
+      "codepoint": "U+10710",
+      "category": "syllabogram"
+    },
+    "10711": {
+      "glyph": "𐜑",
+      "sign_id": "A616",
+      "unicode_name": "LINEAR A SIGN A616",
+      "codepoint": "U+10711",
+      "category": "syllabogram"
+    },
+    "10712": {
+      "glyph": "𐜒",
+      "sign_id": "A617",
+      "unicode_name": "LINEAR A SIGN A617",
+      "codepoint": "U+10712",
+      "category": "syllabogram"
+    },
+    "10713": {
+      "glyph": "𐜓",
+      "sign_id": "A618",
+      "unicode_name": "LINEAR A SIGN A618",
+      "codepoint": "U+10713",
+      "category": "syllabogram"
+    },
+    "10714": {
+      "glyph": "𐜔",
+      "sign_id": "A619",
+      "unicode_name": "LINEAR A SIGN A619",
+      "codepoint": "U+10714",
+      "category": "syllabogram"
+    },
+    "10715": {
+      "glyph": "𐜕",
+      "sign_id": "A620",
+      "unicode_name": "LINEAR A SIGN A620",
+      "codepoint": "U+10715",
+      "category": "syllabogram"
+    },
+    "10716": {
+      "glyph": "𐜖",
+      "sign_id": "A621",
+      "unicode_name": "LINEAR A SIGN A621",
+      "codepoint": "U+10716",
+      "category": "syllabogram"
+    },
+    "10717": {
+      "glyph": "𐜗",
+      "sign_id": "A622",
+      "unicode_name": "LINEAR A SIGN A622",
+      "codepoint": "U+10717",
+      "category": "syllabogram"
+    },
+    "10718": {
+      "glyph": "𐜘",
+      "sign_id": "A623",
+      "unicode_name": "LINEAR A SIGN A623",
+      "codepoint": "U+10718",
+      "category": "syllabogram"
+    },
+    "10719": {
+      "glyph": "𐜙",
+      "sign_id": "A624",
+      "unicode_name": "LINEAR A SIGN A624",
+      "codepoint": "U+10719",
+      "category": "syllabogram"
+    },
+    "1071A": {
+      "glyph": "𐜚",
+      "sign_id": "A626",
+      "unicode_name": "LINEAR A SIGN A626",
+      "codepoint": "U+1071A",
+      "category": "syllabogram"
+    },
+    "1071B": {
+      "glyph": "𐜛",
+      "sign_id": "A627",
+      "unicode_name": "LINEAR A SIGN A627",
+      "codepoint": "U+1071B",
+      "category": "syllabogram"
+    },
+    "1071C": {
+      "glyph": "𐜜",
+      "sign_id": "A628",
+      "unicode_name": "LINEAR A SIGN A628",
+      "codepoint": "U+1071C",
+      "category": "syllabogram"
+    },
+    "1071D": {
+      "glyph": "𐜝",
+      "sign_id": "A629",
+      "unicode_name": "LINEAR A SIGN A629",
+      "codepoint": "U+1071D",
+      "category": "syllabogram"
+    },
+    "1071E": {
+      "glyph": "𐜞",
+      "sign_id": "A634",
+      "unicode_name": "LINEAR A SIGN A634",
+      "codepoint": "U+1071E",
+      "category": "syllabogram"
+    },
+    "1071F": {
+      "glyph": "𐜟",
+      "sign_id": "A637",
+      "unicode_name": "LINEAR A SIGN A637",
+      "codepoint": "U+1071F",
+      "category": "syllabogram"
+    },
+    "10720": {
+      "glyph": "𐜠",
+      "sign_id": "A638",
+      "unicode_name": "LINEAR A SIGN A638",
+      "codepoint": "U+10720",
+      "category": "syllabogram"
+    },
+    "10721": {
+      "glyph": "𐜡",
+      "sign_id": "A640",
+      "unicode_name": "LINEAR A SIGN A640",
+      "codepoint": "U+10721",
+      "category": "syllabogram"
+    },
+    "10722": {
+      "glyph": "𐜢",
+      "sign_id": "A642",
+      "unicode_name": "LINEAR A SIGN A642",
+      "codepoint": "U+10722",
+      "category": "syllabogram"
+    },
+    "10723": {
+      "glyph": "𐜣",
+      "sign_id": "A643",
+      "unicode_name": "LINEAR A SIGN A643",
+      "codepoint": "U+10723",
+      "category": "syllabogram"
+    },
+    "10724": {
+      "glyph": "𐜤",
+      "sign_id": "A644",
+      "unicode_name": "LINEAR A SIGN A644",
+      "codepoint": "U+10724",
+      "category": "syllabogram"
+    },
+    "10725": {
+      "glyph": "𐜥",
+      "sign_id": "A645",
+      "unicode_name": "LINEAR A SIGN A645",
+      "codepoint": "U+10725",
+      "category": "syllabogram"
+    },
+    "10726": {
+      "glyph": "𐜦",
+      "sign_id": "A646",
+      "unicode_name": "LINEAR A SIGN A646",
+      "codepoint": "U+10726",
+      "category": "syllabogram"
+    },
+    "10727": {
+      "glyph": "𐜧",
+      "sign_id": "A648",
+      "unicode_name": "LINEAR A SIGN A648",
+      "codepoint": "U+10727",
+      "category": "syllabogram"
+    },
+    "10728": {
+      "glyph": "𐜨",
+      "sign_id": "A649",
+      "unicode_name": "LINEAR A SIGN A649",
+      "codepoint": "U+10728",
+      "category": "syllabogram"
+    },
+    "10729": {
+      "glyph": "𐜩",
+      "sign_id": "A651",
+      "unicode_name": "LINEAR A SIGN A651",
+      "codepoint": "U+10729",
+      "category": "syllabogram"
+    },
+    "1072A": {
+      "glyph": "𐜪",
+      "sign_id": "A652",
+      "unicode_name": "LINEAR A SIGN A652",
+      "codepoint": "U+1072A",
+      "category": "syllabogram"
+    },
+    "1072B": {
+      "glyph": "𐜫",
+      "sign_id": "A653",
+      "unicode_name": "LINEAR A SIGN A653",
+      "codepoint": "U+1072B",
+      "category": "syllabogram"
+    },
+    "1072C": {
+      "glyph": "𐜬",
+      "sign_id": "A654",
+      "unicode_name": "LINEAR A SIGN A654",
+      "codepoint": "U+1072C",
+      "category": "syllabogram"
+    },
+    "1072D": {
+      "glyph": "𐜭",
+      "sign_id": "A655",
+      "unicode_name": "LINEAR A SIGN A655",
+      "codepoint": "U+1072D",
+      "category": "syllabogram"
+    },
+    "1072E": {
+      "glyph": "𐜮",
+      "sign_id": "A656",
+      "unicode_name": "LINEAR A SIGN A656",
+      "codepoint": "U+1072E",
+      "category": "syllabogram"
+    },
+    "1072F": {
+      "glyph": "𐜯",
+      "sign_id": "A657",
+      "unicode_name": "LINEAR A SIGN A657",
+      "codepoint": "U+1072F",
+      "category": "syllabogram"
+    },
+    "10730": {
+      "glyph": "𐜰",
+      "sign_id": "A658",
+      "unicode_name": "LINEAR A SIGN A658",
+      "codepoint": "U+10730",
+      "category": "syllabogram"
+    },
+    "10731": {
+      "glyph": "𐜱",
+      "sign_id": "A659",
+      "unicode_name": "LINEAR A SIGN A659",
+      "codepoint": "U+10731",
+      "category": "syllabogram"
+    },
+    "10732": {
+      "glyph": "𐜲",
+      "sign_id": "A660",
+      "unicode_name": "LINEAR A SIGN A660",
+      "codepoint": "U+10732",
+      "category": "syllabogram"
+    },
+    "10733": {
+      "glyph": "𐜳",
+      "sign_id": "A661",
+      "unicode_name": "LINEAR A SIGN A661",
+      "codepoint": "U+10733",
+      "category": "syllabogram"
+    },
+    "10734": {
+      "glyph": "𐜴",
+      "sign_id": "A662",
+      "unicode_name": "LINEAR A SIGN A662",
+      "codepoint": "U+10734",
+      "category": "syllabogram"
+    },
+    "10735": {
+      "glyph": "𐜵",
+      "sign_id": "A663",
+      "unicode_name": "LINEAR A SIGN A663",
+      "codepoint": "U+10735",
+      "category": "syllabogram"
+    },
+    "10736": {
+      "glyph": "𐜶",
+      "sign_id": "A664",
+      "unicode_name": "LINEAR A SIGN A664",
+      "codepoint": "U+10736",
+      "category": "syllabogram"
+    },
+    "10740": {
+      "glyph": "𐝀",
+      "sign_id": "A701",
+      "unicode_name": "LINEAR A SIGN A701 A",
+      "codepoint": "U+10740",
+      "category": "fraction",
+      "fraction_letter": "A",
+      "translit": "A",
+      "value": null
+    },
+    "10741": {
+      "glyph": "𐝁",
+      "sign_id": "A702",
+      "unicode_name": "LINEAR A SIGN A702 B",
+      "codepoint": "U+10741",
+      "category": "fraction",
+      "fraction_letter": "B",
+      "translit": "B",
+      "value": null
+    },
+    "10742": {
+      "glyph": "𐝂",
+      "sign_id": "A703",
+      "unicode_name": "LINEAR A SIGN A703 D",
+      "codepoint": "U+10742",
+      "category": "fraction",
+      "fraction_letter": "D",
+      "translit": "D",
+      "value": null
+    },
+    "10743": {
+      "glyph": "𐝃",
+      "sign_id": "A704",
+      "unicode_name": "LINEAR A SIGN A704 E",
+      "codepoint": "U+10743",
+      "category": "fraction",
+      "fraction_letter": "E",
+      "translit": "E",
+      "value": "1/4"
+    },
+    "10744": {
+      "glyph": "𐝄",
+      "sign_id": "A705",
+      "unicode_name": "LINEAR A SIGN A705 F",
+      "codepoint": "U+10744",
+      "category": "fraction",
+      "fraction_letter": "F",
+      "translit": "F",
+      "value": "1/8"
+    },
+    "10745": {
+      "glyph": "𐝅",
+      "sign_id": "A706",
+      "unicode_name": "LINEAR A SIGN A706 H",
+      "codepoint": "U+10745",
+      "category": "fraction",
+      "fraction_letter": "H",
+      "translit": "H",
+      "value": null
+    },
+    "10746": {
+      "glyph": "𐝆",
+      "sign_id": "A707",
+      "unicode_name": "LINEAR A SIGN A707 J",
+      "codepoint": "U+10746",
+      "category": "fraction",
+      "fraction_letter": "J",
+      "translit": "J",
+      "value": "1/2"
+    },
+    "10747": {
+      "glyph": "𐝇",
+      "sign_id": "A708",
+      "unicode_name": "LINEAR A SIGN A708 K",
+      "codepoint": "U+10747",
+      "category": "fraction",
+      "fraction_letter": "K",
+      "translit": "K",
+      "value": null
+    },
+    "10748": {
+      "glyph": "𐝈",
+      "sign_id": "A709",
+      "unicode_name": "LINEAR A SIGN A709 L",
+      "codepoint": "U+10748",
+      "category": "fraction",
+      "fraction_letter": "L",
+      "translit": "L",
+      "value": null
+    },
+    "10749": {
+      "glyph": "𐝉",
+      "sign_id": "A709-2",
+      "unicode_name": "LINEAR A SIGN A709-2 L2",
+      "codepoint": "U+10749",
+      "category": "fraction",
+      "fraction_letter": "L2",
+      "translit": "L2",
+      "value": null
+    },
+    "1074A": {
+      "glyph": "𐝊",
+      "sign_id": "A709-3",
+      "unicode_name": "LINEAR A SIGN A709-3 L3",
+      "codepoint": "U+1074A",
+      "category": "fraction",
+      "fraction_letter": "L3",
+      "translit": "L3",
+      "value": null
+    },
+    "1074B": {
+      "glyph": "𐝋",
+      "sign_id": "A709-4",
+      "unicode_name": "LINEAR A SIGN A709-4 L4",
+      "codepoint": "U+1074B",
+      "category": "fraction",
+      "fraction_letter": "L4",
+      "translit": "L4",
+      "value": null
+    },
+    "1074C": {
+      "glyph": "𐝌",
+      "sign_id": "A709-6",
+      "unicode_name": "LINEAR A SIGN A709-6 L6",
+      "codepoint": "U+1074C",
+      "category": "fraction",
+      "fraction_letter": "L6",
+      "translit": "L6",
+      "value": null
+    },
+    "1074D": {
+      "glyph": "𐝍",
+      "sign_id": "A710",
+      "unicode_name": "LINEAR A SIGN A710 W",
+      "codepoint": "U+1074D",
+      "category": "fraction",
+      "fraction_letter": "W",
+      "translit": "W",
+      "value": null
+    },
+    "1074E": {
+      "glyph": "𐝎",
+      "sign_id": "A711",
+      "unicode_name": "LINEAR A SIGN A711 X",
+      "codepoint": "U+1074E",
+      "category": "fraction",
+      "fraction_letter": "X",
+      "translit": "X",
+      "value": null
+    },
+    "1074F": {
+      "glyph": "𐝏",
+      "sign_id": "A712",
+      "unicode_name": "LINEAR A SIGN A712 Y",
+      "codepoint": "U+1074F",
+      "category": "fraction",
+      "fraction_letter": "Y",
+      "translit": "Y",
+      "value": null
+    },
+    "10750": {
+      "glyph": "𐝐",
+      "sign_id": "A713",
+      "unicode_name": "LINEAR A SIGN A713 OMEGA",
+      "codepoint": "U+10750",
+      "category": "fraction",
+      "fraction_letter": "OMEGA",
+      "translit": "OMEGA",
+      "value": null
+    },
+    "10751": {
+      "glyph": "𐝑",
+      "sign_id": "A714",
+      "unicode_name": "LINEAR A SIGN A714 ABB",
+      "codepoint": "U+10751",
+      "category": "fraction",
+      "fraction_letter": "ABB",
+      "translit": "ABB",
+      "value": null
+    },
+    "10752": {
+      "glyph": "𐝒",
+      "sign_id": "A715",
+      "unicode_name": "LINEAR A SIGN A715 BB",
+      "codepoint": "U+10752",
+      "category": "fraction",
+      "fraction_letter": "BB",
+      "translit": "BB",
+      "value": null
+    },
+    "10753": {
+      "glyph": "𐝓",
+      "sign_id": "A717",
+      "unicode_name": "LINEAR A SIGN A717 DD",
+      "codepoint": "U+10753",
+      "category": "fraction",
+      "fraction_letter": "DD",
+      "translit": "DD",
+      "value": null
+    },
+    "10754": {
+      "glyph": "𐝔",
+      "sign_id": "A726",
+      "unicode_name": "LINEAR A SIGN A726 EYYY",
+      "codepoint": "U+10754",
+      "category": "fraction",
+      "fraction_letter": "EYYY",
+      "translit": "EYYY",
+      "value": null
+    },
+    "10755": {
+      "glyph": "𐝕",
+      "sign_id": "A732",
+      "unicode_name": "LINEAR A SIGN A732 JE",
+      "codepoint": "U+10755",
+      "category": "fraction",
+      "fraction_letter": "JE",
+      "translit": "JE",
+      "value": "3/4"
+    },
+    "10760": {
+      "glyph": "𐝠",
+      "sign_id": "A800",
+      "unicode_name": "LINEAR A SIGN A800",
+      "codepoint": "U+10760",
+      "category": "syllabogram"
+    },
+    "10761": {
+      "glyph": "𐝡",
+      "sign_id": "A801",
+      "unicode_name": "LINEAR A SIGN A801",
+      "codepoint": "U+10761",
+      "category": "syllabogram"
+    },
+    "10762": {
+      "glyph": "𐝢",
+      "sign_id": "A802",
+      "unicode_name": "LINEAR A SIGN A802",
+      "codepoint": "U+10762",
+      "category": "syllabogram"
+    },
+    "10763": {
+      "glyph": "𐝣",
+      "sign_id": "A803",
+      "unicode_name": "LINEAR A SIGN A803",
+      "codepoint": "U+10763",
+      "category": "syllabogram"
+    },
+    "10764": {
+      "glyph": "𐝤",
+      "sign_id": "A804",
+      "unicode_name": "LINEAR A SIGN A804",
+      "codepoint": "U+10764",
+      "category": "syllabogram"
+    },
+    "10765": {
+      "glyph": "𐝥",
+      "sign_id": "A805",
+      "unicode_name": "LINEAR A SIGN A805",
+      "codepoint": "U+10765",
+      "category": "syllabogram"
+    },
+    "10766": {
+      "glyph": "𐝦",
+      "sign_id": "A806",
+      "unicode_name": "LINEAR A SIGN A806",
+      "codepoint": "U+10766",
+      "category": "syllabogram"
+    },
+    "10767": {
+      "glyph": "𐝧",
+      "sign_id": "A807",
+      "unicode_name": "LINEAR A SIGN A807",
+      "codepoint": "U+10767",
+      "category": "syllabogram"
+    }
+  },
+  "aegean": {
+    "10100": {
+      "glyph": "𐄀",
+      "sign_id": "DIV-LINE",
+      "category": "divider",
+      "unicode_name": "AEGEAN WORD SEPARATOR LINE",
+      "codepoint": "U+10100"
+    },
+    "10101": {
+      "glyph": "𐄁",
+      "sign_id": "DIV-DOT",
+      "category": "divider",
+      "unicode_name": "AEGEAN WORD SEPARATOR DOT",
+      "codepoint": "U+10101"
+    },
+    "10107": {
+      "glyph": "𐄇",
+      "sign_id": "AEGEAN-1",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER ONE",
+      "codepoint": "U+10107",
+      "value": 1
+    },
+    "10108": {
+      "glyph": "𐄈",
+      "sign_id": "AEGEAN-2",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TWO",
+      "codepoint": "U+10108",
+      "value": 2
+    },
+    "10109": {
+      "glyph": "𐄉",
+      "sign_id": "AEGEAN-3",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER THREE",
+      "codepoint": "U+10109",
+      "value": 3
+    },
+    "1010A": {
+      "glyph": "𐄊",
+      "sign_id": "AEGEAN-4",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FOUR",
+      "codepoint": "U+1010A",
+      "value": 4
+    },
+    "1010B": {
+      "glyph": "𐄋",
+      "sign_id": "AEGEAN-5",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FIVE",
+      "codepoint": "U+1010B",
+      "value": 5
+    },
+    "1010C": {
+      "glyph": "𐄌",
+      "sign_id": "AEGEAN-6",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SIX",
+      "codepoint": "U+1010C",
+      "value": 6
+    },
+    "1010D": {
+      "glyph": "𐄍",
+      "sign_id": "AEGEAN-7",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SEVEN",
+      "codepoint": "U+1010D",
+      "value": 7
+    },
+    "1010E": {
+      "glyph": "𐄎",
+      "sign_id": "AEGEAN-8",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER EIGHT",
+      "codepoint": "U+1010E",
+      "value": 8
+    },
+    "1010F": {
+      "glyph": "𐄏",
+      "sign_id": "AEGEAN-9",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER NINE",
+      "codepoint": "U+1010F",
+      "value": 9
+    },
+    "10110": {
+      "glyph": "𐄐",
+      "sign_id": "AEGEAN-10",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TEN",
+      "codepoint": "U+10110",
+      "value": 10
+    },
+    "10111": {
+      "glyph": "𐄑",
+      "sign_id": "AEGEAN-20",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TWENTY",
+      "codepoint": "U+10111",
+      "value": 20
+    },
+    "10112": {
+      "glyph": "𐄒",
+      "sign_id": "AEGEAN-30",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER THIRTY",
+      "codepoint": "U+10112",
+      "value": 30
+    },
+    "10113": {
+      "glyph": "𐄓",
+      "sign_id": "AEGEAN-40",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FORTY",
+      "codepoint": "U+10113",
+      "value": 40
+    },
+    "10114": {
+      "glyph": "𐄔",
+      "sign_id": "AEGEAN-50",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FIFTY",
+      "codepoint": "U+10114",
+      "value": 50
+    },
+    "10115": {
+      "glyph": "𐄕",
+      "sign_id": "AEGEAN-60",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SIXTY",
+      "codepoint": "U+10115",
+      "value": 60
+    },
+    "10116": {
+      "glyph": "𐄖",
+      "sign_id": "AEGEAN-70",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SEVENTY",
+      "codepoint": "U+10116",
+      "value": 70
+    },
+    "10117": {
+      "glyph": "𐄗",
+      "sign_id": "AEGEAN-80",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER EIGHTY",
+      "codepoint": "U+10117",
+      "value": 80
+    },
+    "10118": {
+      "glyph": "𐄘",
+      "sign_id": "AEGEAN-90",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER NINETY",
+      "codepoint": "U+10118",
+      "value": 90
+    },
+    "10119": {
+      "glyph": "𐄙",
+      "sign_id": "AEGEAN-100",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER ONE HUNDRED",
+      "codepoint": "U+10119",
+      "value": 100
+    },
+    "1011A": {
+      "glyph": "𐄚",
+      "sign_id": "AEGEAN-200",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TWO HUNDRED",
+      "codepoint": "U+1011A",
+      "value": 200
+    },
+    "1011B": {
+      "glyph": "𐄛",
+      "sign_id": "AEGEAN-300",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER THREE HUNDRED",
+      "codepoint": "U+1011B",
+      "value": 300
+    },
+    "1011C": {
+      "glyph": "𐄜",
+      "sign_id": "AEGEAN-400",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FOUR HUNDRED",
+      "codepoint": "U+1011C",
+      "value": 400
+    },
+    "1011D": {
+      "glyph": "𐄝",
+      "sign_id": "AEGEAN-500",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FIVE HUNDRED",
+      "codepoint": "U+1011D",
+      "value": 500
+    },
+    "1011E": {
+      "glyph": "𐄞",
+      "sign_id": "AEGEAN-600",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SIX HUNDRED",
+      "codepoint": "U+1011E",
+      "value": 600
+    },
+    "1011F": {
+      "glyph": "𐄟",
+      "sign_id": "AEGEAN-700",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SEVEN HUNDRED",
+      "codepoint": "U+1011F",
+      "value": 700
+    },
+    "10120": {
+      "glyph": "𐄠",
+      "sign_id": "AEGEAN-800",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER EIGHT HUNDRED",
+      "codepoint": "U+10120",
+      "value": 800
+    },
+    "10121": {
+      "glyph": "𐄡",
+      "sign_id": "AEGEAN-900",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER NINE HUNDRED",
+      "codepoint": "U+10121",
+      "value": 900
+    },
+    "10122": {
+      "glyph": "𐄢",
+      "sign_id": "AEGEAN-1000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER ONE THOUSAND",
+      "codepoint": "U+10122",
+      "value": 1000
+    },
+    "10123": {
+      "glyph": "𐄣",
+      "sign_id": "AEGEAN-2000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TWO THOUSAND",
+      "codepoint": "U+10123",
+      "value": 2000
+    },
+    "10124": {
+      "glyph": "𐄤",
+      "sign_id": "AEGEAN-3000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER THREE THOUSAND",
+      "codepoint": "U+10124",
+      "value": 3000
+    },
+    "10125": {
+      "glyph": "𐄥",
+      "sign_id": "AEGEAN-4000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FOUR THOUSAND",
+      "codepoint": "U+10125",
+      "value": 4000
+    },
+    "10126": {
+      "glyph": "𐄦",
+      "sign_id": "AEGEAN-5000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FIVE THOUSAND",
+      "codepoint": "U+10126",
+      "value": 5000
+    },
+    "10127": {
+      "glyph": "𐄧",
+      "sign_id": "AEGEAN-6000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SIX THOUSAND",
+      "codepoint": "U+10127",
+      "value": 6000
+    },
+    "10128": {
+      "glyph": "𐄨",
+      "sign_id": "AEGEAN-7000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SEVEN THOUSAND",
+      "codepoint": "U+10128",
+      "value": 7000
+    },
+    "10129": {
+      "glyph": "𐄩",
+      "sign_id": "AEGEAN-8000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER EIGHT THOUSAND",
+      "codepoint": "U+10129",
+      "value": 8000
+    },
+    "1012A": {
+      "glyph": "𐄪",
+      "sign_id": "AEGEAN-9000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER NINE THOUSAND",
+      "codepoint": "U+1012A",
+      "value": 9000
+    },
+    "1012B": {
+      "glyph": "𐄫",
+      "sign_id": "AEGEAN-10000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TEN THOUSAND",
+      "codepoint": "U+1012B",
+      "value": 10000
+    },
+    "1012C": {
+      "glyph": "𐄬",
+      "sign_id": "AEGEAN-20000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER TWENTY THOUSAND",
+      "codepoint": "U+1012C",
+      "value": 20000
+    },
+    "1012D": {
+      "glyph": "𐄭",
+      "sign_id": "AEGEAN-30000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER THIRTY THOUSAND",
+      "codepoint": "U+1012D",
+      "value": 30000
+    },
+    "1012E": {
+      "glyph": "𐄮",
+      "sign_id": "AEGEAN-40000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FORTY THOUSAND",
+      "codepoint": "U+1012E",
+      "value": 40000
+    },
+    "1012F": {
+      "glyph": "𐄯",
+      "sign_id": "AEGEAN-50000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER FIFTY THOUSAND",
+      "codepoint": "U+1012F",
+      "value": 50000
+    },
+    "10130": {
+      "glyph": "𐄰",
+      "sign_id": "AEGEAN-60000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SIXTY THOUSAND",
+      "codepoint": "U+10130",
+      "value": 60000
+    },
+    "10131": {
+      "glyph": "𐄱",
+      "sign_id": "AEGEAN-70000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER SEVENTY THOUSAND",
+      "codepoint": "U+10131",
+      "value": 70000
+    },
+    "10132": {
+      "glyph": "𐄲",
+      "sign_id": "AEGEAN-80000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER EIGHTY THOUSAND",
+      "codepoint": "U+10132",
+      "value": 80000
+    },
+    "10133": {
+      "glyph": "𐄳",
+      "sign_id": "AEGEAN-90000",
+      "category": "integer",
+      "unicode_name": "AEGEAN NUMBER NINETY THOUSAND",
+      "codepoint": "U+10133",
+      "value": 90000
+    }
+  },
+  "operators": {
+    "ku-ro": {
+      "ids": [
+        "AB081",
+        "AB002"
+      ]
+    },
+    "po-to-ku-ro": {
+      "ids": [
+        "AB011",
+        "AB005",
+        "AB081",
+        "AB002"
+      ]
+    },
+    "ki-ro": {
+      "ids": [
+        "AB067",
+        "AB002"
+      ]
+    }
+  },
+  "spec_discrepancies": [
+    {
+      "spec_glyph": "𐙓",
+      "unicode_fact": "U+10653 è AB188 in Unicode",
+      "spec_claim": "lo spec lo indicava come AB118",
+      "action": "usato AB188; usa legacy_aliases=True per forzare AB118"
+    }
+  ],
+  "legacy_glyph_aliases": {
+    "𐙓": {
+      "as_sign_id": "AB118",
+      "actual_sign_id": "AB188"
+    }
+  }
+}

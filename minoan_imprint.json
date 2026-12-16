@@ -1,0 +1,761 @@
+{
+  "altri_logogrammi": [
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "glossa": "OVIS",
+      "livello": "b",
+      "nota": "Logogramma frequente in Lineare A, conservato in Lineare B. Conteggio nel nostro corpus non verificato qui.",
+      "segno": "*21",
+      "significato": "pecora (ovis)"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "glossa": "CAP",
+      "livello": "b",
+      "nota": "Come sopra.",
+      "segno": "*22",
+      "significato": "capra (capra)"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "glossa": "BOS",
+      "livello": "b",
+      "nota": "Come sopra.",
+      "segno": "*23",
+      "significato": "bovino (bos)"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "glossa": "SUS",
+      "livello": "b",
+      "nota": "Come sopra.",
+      "segno": "*85",
+      "significato": "maiale (sus)"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "glossa": "CYP",
+      "livello": "b",
+      "nota": "Come sopra.",
+      "segno": "*303",
+      "significato": "cipero (cyperus)"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "glossa": "TELA",
+      "livello": "b",
+      "nota": "Come sopra.",
+      "segno": "*54",
+      "significato": "tessuto (tela)"
+    }
+  ],
+  "amministrazione": [
+    {
+      "fonte": "World History Encyclopedia, 'Linear A Script' / 'Zakros', https://www.worldhistory.org/Linear_A_Script/ e https://www.worldhistory.org/Zakros/ (risultati di ricerca 2026-12-10); https://examexplained.com.au/hsc/ancient-history/syllabus/ancient-societies/minoan-economy-trade-and-the-sea",
+      "livello": "b",
+      "nota": "Magazzini con grandi pithoi per olio, vino e grano; registri in Lineare A (tavolette, sigillature, roundels). Le tavolette non erano fatte per durare: argilla non cotta, registri probabilmente annuali. La maggior parte del corpus sopravvissuto viene dagli ultimi decenni di LM IB, quando gli incendi c. 1450 a.C. cuociono le tavolette.",
+      "valore": "Economia redistributiva palaziale: raccolta, immagazzinamento e ridistribuzione del surplus agricolo",
+      "voce": "amministrazione_palaziale"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "livello": "b",
+      "nota": "Usata c. 1800-1450 a.C.; adattata in Lineare B dai Micenei per il greco. Circa 1.400 iscrizioni sopravvissute secondo GORILA (1.427) e circa 7.400 segni; il nostro corpus ne conta 1.712 (criteri diversi, vedi RESEARCH.md). Trovata a Creta e, fuori Creta, a Rodi, Tera, Cicladi, Micene, Argo, Mileto.",
+      "valore": "Lineare A: scrittura logosillabica, oltre 300 segni con varianti, nucleo di circa 90 segni frequenti; 4 categorie: sillabogrammi, legature, ideogrammi, numerali e segni metrici",
+      "voce": "scrittura_lineare_a"
+    }
+  ],
+  "che_cosa_e": "Imprinting tra virgolette, cioè metafora: fatti verificati incisi come riferimento dentro la piattaforma. Non è coscienza dell'algoritmo, non è comprensione, non è decifrazione. Ogni voce ha fonte e livello di valutazione (a) corroborato, (b) compatibile ma non provato, (c) non supportato/inconcludente. Dove la fonte non dice, il valore è \"non noto\".",
+  "commercio": [
+    {
+      "fonte": "World History Encyclopedia, 'Linear A Script' / 'Zakros', https://www.worldhistory.org/Linear_A_Script/ e https://www.worldhistory.org/Zakros/ (risultati di ricerca 2026-12-10); https://thehistoryprofessor.com/article/trade-networks-of-the-minoans-connecting-crete-to-the-ancient-world/",
+      "livello": "b",
+      "nota": "Esportazioni: ceramica fine, olio d'oliva, vino, tessuti, lana, oli profumati, porpora, metalli lavorati. Importazioni: rame (Cipro), stagno, oro, argento, avorio, pietre preziose; Creta non ha rame né stagno in quantità significativa. Egitto: i Cretesi sono i Keftiu dei testi egiziani; affreschi in stile minoico ad Avaris (Tell el-Dab'a). Palazzi come centri di redistribuzione, non solo destinatari passivi.",
+      "valore": "Rete marittima: Cicladi, Grecia continentale, Cipro, Levante, Egitto, Anatolia",
+      "voce": "commercio_marittimo"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Linear A Script' / 'Zakros', https://www.worldhistory.org/Linear_A_Script/ e https://www.worldhistory.org/Zakros/ (risultati di ricerca 2026-12-10); Wikipedia, 'Malia (archaeological site)', https://en.wikipedia.org/wiki/Malia_(archaeological_site) (risultati di ricerca 2026-12-10)",
+      "livello": "b",
+      "nota": "Kommos: entrepôt internazionale dove i mercanti minoici incontravano navi dall'Africa e dal Vicino Oriente (fonti secondarie). Malia: un porto potrebbe essere esistito a Mill Beach, interpretazione incerta.",
+      "valore": "Porti: Zakros (est, verso Egitto e Levante), Kommos (sud, porto di Festo e Haghia Triada), Malia (costa nord, porto incerto)",
+      "voce": "porti"
+    }
+  ],
+  "contesti_strutturali": [
+    {
+      "fonte": "Riconoscimento contestuale 2026-12-10",
+      "livello": "a",
+      "nota": "Conteggio riportato nel riconoscimento contestuale; unità di misura non ridefinita in RESEARCH.md, non ricontato qui.",
+      "valore_riportato": 198,
+      "voce": "OGGETTO_Z"
+    },
+    {
+      "fonte": "Riconoscimento contestuale 2026-12-10; ACADEMIC_SOURCES.md §9.1",
+      "livello": "a",
+      "nota": "Conteggio riportato nel riconoscimento contestuale; unità di misura non ridefinita in RESEARCH.md, non ricontato qui. Contesto più numeroso e più difficile da modellare (top-1 8,4% ± 6,1 nel riconoscimento contestuale).",
+      "valore_riportato": 1054,
+      "voce": "ROUNDEL_W"
+    },
+    {
+      "fonte": "Riconoscimento contestuale 2026-12-10",
+      "livello": "a",
+      "nota": "Conteggio riportato nel riconoscimento contestuale; unità di misura non ridefinita in RESEARCH.md, non ricontato qui.",
+      "valore_riportato": 35,
+      "voce": "PAGINA_TOTALE"
+    },
+    {
+      "fonte": "Riconoscimento contestuale 2026-12-10",
+      "livello": "a",
+      "nota": "Conteggio riportato nel riconoscimento contestuale; unità di misura non ridefinita in RESEARCH.md, non ricontato qui.",
+      "valore_riportato": 94,
+      "voce": "PAGINA_MERCE"
+    },
+    {
+      "fonte": "Riconoscimento contestuale 2026-12-10",
+      "livello": "a",
+      "nota": "Conteggio riportato nel riconoscimento contestuale; unità di misura non ridefinita in RESEARCH.md, non ricontato qui.",
+      "valore_riportato": 196,
+      "voce": "PAGINA_PAROLA"
+    },
+    {
+      "fonte": "Riconoscimento contestuale 2026-12-10",
+      "livello": "a",
+      "nota": "Conteggio riportato nel riconoscimento contestuale; unità di misura non ridefinita in RESEARCH.md, non ricontato qui.",
+      "valore_riportato": 135,
+      "voce": "ALTRO"
+    }
+  ],
+  "contesto_storico_generale": [
+    {
+      "fonte": "World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri",
+      "livello": "b",
+      "nota": "Entrambi gli schemi sono convenzioni storiografiche, non date assolute certe; le date assolute sono contestate (vedi thera_alta_bassa).",
+      "tema": "cronologia",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Evans: EM c. 3100-2100, MM c. 2100-1700, LM c. 1700-1100 a.C. Schema palaziale (Platon): Prepalaziale prima del 1900, Protopalaziale c. 1900-1700, Neopalaziale c. 1700-1450, Postpalaziale c. 1450-1100 a.C.",
+      "voce": "cronologia_evans_e_schema_palaziale"
+    },
+    {
+      "fonte": "Nakassis, Galaty e Parkinson 2010, 'State and Society', in Cline (ed.), The Oxford Handbook of the Bronze Age Aegean, Oxford University Press, cap. 18 (PDF: https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf); Manning 2012, in Cline (ed.), Oxford Handbook of the Bronze Age Aegean (tabella cronologica, via ACADEMIC_SOURCES.md §10.1)",
+      "livello": "b",
+      "nota": "La differenza riflette cronologie alta e bassa e diversi criteri di fase; non è un errore di uno dei due lavori.",
+      "tema": "cronologia",
+      "url": "https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf",
+      "valore": "Neopalaziale: ca. 1725-1500 a.C. (MM III-LM IB) secondo Nakassis et al. 2010; c. 1700-1470 a.C. secondo la tabella Manning 2012. Le due datazioni differiscono di circa 25-30 anni all'inizio e alla fine: disaccordo registrato, nessuna scelta.",
+      "voce": "neopalaziale_date"
+    },
+    {
+      "fonte": "Manning et al. 2014, 'Dating the Thera (Santorini) eruption: archaeological and scientific evidence supporting a high chronology', Antiquity 88, 1164-1179 (https://www.academia.edu/96550819/Dating_the_Thera_Santorini_eruption_archaeological_and_scientific_evidence_supporting_a_high_chronology)",
+      "livello": "b",
+      "nota": "Data radiocarbonio più precisa citata in letteratura: 1627-1600 a.C. (ramo di ulivo di Therasia); contestata da Cherubini et al. 2013 sulla dendrocronologia dell'ulivo. Nessuna data singola è consenso.",
+      "tema": "cronologia",
+      "url": "https://www.academia.edu/96550819/Dating_the_Thera_Santorini_eruption_archaeological_and_scientific_evidence_supporting_a_high_chronology",
+      "valore": "Eruzione di Thera (Santorini), fine di LM IA: cronologia 'alta' (radiocarbonio) nella seconda metà del XVII sec. a.C.; cronologia 'bassa' (archeologica, sincronismi con l'Egitto) nella seconda metà del XVI - inizio XV sec. a.C. Manning et al. 2014 sostengono la cronologia alta; il dibattito resta aperto.",
+      "voce": "thera_alta_bassa"
+    },
+    {
+      "fonte": "Manning 2010, cap. 34 in Cline (ed.), Oxford Handbook of the Bronze Age Aegean, pp. 457-474 (riassunto verificato via Ancient World Magazine, https://www.ancientworldmagazine.com/articles/island-shattered-eruption-thera/)",
+      "livello": "b",
+      "nota": "Tra eruzione e distruzioni passano circa 50 anni nella cronologia bassa e circa 150 anni nella cronologia alta.",
+      "tema": "cronologia",
+      "url": "https://www.ancientworldmagazine.com/articles/island-shattered-eruption-thera/",
+      "valore": "L'eruzione di Thera avvenne alla fine di LM IA; i palazzi di Creta furono distrutti alla fine della fase successiva, LM IB. L'idea che l'eruzione abbia causato direttamente la caduta dei palazzi minoici non è più sostenuta.",
+      "voce": "thera_non_causa_diretta_della_fine"
+    },
+    {
+      "fonte": "UNESCO, Minoan Palatial Centres, https://whc.unesco.org/en/list/1733/ (pagina ufficiale aperta il 2026-12-10)",
+      "livello": "a",
+      "nota": "I centri erano poli amministrativi, economici, religiosi e culturali della società minoica (UNESCO, sintesi e criteri).",
+      "tema": "palazzi",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Minoan Palatial Centres: sei siti (Knossos, Phaistos, Malia, Zakros, Zominthos, Kydonia), Creta, datati 1900-1100 a.C.; civiltà minoica 2800-1100 a.C. Iscritti UNESCO 2025, proprietà 1733, criteri (ii), (iii), (iv), (vi).",
+      "voce": "unesco_sei_centri"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri; UNESCO, https://whc.unesco.org/en/list/1733/ (Knossos il più grande; ricostruzioni di Evans: autenticità)",
+      "livello": "b",
+      "nota": "Le ricostruzioni di Evans sono documentate ma compromettono in parte forma e progetto originari (UNESCO, Authenticity).",
+      "tema": "palazzi",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Knossos: il più grande dei palazzi; occupazione della collina di Kephala dal Neolitico (c. 7000 a.C.); primi palazzi c. 1900 a.C., ricostruiti c. 1700 a.C.; scavi di Arthur Evans dal 1900, con ricostruzioni in cemento documentate e criticate.",
+      "voce": "knossos"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri",
+      "livello": "b",
+      "nota": "Phaistos guarda la piana di Messara; Malia è sulla costa nord; Zakros è sulla costa orientale, in una baia riparata (UNESCO, descrizione dei siti).",
+      "tema": "palazzi",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Phaistos, Malia, Zakros: i primi palazzi furono costruiti intorno al 2000-1900 a.C.; distrutti da terremoti e incendi, furono ricostruiti intorno al 1700 a.C. come secondi palazzi, più grandi.",
+      "voce": "phaistos_malia_zakros"
+    },
+    {
+      "fonte": "Sakellarakis e Panagiotopoulos 2006, 'Minoan Zominthos', in Gavrilaki e Tzifopoulos (eds.), Mylopotamos from antiquity to the present, Rethymnon, pp. 47-75 (atti di convegno; copia consultata via Scribd, https://www.scribd.com/document/377717646/Panagiotopoulos-Minoan-Zominthos-2006); UNESCO, https://whc.unesco.org/en/list/1733/",
+      "livello": "b",
+      "nota": "Scoperto da Yannis Sakellarakis nel 1982; scavi 1983-1990 e dal 2005, diretti dopo il 2010 da Efi Sapouna-Sakellaraki. Le misure precise (1.600 m²) sono degli atti 2006, non della pagina UNESCO.",
+      "tema": "palazzi",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Zominthos: altopiano a 1.187 m sulle pendici settentrionali del Monte Ida (Psiloritis), a circa 7,5 km a ovest di Anogia, sulla via tra Knossos e la Grotta Idea (Idaean Cave). Grande edificio neopalaziale (oltre 1.600 m², oltre 100 stanze al piano terra, officina di ceramica), abbandonato dopo un terremoto intorno al 1600 a.C. Componente UNESCO 2025.",
+      "voce": "zominthos"
+    },
+    {
+      "fonte": "Swedish Institute at Athens, 'Kastelli hill, Chania (1969-2014)', https://www.sia.gr/en/articles.php?tid=366; UNESCO, https://whc.unesco.org/en/list/1733/ (Integrity: estensione di Kydonia non ancora determinata)",
+      "livello": "b",
+      "nota": "Scavi greco-svedesi dal 1964.",
+      "tema": "palazzi",
+      "url": "https://www.sia.gr/en/articles.php?tid=366",
+      "valore": "Kydonia: sotto la città vecchia di Chania, collina di Kastelli; insediamento LM IA distrutto da incendio in LM IB (c. 1480-1425 a.C.); identificazione con la Kydonia delle fonti proposta, non certa. L'estensione completa del sito sotto la città moderna non è ancora determinata (UNESCO).",
+      "voce": "kydonia"
+    },
+    {
+      "doi": "10.1111/1095-9270.12328",
+      "fonte": "Shaw 2019, 'The Earliest Harbour Installations on Aegean Foreshores', International Journal of Nautical Archaeology 48.1, 85-102, DOI 10.1111/1095-9270.12328 (https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/Kommos-Shaw2019.pdf); Shaw e Shaw 2006, Kommos: A Minoan Harbor Town and Greek Sanctuary in Southern Crete",
+      "livello": "a",
+      "nota": "L'identificazione degli edifici T e P come rimessaggi per navi è un'interpretazione plausibile degli scavatori, non una certezza.",
+      "tema": "palazzi",
+      "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/Kommos-Shaw2019.pdf",
+      "valore": "Kommos: città portuale minoica sulla costa della piana di Messara, porto di Festo e Haghia Triada; installazioni portuali (scivolo MM II, edifici T e P con lunghe gallerie interpretate come rimessaggi per navi). Scavi di Joseph e Maria Shaw dal 1976 (University of Toronto).",
+      "voce": "kommos_porto"
+    },
+    {
+      "fonte": "Nakassis, Galaty e Parkinson 2010, 'State and Society', in Cline (ed.), The Oxford Handbook of the Bronze Age Aegean, Oxford University Press, cap. 18 (PDF: https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf)",
+      "livello": "a",
+      "nota": "Le date sono quelle del capitolo Oxford Handbook 2010; differiscono di circa 25 anni da quelle Manning 2012 (vedi neopalaziale_date).",
+      "tema": "societa_politica",
+      "url": "https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf",
+      "valore": "Gli stati egei si formano dall'inizio dell'età del Bronzo Medio: stati Protopalaziali (c. 1900-1725 a.C., MM IB-MM II) e Neopalaziali (c. 1725-1500 a.C., MM III-LM IB) a Creta. Territori di circa 1.500 km², insediamenti centrali di 20-100 ettari.",
+      "voce": "formazione_degli_stati"
+    },
+    {
+      "fonte": "Schoep 2012, 'Crete', in Cline (ed.), The Oxford Handbook of the Bronze Age Aegean, Oxford University Press, pp. 113-125 (capitolo peer-reviewed; metadati verificati via ricerca 2026-12-10)",
+      "livello": "b",
+      "nota": "Nessuna delle due posizioni è consenso; la questione resta aperta. Il capitolo non è stato aperto integralmente (testo a pagamento).",
+      "tema": "societa_politica",
+      "url": "https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf",
+      "valore": "Quanto fosse centralizzato il sistema è contestato: Evans propose un unico sistema centralizzato sotto Cnosso; Ilse Schoep sostiene un sistema più decentrato o 'eterarchico', con più gruppi di élite che controllavano magazzini e archivi sovrapposti, sulla base della distribuzione degli archivi e delle diverse mani scribali nei vari luoghi di ritrovamento.",
+      "voce": "centralizzazione_dibattito"
+    },
+    {
+      "fonte": "Nakassis, Galaty e Parkinson 2010, 'State and Society', in Cline (ed.), The Oxford Handbook of the Bronze Age Aegean, Oxford University Press, cap. 18 (PDF: https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf)",
+      "livello": "b",
+      "nota": "La distinzione corporate/network è il quadro di Blanton et al. 1996 applicato da Nakassis et al. 2010: è un'interpretazione, non un fatto osservato.",
+      "tema": "societa_politica",
+      "url": "https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf",
+      "valore": "Gli stati minoici (Protopalaziale e Neopalaziale) perseguivano strategie politiche 'corporative' e orientate al gruppo: coesione di gruppo, ideologie che valorizzano conoscenza e rituale, finanziamento tramite produzione e ridistribuzione di beni di sussistenza; diversi dagli stati micenei, a strategia 'di rete' e governo individuale. I palazzi minoici sono progettati intorno a una grande corte centrale.",
+      "voce": "strategia_corporativa"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri",
+      "livello": "b",
+      "nota": "L'influenza di Cnosso dopo il 1700 a.C. è un'ipotesi con accordo generale, non un fatto certo; il ruolo dei palazzi resta dibattuto.",
+      "tema": "societa_politica",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Il rapporto tra i palazzi e la struttura di potere sull'isola non è chiaro per mancanza di prove archeologiche e letterarie. C'è accordo generale che fino al 1700 a.C. i palazzi fossero indipendenti tra loro e che dopo siano venuti sotto l'influenza di Cnosso, per la maggiore uniformità architettonica.",
+      "voce": "rapporto_palazzi_potere_non_chiaro"
+    },
+    {
+      "fonte": "Nakassis, Galaty e Parkinson 2010, 'State and Society', in Cline (ed.), The Oxford Handbook of the Bronze Age Aegean, Oxford University Press, cap. 18 (PDF: https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf); UNESCO, https://whc.unesco.org/en/list/1733/ (criterio iv: sistemi di stoccaggio e integrazione funzionale)",
+      "livello": "b",
+      "nota": "Esisteva anche attività economica fuori dal controllo dei palazzi: la ridistribuzione non era totale.",
+      "tema": "economia_commercio",
+      "url": "https://sites.utexas.edu/scripts/wp-content/uploads/sites/3428/2017/05/nakassis_galaty_parkinson_2010_OHBAA_letter.pdf",
+      "valore": "Economia redistributiva palaziale: il surplus agricolo (grano, olio d'oliva, vino, lana) veniva raccolto dai villaggi circostanti, immagazzinato centralmente nei magazzini con grandi pithoi e ridistribuito ad artigiani, personale religioso e lavoratori. Lo stoccaggio di derrate era esteso sia nei palazzi Protopalaziali sia in quelli Neopalaziali.",
+      "voce": "economia_redistributiva"
+    },
+    {
+      "fonte": "UNESCO, https://whc.unesco.org/en/list/1733/ (criterio iii: sviluppo dei primi sistemi economici, inclusi agricoltura, allevamento e commercio marittimo)",
+      "livello": "a",
+      "nota": "I prodotti specifici (olio, vino, grano) sono attestati dai magazzini con pithoi; le quantità per singolo sito non sono qui riportate.",
+      "tema": "economia_commercio",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Agricoltura e allevamento: la documentazione UNESCO cita agricoltura, allevamento e commercio marittimo come sistemi economici dei centri palaziali; i magazzini conservavano olio, vino e grano su scala industriale.",
+      "voce": "agricoltura_allevamento"
+    },
+    {
+      "fonte": "UNESCO, https://whc.unesco.org/en/list/1733/ (criteri ii e iii: commercio con le civiltà egizia e micenea); World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri per l'elenco dei partner",
+      "livello": "b",
+      "nota": "L'elenco dei partner è da World History Encyclopedia, incrociata con UNESCO per il ruolo di polo commerciale; non è una lista UNESCO.",
+      "tema": "economia_commercio",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Rete marittima: Creta era un polo centrale delle interazioni mediterranee nell'età del Bronzo; i centri palaziali trasmettevano pratiche artistiche, tecnologiche e amministrative e facilitavano commercio, influenza artistica e diffusione tecnologica in tutto il Mediterraneo orientale. Partner: Cicladi, Grecia continentale, Cipro, Levante, Egitto, Anatolia.",
+      "voce": "rete_marittima"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri (merci scambiate); UNESCO, https://whc.unesco.org/en/list/1733/ (criterio ii: polo commerciale)",
+      "livello": "b",
+      "nota": "Le rotte esatte dello stagno (Anatolia, Vicino Oriente, o più lontano) sono dibattute e non sono qui affermate.",
+      "tema": "economia_commercio",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Creta non ha rame né stagno in quantità significativa: per produrre il bronzo i minoici importavano rame (soprattutto da Cipro) e stagno da molto lontano, e in cambio esportavano ceramica fine, olio d'oliva, vino, tessuti, lana e oli profumati.",
+      "voce": "metalli_importati"
+    },
+    {
+      "doi": "10.1111/1095-9270.12328",
+      "fonte": "Shaw 2019, International Journal of Nautical Archaeology 48.1, 85-102, DOI 10.1111/1095-9270.12328; Shaw e Shaw 2006, Kommos (monografia)",
+      "livello": "b",
+      "nota": "La provenienza delle ceramiche è attestata dagli scavi Shaw; l'uso delle strutture come cantieri/magazzini è interpretazione degli scavatori.",
+      "tema": "economia_commercio",
+      "url": "https://www.ancientportsantiques.com/wp-content/uploads/Documents/PLACES/Crete-Cyprus/Kommos-Shaw2019.pdf",
+      "valore": "Kommos era un porto internazionale: vi sono state trovate ceramiche provenienti da Grecia centrale, Cicladi, Cipro, coste orientali del Mediterraneo ed Egitto. Le grandi strutture colonnate presso la spiaggia erano probabilmente cantieri navali o magazzini.",
+      "voce": "kommos_commercio_internazionale"
+    },
+    {
+      "doi": "10.1017/S0068245400019729",
+      "fonte": "Peatfield 1983, 'The Topography of Minoan Peak Sanctuaries', The Annual of the British School at Athens 78, 273-279, DOI 10.1017/S0068245400019729 (https://m.sheaf.less.rest/ARP5U7); Peatfield 1992, 'Rural Ritual in Bronze Age Crete: The Peak Sanctuary at Atsipadhes', Cambridge Archaeological Journal 2(1), 59-87",
+      "livello": "a",
+      "nota": "Il numero 25 è quello di Peatfield 1992; oltre 50 è il numero dei siti proposti in letteratura, non tutti confermati.",
+      "tema": "religione",
+      "url": "https://m.sheaf.less.rest/ARP5U7",
+      "valore": "Santuari di vetta: oltre 50 siti sono stati proposti come santuari di vetta in tutta Creta; circa 25 hanno caratteristiche di reperti e topografia sufficientemente simili da giustificare l'identificazione come santuari di vetta. Reperti tipici: figurine votive di argilla (umani, animali, arti staccati) e ciottoli levigati dall'acqua. Legame con la pastorizia transumante di pecore e capre.",
+      "voce": "santuari_vetta_peatfield"
+    },
+    {
+      "fonte": "Peatfield 1992, Cambridge Archaeological Journal 2(1), 59-87 (https://www.academia.edu/88531151/Rural_Ritual_in_Bronze_Age_Crete_The_Peak_Sanctuary_at_Atsipadhes); Peatfield 1994, 'The Atsipadhes Korakias Peak Sanctuary Project', Classics Ireland 1 (https://www.classicsireland.com/1994/Peatfield94.html)",
+      "livello": "a",
+      "nota": "I santuari di vetta nacquero verso la fine dell'EM (c. 2300 a.C.), circa 400 anni prima dei palazzi (c. 1900 a.C.).",
+      "tema": "religione",
+      "url": "https://www.classicsireland.com/1994/Peatfield94.html",
+      "valore": "Atsipadhes Korakias (Rethymnon): santuario di vetta rurale e povero, scavato da Peatfield nel 1989; oltre 7.500 reperti registrati con distribuzione spaziale. Controbilancia i santuari di élite legati ai centri palaziali: il culto di vetta era anche risposta rituale al paesaggio sfruttato da contadini e pastori, non pellegrinaggio remoto e arduo.",
+      "voce": "atsipadhes_santuario_rurale"
+    },
+    {
+      "fonte": "Peatfield 1992, Cambridge Archaeological Journal 2(1), 59-87; Peatfield 1983, Annual of the British School at Athens 78, 273-279",
+      "livello": "b",
+      "nota": "Le grotte sacre sono attestate archeologicamente; l'identificazione di Psychro con la Grotta Dittea del mito greco è un'identificazione tradizionale, non un fatto scavato.",
+      "tema": "religione",
+      "url": "https://www.classicsireland.com/1994/Peatfield94.html",
+      "valore": "Monte Iouktas (Juktas), a sud di Cnosso, è il santuario di vetta più grande, ricco, costruito e longevo; Petsofas, sopra Palaikastro, fu il primo identificato (Myres, 1903). Iouktas è atipico rispetto agli altri santuari di vetta; le grotte sacre (Kamares sul Monte Ida, Psychro sull'altopiano di Lasithi, Grotta Idea) ricevettero offerte per secoli.",
+      "voce": "jouktas_petsofas"
+    },
+    {
+      "fonte": "Peatfield 1983 e 1992 (limiti interpretativi dei votivi); UNESCO, https://whc.unesco.org/en/list/1733/ (criterio iii: pratiche religiose attestate archeologicamente)",
+      "livello": "a",
+      "nota": "Nessuna affermazione su singole divinità o su singoli riti è fatta qui.",
+      "tema": "religione",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Nomi di divinità, riti e credenze dei minoici non sono attestati da testi leggibili del periodo: ciò che si sa della religione viene da santuari, figurine, affreschi e oggetti rituali. Le figurine con serpenti, le corna di consacrazione, le doppie asce, i tori e gli alberi sacri ricorrono nell'immaginario religioso, ma il loro significato preciso resta incerto.",
+      "voce": "religione_limite_conoscenza"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri; UNESCO, https://whc.unesco.org/en/list/1733/ (arco 1900-1100 a.C., fasi postpalaziali incluse)",
+      "livello": "b",
+      "nota": "Nessuna delle tre cause proposte è consenso; la sequenza (distruzioni LM IB, Cnosso che continua) è quella generalmente accettata.",
+      "tema": "fine",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "Alla fine di LM IB (c. 1450 a.C.) i palazzi di Creta — tranne Cnosso — furono distrutti e in gran parte abbandonati. La causa delle distruzioni diffuse resta dibattuta: conquista micenea dalla Grecia continentale, rivolta interna o catastrofe naturale. Cnosso continuò sotto amministrazione micenea fino a circa il 1375 a.C.",
+      "voce": "distruzioni_lm_ib"
+    },
+    {
+      "fonte": "Khan Academy / Smarthistory, 'Knossos', https://www.khanacademy.org/humanities/ancient-art-civilizations/aegean-art1/minoan/a/knossos (sintesi didattica accademica, incrociata con UNESCO per l'arco 1900-1100 a.C.)",
+      "livello": "b",
+      "nota": "La ricostruzione post-1450 è diversa da quella neopalaziale: niente più muratura in pietra calcarea per l'esterno, nuove pareti interne, Sala del Trono ridisegnata con i grifoni.",
+      "tema": "fine",
+      "url": "https://www.khanacademy.org/humanities/ancient-art-civilizations/aegean-art1/minoan/a/knossos",
+      "valore": "Periodo postpalaziale (LM II-IIIA, c. 1450-1370 a.C.): Cnosso viene ricostruita dopo le distruzioni ma in modo diverso — niente più muratura in pietra calcarea per l'esterno, nuove pareti interne che cambiano la circolazione, Sala del Trono ridisegnata con i grifoni. L'amministrazione resta complessa, ma con una lingua diversa da quella minoica.",
+      "voce": "postpalaziale_knossos"
+    },
+    {
+      "fonte": "UNESCO, https://whc.unesco.org/en/list/1733/ (civiltà fiorita nel corso di due millenni, 2800-1100 a.C.); World History Encyclopedia, 'Minoan Civilization' (https://www.worldhistory.org/audioplayer/en/1-80/), incrociata con UNESCO (https://whc.unesco.org/en/list/1733/) per l'arco cronologico e i sei centri",
+      "livello": "b",
+      "nota": "Il 'crollo dell'età del Bronzo' intorno al 1200 a.C. riguarda tutto l'Egeo e il Mediterraneo orientale, non solo Creta; le sue cause sono dibattute e non sono qui affermate.",
+      "tema": "fine",
+      "url": "https://whc.unesco.org/en/list/1733/",
+      "valore": "La civiltà palaziale minoica si chiude nel periodo postpalaziale: Cnosso viene abbandonata come palazzo, la popolazione si ritira in siti rifugio difendibili, e il crollo generalizzato dell'età del Bronzo intorno al 1200 a.C. chiude il periodo. L'arco complessivo della civiltà minoica è 2800-1100 a.C. (UNESCO).",
+      "voce": "fine_civilta_palaziale"
+    }
+  ],
+  "corpus": [
+    {
+      "fonte": "RESEARCH.md §2",
+      "fonte_trascrizioni": "GORILA (Godart e Olivier), via G. Douros / lineara.xyz (Robert Hogan)",
+      "livello": "a",
+      "nota": "Solo corpus reale, 3 fixture escluse. Snapshot archiviato 2026-12-09, SHA-256 9a14cc300201ac8ed07563c09b92142ab59de91a74e646b2e743ca6aeb695f5e.",
+      "siti": 62,
+      "tavolette": 1712,
+      "token": 11025,
+      "unita": 7984,
+      "voce": "corpus_di_riferimento"
+    }
+  ],
+  "data": "2026-12-10 (aggiornamento: contesto storico generale, solo storia, fonti attendibili)",
+  "escluso": [
+    "Cronologia generale Neopalaziale / LM I: ORA VERIFICATA (vedi periodo, con disaccordo alta/bassa registrato).",
+    "Nomi estesi di KH, PH, ZA e tipi di sito: ORA VERIFICATI (vedi siti; Kydonia come proposta, non certezza).",
+    "Segno di VIR: ORA VERIFICATO: *100/102, U+10647 (vedi merci).",
+    "Etichette 'commerciale' o 'religiosa' per singola tavoletta: non definibili dai dati, nessuna tavoletta è etichettata così; non attribuite.",
+    "Funzioni di singole tavolette, roundels o tavole: non attribuite. Le funzioni indicate sono per tipo di oggetto, a livello (b), non per singola tavoletta.",
+    "Legature A518/A587 e logogrammi di spezie: non censiti, solo leva futura (Pierini 2025; Salgarella et al. 2025).",
+    "NI / AB030 come merce: non verificata, esclusa (Hogan 2026 la usa come merce; il progetto no).",
+    "Frazioni W, X, Y e altre lettere: non valorizzate (RESEARCH.md §3).",
+    "Qualsiasi affermazione sulla lingua, sul significato delle parole o sulla decifrazione: fuori ambito (RESEARCH.md §1).",
+    "Lo scettro di Cnosso (KN Zg 57-58, circa 119 segni): fuori dal corpus, nessuna trascrizione pubblicata; citato solo come limite esterno.",
+    "Traduzione proposta di IO Za 2 (Schumann 2026, preprint, via stampa secondaria): non usata, non peer-reviewed."
+  ],
+  "fonti_usate": [
+    "Godart e Olivier, GORILA, 5 voll., École française d'Athènes, 1976-1985 (edizione primaria; ACADEMIC_SOURCES.md §1.1)",
+    "Salgarella e Castellan, SigLA, https://sigla.phis.me, CC BY-NC-SA 4.0 (ACADEMIC_SOURCES.md §1.2)",
+    "Younger, Linear A Texts, University of Kansas, https://people.ku.edu/~jyounger/LinearA/ (ACADEMIC_SOURCES.md §1.3)",
+    "Corazza, Tamburini, Valério e Ferrara 2021, Journal of Archaeological Science 125, 105214, DOI 10.1016/j.jas.2020.105214 (ACADEMIC_SOURCES.md §2.1)",
+    "Montecchi 2013, AIIN 59, 9-26 (ACADEMIC_SOURCES.md §2.2)",
+    "Schrijver 2014, Kadmos 53, 1-44 (ACADEMIC_SOURCES.md §2.3)",
+    "Facchetti 2013, Kadmos 51, 27-32 (ACADEMIC_SOURCES.md §2.4)",
+    "Pierini 2025, Kadmos 64, 1-28, DOI 10.1515/kadmos-2025-0001 (ACADEMIC_SOURCES.md §3.1)",
+    "Salgarella, Bellinato e Ferrara 2025, Kadmos 64, 29-44, DOI 10.1515/kadmos-2025-0002 (ACADEMIC_SOURCES.md §3.2, citata solo per le spezie come leva non censita)",
+    "Montecchi 2022, Kadmos 61, DOI 10.1515/kadmos-2022-0004 (ACADEMIC_SOURCES.md §3.3)",
+    "Ferrara e Tamburini 2022, Lingue e linguaggio XXI.2, 239-259, DOI 10.1418/105964 (ACADEMIC_SOURCES.md §4.1)",
+    "Hogan 2026, in Salgarella e Petrakis (eds.) 2026, pp. 77-94 (ACADEMIC_SOURCES.md §9.4)",
+    "Anastasiadou 2026, in Salgarella e Petrakis (eds.) 2026, pp. 35-42 (ACADEMIC_SOURCES.md §9.1)",
+    "Kanta, Nakassis, Palaima e Perna 2025, Ariadne Suppl. 5, 27-43, DOI 10.26248/ariadne.vi.1841 (ACADEMIC_SOURCES.md §9.7)",
+    "Krawiec 2026, Pasiphae 20, 353-390 (ACADEMIC_SOURCES.md §9.8)",
+    "Salgarella 2025, Writing in Bronze Age Crete: 'Minoan' Linear A, Cambridge Elements, DOI 10.1017/9781009520041 (ACADEMIC_SOURCES.md §9.9)",
+    "RESEARCH.md (protocollo di ricerca, conteggi del corpus, stati epistemici delle frazioni e dei logogrammi)",
+    "ALGORITHM_EXPANSION_REPORT.md §15 (algoritmo 15, rete siti-merci: 222 unità, 36 coppie)",
+    "Wikipedia, 'Minoan chronology', https://en.wikipedia.org/wiki/Minoan_chronology, aperta il 2026-12-10 (fonte secondaria; fonte primaria citata: Manning 2012, Oxford Handbook of the Bronze Age Aegean)",
+    "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10 (fonte secondaria)",
+    "Wikipedia, 'Hagia Triada', https://en.wikipedia.org/wiki/Hagia_Triada, aperta il 2026-12-10 (fonte secondaria)",
+    "Wikipedia, 'Minoan civilization', https://en.wikipedia.org/wiki/Minoan_civilization (risultati di ricerca 2026-12-10, incrociata con World History Encyclopedia e UNESCO)",
+    "Wikipedia, 'Malia (archaeological site)', https://en.wikipedia.org/wiki/Malia_(archaeological_site) (risultati di ricerca 2026-12-10)",
+    "Wikipedia, 'Petsofas', https://en.wikipedia.org/wiki/petsophas (risultati di ricerca 2026-12-10)",
+    "World History Encyclopedia, 'Linear A Script', https://www.worldhistory.org/Linear_A_Script/ e 'Zakros', https://www.worldhistory.org/Zakros/ (risultati di ricerca 2026-12-10)",
+    "UNESCO, Minoan Palatial Centres, property 1733, iscritti 2025 (sei siti: Knossos, Phaistos, Malia, Zakros, Zominthos, Kydonia)",
+    "Penn Museum, 'Late Bronze Age Tylissos', https://www.penn.museum/sites/expedition/late-bronze-age-tylissos/ (cronologia bassa/alta)",
+    "Swedish Institute at Athens, 'Kastelli hill, Chania (1969-2014)', https://www.sia.gr/en/articles.php?tid=366 (Kydonia, archivio KH)",
+    "Schoep 2002, The Administration of Neopalatial Crete, recensione Minos 37-38, 461-466, https://revistas.usal.es/dos/index.php/0544-3733/en/article/download/16503/17139/57001 (logogrammi VIR, GRA, OLIV, VIN)",
+    "Troiano 2024, 'Minoan Literacy and Peak Sanctuary Liturgy', Journal of Philology and Religion 28-3, CC BY-NC 4.0 (santuari di vetta, tavole libatorie)",
+    "The Epoch Institute, 'Linear A (c. 1800-1450 BCE)', https://the-epoch-institute.org/encyclopedia/linear-a (tavole libatorie, corpus)"
+  ],
+  "frazioni": [
+    {
+      "fonte": "Facchetti 2013, Kadmos 51, 27-32 (RESEARCH.md §3 e §10)",
+      "livello": "a",
+      "segno": "J",
+      "stato": "consensus",
+      "valore": "1/2"
+    },
+    {
+      "fonte": "Facchetti 2013, Kadmos 51, 27-32 (RESEARCH.md §3 e §10)",
+      "livello": "a",
+      "segno": "E",
+      "stato": "consensus",
+      "valore": "1/4"
+    },
+    {
+      "fonte": "RESEARCH.md §3",
+      "livello": "a",
+      "segno": "F",
+      "stato": "consensus",
+      "valore": "1/8"
+    },
+    {
+      "fonte": "Facchetti 2013; RESEARCH.md §3",
+      "livello": "a",
+      "nota": "JE = J + E. JE = 1/5 era un errore, corretto il 2026-12-09.",
+      "segno": "JE",
+      "stato": "consensus",
+      "valore": "3/4"
+    },
+    {
+      "fonte": "Corazza et al. 2021, Journal of Archaeological Science 125, 105214, DOI 10.1016/j.jas.2020.105214 (RESEARCH.md §3 e §10)",
+      "livello": "b",
+      "segno": "B",
+      "stato": "proposta",
+      "valore": "1/5"
+    },
+    {
+      "fonte": "Corazza et al. 2021; Montecchi 2013, AIIN 59, 9-26; Krawiec 2026 (ACADEMIC_SOURCES.md §2.2 e §9.8; RESEARCH.md §10)",
+      "livello": "b",
+      "nota": "Contestata: Montecchi 2013 propone D = 1/3; Krawiec 2026, Pasiphae 20, 353-390, propone D = 1/3. Ora due proposte peer-reviewed per D = 1/3 contro una per D = 1/6: il default D = 1/6 del progetto è la posizione minoritaria.",
+      "segno": "D",
+      "stato": "proposta",
+      "valore": "1/6"
+    },
+    {
+      "fonte": "Corazza et al. 2021; Montecchi 2013 (RESEARCH.md §3)",
+      "livello": "b",
+      "nota": "Contestata: Montecchi 2013 propone K = 1/16.",
+      "segno": "K",
+      "stato": "proposta",
+      "valore": "1/10"
+    },
+    {
+      "fonte": "Corazza et al. 2021 (RESEARCH.md §3)",
+      "livello": "b",
+      "segno": "L2",
+      "stato": "proposta",
+      "valore": "1/20"
+    },
+    {
+      "fonte": "Corazza et al. 2021 (RESEARCH.md §3)",
+      "livello": "b",
+      "segno": "L3",
+      "stato": "proposta",
+      "valore": "1/30"
+    },
+    {
+      "fonte": "Corazza et al. 2021 (RESEARCH.md §3)",
+      "livello": "b",
+      "segno": "L4",
+      "stato": "proposta",
+      "valore": "1/40"
+    },
+    {
+      "fonte": "Corazza et al. 2021 (RESEARCH.md §3)",
+      "livello": "b",
+      "segno": "L6",
+      "stato": "proposta",
+      "valore": "1/60"
+    },
+    {
+      "fonte": "RESEARCH.md §3",
+      "livello": "b",
+      "segno": "H",
+      "stato": "tentativo",
+      "valore": "1/16"
+    },
+    {
+      "fonte": "RESEARCH.md §3",
+      "livello": "b",
+      "segno": "A",
+      "stato": "tentativo",
+      "valore": "1/24"
+    }
+  ],
+  "merci": [
+    {
+      "fonte": "RESEARCH.md §3; ALGORITHM_EXPANSION_REPORT.md §15 (algoritmo 15)",
+      "glossa": "GRA",
+      "livello": "a",
+      "segno": "AB120",
+      "significato": "Glossa convenzionale latina da Lineare B, non parola decifrata in Lineare A.",
+      "unita_logogramma_nel_corpus": 66
+    },
+    {
+      "fonte": "RESEARCH.md §3; ACADEMIC_SOURCES.md §3.3; ALGORITHM_EXPANSION_REPORT.md §15",
+      "glossa": "VIN",
+      "livello": "a",
+      "segno": "AB131a",
+      "significato": "Glossa convenzionale latina da Lineare B (vino), non parola decifrata in Lineare A. Montecchi 2022 discute usi rebus del logogramma del vino su HT 14.1 e HT 123a.3: un logogramma isolato può essere uso fonetico, non merce.",
+      "unita_logogramma_nel_corpus": 65
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', tabella ideogrammi, https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10; Schoep 2002, recensione in Minos 37-38, 461-466, https://revistas.usal.es/dos/index.php/0544-3733/en/article/download/16503/17139/57001 (logogrammi di persone AB 100/102 VIR)",
+      "glossa": "VIR",
+      "livello": "a",
+      "nota": "Segno completato: VIR = *100/102. Resta la cautela rebus di Montecchi 2022 (HT 72, KH Wc 2100, PE Zb 7).",
+      "segno": "*100/102 (AB100/102), U+10647",
+      "significato": "Glossa convenzionale latina da Lineare B (uomo), non parola decifrata in Lineare A. Montecchi 2022 discute usi rebus del logogramma dell'uomo (A 100/102) su HT 72, KH Wc 2100, PE Zb 7.",
+      "unita_logogramma_nel_corpus": 38
+    },
+    {
+      "fonte": "Pierini 2025, Kadmos 64, 1-28, DOI 10.1515/kadmos-2025-0001 (ACADEMIC_SOURCES.md §3.1; RESEARCH.md §3 e §10)",
+      "glossa": "OLIV",
+      "livello": "a",
+      "segno": "AB122",
+      "significato": "Olivo (Olea europaea). Glossa confermata da analisi sistematica; AB122 non è FIC (correzione 2026-12-09). Legature A518/A587 non censite nel progetto.",
+      "unita_logogramma_nel_corpus": 27
+    },
+    {
+      "fonte": "RESEARCH.md §3; ALGORITHM_EXPANSION_REPORT.md §15",
+      "glossa": "OLE",
+      "livello": "a",
+      "segno": "A302",
+      "significato": "Glossa convenzionale latina da Lineare B, non parola decifrata in Lineare A.",
+      "unita_logogramma_nel_corpus": 26
+    }
+  ],
+  "palazzi": [
+    {
+      "fonte": "UNESCO, Minoan Palatial Centres, property 1733, iscritti 2025; https://www.heritage.world/sites/minoan-palatial-centres/",
+      "livello": "b",
+      "nota": "I palazzi non erano principalmente residenze reali: centri amministrativi, economici, cerimoniali e religiosi, con corte centrale, magazzini, officine e santuari. Primi palazzi c. 1900 a.C.; ricostruiti c. 1700 a.C.; distrutti c. 1450 a.C. Il rapporto tra i palazzi e la struttura di potere sull'isola non è chiaro per mancanza di prove (World History Encyclopedia).",
+      "valore": "Sei centri palaziali (UNESCO 2025): Knossos, Phaistos, Malia, Zakros, Zominthos, Kydonia",
+      "voce": "palazzi_minoici"
+    },
+    {
+      "fonte": "World History Encyclopedia, 'Linear A Script' / 'Zakros', https://www.worldhistory.org/Linear_A_Script/ e https://www.worldhistory.org/Zakros/ (risultati di ricerca 2026-12-10)",
+      "livello": "b",
+      "nota": "Accordo generale tra gli storici: fino al 1700 a.C. i palazzi erano indipendenti; dopo, sotto l'influenza del sito più grande, Cnosso, con maggiore uniformità architettonica e uso più ampio della Lineare A. Ipotesi, non fatto certo.",
+      "valore": "Dopo il 1700 a.C. i palazzi vengono sotto l'influenza di Cnosso (ipotesi)",
+      "voce": "knossos_dominio"
+    }
+  ],
+  "periodo": [
+    {
+      "cronologia_assoluta": "Tabella Manning 2012 (radiocarbonio), riportata in Wikipedia 'Minoan chronology': EM I 3100-2650, EM II 2650-2200, EM III 2200-2100, MM IA 2100-1925, MM IB 1925-1875 (Protopalaziale), MM II 1875-1750, MM III 1750-1700 (inizio Neopalaziale), LM IA 1700-1625, LM IB 1625-1470, LM II 1470-1420 (Postpalaziale), LM IIIA 1420-1330, LM IIIB 1330-1200, LM IIIC 1200-1075 a.C.",
+      "fonte": "Wikipedia, 'Minoan chronology', https://en.wikipedia.org/wiki/Minoan_chronology, aperta il 2026-12-10; cronologia basata su Manning 2012 (radiocarbonio), Oxford Handbook of the Bronze Age Aegean",
+      "livello": "b",
+      "nota": "Fonte secondaria (Wikipedia), con fonte primaria citata da Wikipedia: Manning 2012, Oxford Handbook. Le date assolute sono contestate: vedi voce disaccordo_cronologico.",
+      "valore": "Creta dell'età del Bronzo",
+      "voce": "periodo_generale"
+    },
+    {
+      "fonte": "Wikipedia, 'Minoan chronology', https://en.wikipedia.org/wiki/Minoan_chronology, aperta il 2026-12-10; cronologia basata su Manning 2012 (radiocarbonio), Oxford Handbook of the Bronze Age Aegean",
+      "livello": "b",
+      "nota": "Inizia con la ricostruzione dei palazzi dopo le distruzioni di MM II; considerato l'apice della civiltà minoica; finisce con una nuova ondata di distruzioni alla fine di LM IB. LM I (c. 1700-1470) è continuazione della cultura neopalaziale prospera.",
+      "valore": "Periodo Neopalaziale, c. 1700-1470 a.C. (MM III-LM IB)",
+      "voce": "neopalaziale"
+    },
+    {
+      "fonte": "Wikipedia, 'Minoan chronology', https://en.wikipedia.org/wiki/Minoan_chronology, aperta il 2026-12-10; cronologia basata su Manning 2012 (radiocarbonio), Oxford Handbook of the Bronze Age Aegean; Penn Museum, 'Late Bronze Age Tylissos', https://www.penn.museum/sites/expedition/late-bronze-age-tylissos/ (risultati di ricerca 2026-12-10)",
+      "livello": "b",
+      "nota": "Eruzione di Thera, fine di LM IA: radiocarbonio c. 1600 a.C., sincronismo con i registri egiziani circa un secolo dopo. Penn Museum: LM I c. 1550-1450 a.C. nella cronologia bassa tradizionale, c. 1700-1460 a.C. nella cronologia alta al radiocarbonio. Registrate entrambe, nessuna scelta fatta qui.",
+      "valore": "Cronologia alta e bassa in disaccordo",
+      "voce": "disaccordo_cronologico"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "livello": "b",
+      "nota": "Fonte secondaria (Wikipedia). Scrittura primaria in palace and religious writings; oltre 300 segni contando varianti, nucleo di circa 90 segni frequenti; di solito scritta da sinistra a destra.",
+      "valore": "Lineare A in uso c. 1800-1450 a.C., da MM IB a LM IIIA",
+      "voce": "lineare_a_periodo"
+    },
+    {
+      "fonte": "Kanta, Nakassis, Palaima e Perna 2025, Ariadne Suppl. 5, pp. 27-43, DOI 10.26248/ariadne.vi.1841 (ACADEMIC_SOURCES.md §9.7; RESEARCH.md §10)",
+      "livello": "a",
+      "nota": "Nessuna trascrizione, disegno o foto ravvicinata pubblicata al 2026-10. L'iscrizione non è nel corpus e non può esserlo. Contesto datato del reperto, non cronologia generale della Lineare A.",
+      "oggetto": "Scettro d'avorio di Cnosso, anello KN Zg 57 e manico KN Zg 58, circa 119 segni sull'anello",
+      "valore": "Cult Center di Cnosso, contesto 1700-1450 a.C.",
+      "voce": "contesto_datato_verificato"
+    }
+  ],
+  "progetto": "Knossos Algorithm (Lineare A)",
+  "regole": [
+    "Solo fatti già verificati in ACADEMIC_SOURCES.md o RESEARCH.md. Niente nuove ricerche, niente nuove fonti, niente fatti inventati.",
+    "Mai etichette 'commerciale' o 'religiosa' per singola tavoletta. Mai funzioni inventate per tavolette.",
+    "Conteggi del corpus solo se già misurati (1.712 tavolette, 7.984 unità, 11.025 token, 62 siti).",
+    "Le glosse sono convenzionali latine da Lineare B, non parole decifrate in Lineare A.",
+    "Wikipedia e fonti secondarie web sono punti di partenza, incrociati dove possibile con una seconda fonte; il loro livello è (b), non (a). Dove le fonti sono in disaccordo, entrambe le versioni sono registrate."
+  ],
+  "religione": [
+    {
+      "fonte": "Wikipedia, 'Petsofas', https://en.wikipedia.org/wiki/petsophas, aperta via ricerca 2026-12-10; Troiano 2024, 'Minoan Literacy and Peak Sanctuary Liturgy', Journal of Philology and Religion",
+      "livello": "b",
+      "nota": "Petsofas, santuario di vetta associato a Palaikastro, usato da MM I (c. 2000-1800 a.C.) al Neopalaziale; migliaia di figurine di argilla, offerte bruciate; in Neopalaziale due tavole libatorie iscritte in Lineare A. Funzione proposta: protezione divina per greggi e collegamento tra città e villaggi (Peatfield 1983). Interpretazioni delle figurine dibattute.",
+      "valore": "Santuari di vetta (peak sanctuaries): luoghi di culto all'aperto su cime, con figurine votive e offerte bruciate",
+      "voce": "santuari_di_vetta"
+    },
+    {
+      "fonte": "The Epoch Institute, 'Linear A (c. 1800-1450 BCE)', https://the-epoch-institute.org/encyclopedia/linear-a (risultati di ricerca 2026-12-10)",
+      "livello": "b",
+      "nota": "La formula libatoria (es. a-ta-i-*301-wa-ja) è una sequenza ripetuta con variazioni su vasi di pietra da santuari di vetta (Iouktas, Petsophas, Kato Syme). IO Za 2, tavola libatoria da Monte Iouktas, è una delle formule rituali più complete; la sua traduzione proposta (Schumann 2026, preprint) NON è usata qui: non è peer-reviewed e non è citata come fatto.",
+      "valore": "Circa 1.000 tavole libatorie in pietra in 27 siti cretesi, 41 con iscrizioni in Lineare A con formula libatoria standard",
+      "voce": "tavole_libatorie"
+    },
+    {
+      "fonte": "Wikipedia, 'Linear A', https://en.wikipedia.org/wiki/Linear_A, aperta il 2026-12-10",
+      "livello": "a",
+      "nota": "La Lineare A non è decifrata: nomi di divinità, riti e credenze non sono leggibili dai testi. Ciò che si sa viene da santuari, figurine, affreschi e oggetti rituali. Nessuna affermazione su singole divinità o riti è fatta qui.",
+      "valore": "Religione minoica nota solo da archeologia e iconografia, non da testi leggibili",
+      "voce": "religione_minoica_limite"
+    }
+  ],
+  "siti": [
+    {
+      "codice": "HT",
+      "fonte": "Wikipedia, 'Hagia Triada', https://en.wikipedia.org/wiki/Hagia_Triada, aperta il 2026-12-10",
+      "livello": "b",
+      "nome_esteso": "Haghia Triada (Agia Triada)",
+      "nota": "Piana di Messara, 3-4 km a ovest di Festo; stretti legami politici ed economici con Festo; porto di Kommos vicino. Villa Reale (centro amministrativo) e Villaggio; circa 150 tavolette Lineare A, la più grande cache di ogni sito, tutte di LM IB, prima della distruzione per incendio; tre grandi magazzini, presi come indizio di commercio. Nome antico non noto: 'da-wo' proposto, non confermato. Fondata in EM I; distrutta e abbandonata nel XIII sec. a.C.",
+      "tavolette_nel_corpus": 1103,
+      "tipo_di_sito": "cittadina con centro amministrativo locale; non un palazzo"
+    },
+    {
+      "codice": "KH",
+      "fonte": "Swedish Institute at Athens, 'Kastelli hill, Chania (1969-2014)', https://www.sia.gr/en/articles.php?tid=366 (risultati di ricerca 2026-12-10); Wikipedia, 'Minoan civilization'",
+      "livello": "b",
+      "nome_esteso": "Khania (moderna Chania); antica Kydonia (proposta)",
+      "nota": "Collina di Kastelli, Agia Aikaterini, Chania; scavi greco-svedesi dal 1964. Il sito del periodo tardo-minoico potrebbe essere identico a Kydonia, luogo noto dalle tavolette in Lineare B (ku-do-ni-ja); identificazione proposta, non certa. Insediamento LM IA distrutto da incendio in LM IB (c. 1480-1425 a.C.); archivio di Lineare A; due tavolette Lineare A in un magazzino con 3 kg di legumi bruciati. Prime scoperte importanti di un centro minoico nella Creta occidentale.",
+      "tavolette_nel_corpus": 227,
+      "tipo_di_sito": "insediamento urbano / centro minoico della Creta occidentale"
+    },
+    {
+      "codice": "PH",
+      "fonte": "Wikipedia, 'Minoan civilization', https://en.wikipedia.org/wiki/Minoan_civilization (risultati di ricerca 2026-12-10; incrociata con World History Encyclopedia e UNESCO Minoan Palatial Centres, 2025); https://www.heritage.world/sites/minoan-palatial-centres/",
+      "livello": "b",
+      "nome_esteso": "Phaistos (Festos, Faistos)",
+      "nota": "Collina sopra la piana di Messara, Creta centro-meridionale; palazzo di circa 8.400 m2, corte principale circa 1.100 m2. Primo palazzo c. 1900-1700 a.C., secondo palazzo distrutto c. 1450 a.C. Findspot del Disco di Festo (1908, 45 simboli distinti, 242 occorrenze; non Lineare A). Nel corpus del progetto 61 altri oggetti iscritti in Lineare A a Festo secondo Wikipedia (26 tavolette e 35 documenti sigillati); conteggio di oggetti, non di tavolette del nostro corpus: non confondere con 66.",
+      "tavolette_nel_corpus": 66,
+      "tipo_di_sito": "palazzo, secondo per grandezza a Creta"
+    },
+    {
+      "codice": "KN",
+      "fonte": "Wikipedia, 'Minoan civilization', https://en.wikipedia.org/wiki/Minoan_civilization (risultati di ricerca 2026-12-10; incrociata con World History Encyclopedia e UNESCO Minoan Palatial Centres, 2025); UNESCO, Minoan Palatial Centres (2025), sei siti: Knossos, Phaistos, Malia, Zakros, Zominthos, Kydonia",
+      "livello": "b",
+      "nome_esteso": "Knossos (Cnosso)",
+      "nota": "Circa 5 km a sud di Heraklion, valle del Kairatos; occupazione neolitica da c. 7000 a.C.; primo palazzo c. 1900 a.C., distrutto c. 1700 a.C., ricostruito come Nuovo Palazzo; circa 20.000-22.000 m2, circa 1.300 stanze, 4-5 piani. Tavolette in Lineare A e poi in Lineare B (greco miceneo, decifrata 1952). Scavi di Arthur Evans 1900-1931, ricostruzioni in cemento criticate. A Cnosso è attestato il Cult Center (contesto 1700-1450 a.C., scettro KN Zg 57-58, senza trascrizione pubblicata).",
+      "tavolette_nel_corpus": 56,
+      "tipo_di_sito": "palazzo, il più grande sito dell'età del Bronzo a Creta"
+    },
+    {
+      "codice": "ZA",
+      "fonte": "World History Encyclopedia, 'Linear A Script' / 'Zakros', https://www.worldhistory.org/Linear_A_Script/ e https://www.worldhistory.org/Zakros/ (risultati di ricerca 2026-12-10)",
+      "livello": "b",
+      "nome_esteso": "Kato Zakros (Zakros)",
+      "nota": "Costa sud-orientale di Crete, baia riparata; quarto insediamento per grandezza dopo Cnosso, Festo e Malia. Primo palazzo c. 1900 a.C., ricostruito c. 1600 a.C., distrutto e abbandonato c. 1450 a.C.; palazzo circa 8.000 m2, circa 150 stanze. Porto protetto, commercio verso Egitto e Vicino Oriente: esportava olio, vino e legname; riceveva metalli, avorio e pietre semipreziose. 591 documenti in Lineare A secondo le fonti (31 tavolette e 560 documenti sigillati): conteggio di documenti, non di tavolette del nostro corpus (52). Nome antico perduto.",
+      "tavolette_nel_corpus": 52,
+      "tipo_di_sito": "palazzo-città, quarto palazzo minoico; porto commerciale verso est"
+    },
+    {
+      "codice": "MA",
+      "fonte": "Wikipedia, 'Malia (archaeological site)', https://en.wikipedia.org/wiki/Malia_(archaeological_site) (risultati di ricerca 2026-12-10)",
+      "livello": "b",
+      "nome_esteso": "Malia (Mallia)",
+      "nota": "Costa settentrionale, circa 35 km a est di Cnosso; occupata da metà III millennio a.C. a c. 1250 a.C. Primo palazzo c. 2000 a.C., ricostruito in LM IA, distrutto alla fine di LM IB (c. 1450 a.C.). Palazzo circa 80 x 100 m, circa 7.500 m2, tre corti. Sei tavolette in Lineare A recuperate secondo le fonti; iscrizioni anche in geroglifico cretese e Lineare B. Conteggio tavolette nel nostro corpus non verificato qui: 'non noto'.",
+      "tavolette_nel_corpus": "non noto",
+      "tipo_di_sito": "palazzo, terzo per grandezza a Creta"
+    },
+    {
+      "codice": "KO",
+      "fonte": "Wikipedia, 'Minoan civilization', https://en.wikipedia.org/wiki/Minoan_civilization (risultati di ricerca 2026-12-10; incrociata con World History Encyclopedia e UNESCO Minoan Palatial Centres, 2025)",
+      "livello": "b",
+      "nome_esteso": "Kommos",
+      "nota": "Città portuale al servizio di Festo e Haghia Triada, con edifici civici che rispecchiano l'architettura palaziale. Conteggio tavolette nel nostro corpus non verificato qui: 'non noto'.",
+      "tavolette_nel_corpus": "non noto",
+      "tipo_di_sito": "città portuale, porto di Festo e Haghia Triada"
+    }
+  ],
+  "tipi_di_oggetto": [
+    {
+      "definizione": "Documento iscritto in Lineare A su supporto d'argilla, con voci parola + logogramma + quantità e, in alcuni casi, totale dichiarato ku-ro.",
+      "fonte": "ACADEMIC_SOURCES.md §1.1; https://theartnewbie.com/art-history/aegean-bronze-age/linear-a-and-linear-b/ ; https://mysteriesdept.com/mysteries/linear-a",
+      "funzione": "amministrativa: registri di merci, razioni e quantità (livello b, come tipo di documento)",
+      "livello": "a",
+      "nota": "Tavolette in argilla non cotta, scritte mentre erano umide e lasciate asciugare, per registri probabilmente di un solo anno; la maggior parte è sopravvissuta perché cotta dagli incendi di distruzione c. 1450 a.C. (fonti secondarie). Funzione di una singola tavoletta non attribuita qui.",
+      "voce": "tavoletta"
+    },
+    {
+      "definizione": "Oggetto iscritto, contesto strutturale ROUNDEL_W: 1.054 conteggi riportati nel riconoscimento contestuale.",
+      "fonte": "Wikipedia, 'Hagia Triada' (23 roundels a HT); ACADEMIC_SOURCES.md §9.1; https://mysteriesdept.com/mysteries/linear-a (roundels come ricevute, ipotesi)",
+      "funzione": "amministrativa, probabile ricevuta / controllo di merci (ipotesi, livello b)",
+      "livello": "b",
+      "nota": "Disco piatto di argilla, timbrato con sigilli sul bordo e iscritto con una parola sulla faccia. Ipotesi come ricevuta: fonti secondarie (mysteriesdept / Epoch Institute). Nessuna funzione attribuita a singole roundels.",
+      "voce": "roundel"
+    },
+    {
+      "definizione": "Tavola in pietra iscritta, supporto non amministrativo.",
+      "fonte": "https://the-epoch-institute.org/encyclopedia/linear-a; ACADEMIC_SOURCES.md §3.1 (Pierini 2025)",
+      "funzione": "cultuale: tavola per libagioni, con formula libatoria iscritta (livello b, come tipo di oggetto, non per singola tavola)",
+      "livello": "a",
+      "nota": "Circa 1.000 tavole libatorie in pietra recuperate in 27 siti cretesi, 41 con iscrizioni in Lineare A che seguono una formula libatoria standard (Epoch Institute). Formula libatoria a-ta-i-*301-wa-ja: 8 occorrenze in 8 tavolette e 5 siti nel nostro corpus (alg. 16).",
+      "voce": "tavola_libatoria_in_pietra"
+    },
+    {
+      "definizione": "Oggetto iscritto, identificato da ID che inizia per Z; contesto strutturale OGGETTO_Z: 198 conteggi riportati nel riconoscimento contestuale.",
+      "fonte": "Riconoscimento contestuale (contesti strutturali verificabili)",
+      "funzione": "non noto",
+      "livello": "a",
+      "nota": "Definizione strutturale (ID), non funzionale. Nessuna funzione attribuita.",
+      "voce": "oggetto_iscritto_Z"
+    },
+    {
+      "definizione": "Grumeo di argilla con impronte di sigillo, usato per sigillare giare, scatole e porte; controllo di inventario e proprietà.",
+      "fonte": "The Epoch Institute, 'Linear A (c. 1800-1450 BCE)', https://the-epoch-institute.org/encyclopedia/linear-a (risultati di ricerca 2026-12-10)",
+      "funzione": "amministrativa: controllo di inventario e proprietà (livello b, come tipo di oggetto)",
+      "livello": "b",
+      "nota": "Sigilli e sigillature servivano per controllo di inventario e proprietà. A Haghia Triada circa 1.043-1.165 noduli, molti iscritti. Conteggio nel nostro corpus non verificato qui.",
+      "voce": "nodulo_sigillatura"
+    }
+  ],
+  "titolo": "Minoan Imprint — imprinting minimo e verificato della civiltà minoica"
+}

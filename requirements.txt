@@ -1,0 +1,11 @@
+# Stessi pin/marker di pyproject.toml per Python 3.10/3.11/3.12.
+fastapi==0.166.0; python_version >= "3.11"
+fastapi==0.162.5; python_version == "3.10"
+uvicorn==0.56.0; python_version >= "3.11"
+uvicorn==0.54.0; python_version == "3.10"
+httpx==0.29.0
+beautifulsoup4==4.15.0
+# networkx obbligatoria in installazione, opzionale a runtime (fallback Brandes).
+networkx==3.7; python_version >= "3.12"
+networkx==3.6.1; python_version == "3.11"
+networkx==3.4.2; python_version == "3.10"

@@ -1,0 +1,8029 @@
+{
+ "generated": "2026-12-10",
+ "n_ours": 1712,
+ "kaphtor": {
+  "n_source_records": 1719,
+  "n_compared": 1712,
+  "counts": {
+   "identical": 1417,
+   "length_diff": 218,
+   "reading_divergence": 47,
+   "not_comparable": 7,
+   "absent_in_source": 22,
+   "segmentation_only": 1
+  },
+  "identical_pct_of_compared": 82.8,
+  "identical_pct_of_present": 83.8,
+  "only_in_source_n": 29,
+  "only_in_source": [
+   "CRZF1",
+   "HTWA1071",
+   "HTWA1072",
+   "HTWC3020",
+   "HTWC3023",
+   "KE6",
+   "KH97",
+   "KNSCEAU",
+   "KNWC<25>",
+   "KNZB27",
+   "KNZB36",
+   "KNZB37",
+   "KNZB38",
+   "KNZG58",
+   "MOZB2?",
+   "MOZB3?",
+   "PE6",
+   "PETSWC",
+   "PKZBX",
+   "SKOZC2",
+   "THE10",
+   "THE11",
+   "THE12",
+   "THE7A",
+   "THE7B",
+   "THE8",
+   "THE9",
+   "ZAZB39",
+   "ZOZA1"
+  ],
+  "known_signs_counts": {
+   "identical": 1555,
+   "length_diff": 86,
+   "segmentation_only": 8,
+   "reading_divergence": 41,
+   "absent_in_source": 22
+  },
+  "known_signs_identical_pct_of_present": 92.0
+ },
+ "kaphtor_divergences": [
+  {
+   "id": "HT3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 46 vs 44 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 11"
+  },
+  {
+   "id": "HT4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 20 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT9A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 37 vs 38",
+   "words": "parole:reading_divergence parole 10 vs 10"
+  },
+  {
+   "id": "HT10A",
+   "outcome": "reading_divergence",
+   "detail": "10 posizioni note diverse su 35",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT11A",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 26",
+   "words": "parole:reading_divergence parole 5 vs 7"
+  },
+  {
+   "id": "HT14",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 30",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 14",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "HT20",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 22",
+   "words": "parole:reading_divergence parole 4 vs 6"
+  },
+  {
+   "id": "HT23A",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 37",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "HT23B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 21 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "HT24A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 30 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 8"
+  },
+  {
+   "id": "HT26B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 23 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 4"
+  },
+  {
+   "id": "HT27A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 55 vs 54 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 11"
+  },
+  {
+   "id": "HT27B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 33 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 10"
+  },
+  {
+   "id": "HT28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 36 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 8"
+  },
+  {
+   "id": "HT29",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 35 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 7"
+  },
+  {
+   "id": "HT30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 42 vs 41 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 6"
+  },
+  {
+   "id": "HT31",
+   "outcome": "length_diff",
+   "detail": "lunghezze 47 vs 50 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 11"
+  },
+  {
+   "id": "HT32",
+   "outcome": "length_diff",
+   "detail": "lunghezze 31 vs 30 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 5"
+  },
+  {
+   "id": "HT34",
+   "outcome": "length_diff",
+   "detail": "lunghezze 41 vs 38 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 7"
+  },
+  {
+   "id": "HT37",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 8"
+  },
+  {
+   "id": "HT38",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 18",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT41A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 4"
+  },
+  {
+   "id": "HT42+59",
+   "outcome": "length_diff",
+   "detail": "lunghezze 37 vs 38 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "HT45B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 23 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "HT47A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 27 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 7"
+  },
+  {
+   "id": "HT49A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 55 vs 52 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 12"
+  },
+  {
+   "id": "HT49B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "HT50A",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 22",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT51A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 17",
+   "words": "parole:reading_divergence parole 3 vs 6"
+  },
+  {
+   "id": "HT52A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 12 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT61",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 18 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT62+73",
+   "outcome": "length_diff",
+   "detail": "lunghezze 68 vs 66 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 12"
+  },
+  {
+   "id": "HT63",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "HT64",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT66",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT70",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 17 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "HT72",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HT79+83",
+   "outcome": "length_diff",
+   "detail": "lunghezze 28 vs 22 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 6"
+  },
+  {
+   "id": "HT80",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT85A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 38 vs 37 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 9"
+  },
+  {
+   "id": "HT87",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 34 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 8"
+  },
+  {
+   "id": "HT89",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 35 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 5"
+  },
+  {
+   "id": "HT93A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 72 vs 71 (+lacune)",
+   "words": "parole:reading_divergence parole 13 vs 17"
+  },
+  {
+   "id": "HT94A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 43 vs 41 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 9"
+  },
+  {
+   "id": "HT94B",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 34",
+   "words": "parole:reading_divergence parole 10 vs 10"
+  },
+  {
+   "id": "HT95B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 25 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT100",
+   "outcome": "length_diff",
+   "detail": "lunghezze 40 vs 38 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT101",
+   "outcome": "length_diff",
+   "detail": "lunghezze 40 vs 39 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "HT102",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 34 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 8"
+  },
+  {
+   "id": "HT103",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 8"
+  },
+  {
+   "id": "HT105",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 13 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT106",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 1 vs 5"
+  },
+  {
+   "id": "HT107",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT108",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 24",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "HT109",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 21 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT110B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 22 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 4"
+  },
+  {
+   "id": "HT111A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 22 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 5"
+  },
+  {
+   "id": "HT111B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 19",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "HT115B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 36 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 10"
+  },
+  {
+   "id": "HT122A",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 71",
+   "words": "parole:reading_divergence parole 16 vs 19"
+  },
+  {
+   "id": "HT122B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 38 vs 37 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 8"
+  },
+  {
+   "id": "HT123+124A",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni note diverse su 66",
+   "words": "parole:reading_divergence parole 11 vs 11"
+  },
+  {
+   "id": "HT123+124B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 44 vs 42 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 11"
+  },
+  {
+   "id": "HT125A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT126A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 32 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "HT126B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "HT127A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 14 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT128A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 33 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 6"
+  },
+  {
+   "id": "HT128B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HT129",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT130",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 21 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 6"
+  },
+  {
+   "id": "HT131A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "HT131B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 21 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT132",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 16",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT135A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "HT135B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "HT136A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT136B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT137",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni note diverse su 14",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT139",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 14 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT140",
+   "outcome": "length_diff",
+   "detail": "lunghezze 50 vs 47 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 11"
+  },
+  {
+   "id": "HT141",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT144",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT146",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 14 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT154.",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT154A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 17 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "HT154B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT154C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT154E",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT154JA",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 7",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "HTWA1021BIS",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 3",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTWA1122",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1147",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1175",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1267",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1282",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 4",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1322",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1471",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 5",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HTWA1623",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 6",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTWC3017",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 7",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTWC3024",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 6",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTZD157+156",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 17 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "IOZA2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 40 vs 41 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 8"
+  },
+  {
+   "id": "IOZA11",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 18 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "IOZA12",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "IOZA13",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "IOZA16",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "KAMZB1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 14 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH6",
+   "outcome": "length_diff",
+   "detail": "lunghezze 60 vs 58 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 9"
+  },
+  {
+   "id": "KH7A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 54 vs 53 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 8"
+  },
+  {
+   "id": "KH8",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 4"
+  },
+  {
+   "id": "KH11",
+   "outcome": "length_diff",
+   "detail": "lunghezze 44 vs 43 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "KH12",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 25 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH13",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 24 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "KH17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KH19",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KH20",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 17 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "KH24",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH26",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH32",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH43",
+   "outcome": "reading_divergence",
+   "detail": "4 posizioni note diverse su 7",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KH47",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH50",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 10",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KH51",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH55",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH74",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "KH83",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 13 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH85",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 16 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH86",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KH90",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH92",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 0 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "KH94",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH95",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 0 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH97A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH97B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KH99",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 0 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "KH100",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KHWA1001",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 4",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWA1020",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2001",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWC2008",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWC2029",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2030",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2033",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 5",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWC2046",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2054",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 6",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2057",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2067",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2117",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 3",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KN2",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni note diverse su 10",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KN22A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 11 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KN22C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KN28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KN32B",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni note diverse su 13",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "KN49",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KNWC3",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KNWC29",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KNWC43",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KNWC48",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KNZA10",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 5"
+  },
+  {
+   "id": "KNZA18",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KNZA19",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KNZB35",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 4"
+  },
+  {
+   "id": "KHZC106",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KNZF31",
+   "outcome": "length_diff",
+   "detail": "lunghezze 42 vs 43 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 10"
+  },
+  {
+   "id": "KO(?)ZF2",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 16",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "MA2B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "MA4B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "MA6C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 15 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA10B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 17 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA10C",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 7",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "MA10D",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MI2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "PE2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 6"
+  },
+  {
+   "id": "PEZB7",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH3A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "PH7A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 21 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH7B",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH9A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 4",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH12A",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 7",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PH13A",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni note diverse su 6",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PH13C",
+   "outcome": "reading_divergence",
+   "detail": "4 posizioni note diverse su 6",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PH14A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH14B",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH16A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 8",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "PH16B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 7 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH26",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH28A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 17 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "PH28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH29B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH(?)31A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 39 vs 38 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 7"
+  },
+  {
+   "id": "PH(?)31B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 41 vs 42 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 6"
+  },
+  {
+   "id": "PHWC40",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 4",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PHWC46",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  },
+  {
+   "id": "PK1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 59 vs 58 (+lacune)",
+   "words": "parole:reading_divergence parole 13 vs 13"
+  },
+  {
+   "id": "PK3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 5"
+  },
+  {
+   "id": "PKZA9",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PKZA12",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 42",
+   "words": "parole:reading_divergence parole 7 vs 9"
+  },
+  {
+   "id": "PKZA17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 5 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PLZF1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 25 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 7"
+  },
+  {
+   "id": "POZC1",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PRZA1",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 15",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "PSIZA2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PYRWC4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "SAMWA1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "SIZG1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "SKOZC1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 1"
+  },
+  {
+   "id": "SYZA2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 19",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "SYZA3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "SYZA4",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 13",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "SYZB7",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "SYZA12",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "THEZG5",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 10",
+   "words": "parole:reading_divergence parole 0 vs 5"
+  },
+  {
+   "id": "THEZB13",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "TLZA1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 27 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 6"
+  },
+  {
+   "id": "TROZG1",
+   "outcome": "segmentation_only",
+   "detail": "2 posizioni diverse, stesso multiset",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "TROZG2",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 5",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "TY2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 62 vs 63 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 12"
+  },
+  {
+   "id": "TY3A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 68 vs 66 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 7"
+  },
+  {
+   "id": "TY3B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 25 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "VRYZA1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 9 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "ZA1B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "ZA4A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 55 vs 50 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 11"
+  },
+  {
+   "id": "ZA5A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "ZA6A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 48 vs 45 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 7"
+  },
+  {
+   "id": "ZA6B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 24 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "ZA7B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "ZA8",
+   "outcome": "length_diff",
+   "detail": "lunghezze 46 vs 44 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 9"
+  },
+  {
+   "id": "ZA9",
+   "outcome": "length_diff",
+   "detail": "lunghezze 36 vs 35 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 7"
+  },
+  {
+   "id": "ZA10A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 38",
+   "words": "parole:reading_divergence parole 7 vs 8"
+  },
+  {
+   "id": "ZA10B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 48",
+   "words": "parole:reading_divergence parole 11 vs 13"
+  },
+  {
+   "id": "ZA11A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 43 vs 41 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 6"
+  },
+  {
+   "id": "ZA11B",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni note diverse su 26",
+   "words": "parole:reading_divergence parole 4 vs 6"
+  },
+  {
+   "id": "ZA15A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 46",
+   "words": "parole:reading_divergence parole 9 vs 11"
+  },
+  {
+   "id": "ZA16",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "ZA18A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 18 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "ZA18B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 7 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "ZA20",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 6 vs 7"
+  },
+  {
+   "id": "ZA21A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 36 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 9"
+  },
+  {
+   "id": "ZA22",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 24 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "ZA23",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "ZA26A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "ZA26B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 4",
+   "words": "parole:identical "
+  },
+  {
+   "id": "ZAWC2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 7",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "ZAZG35",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 9",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "APZA1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 7 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "APZA2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "ARKH1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 32 vs 27 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 8"
+  },
+  {
+   "id": "ARKH1B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "ARKH2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 6"
+  },
+  {
+   "id": "ARKH3A",
+   "outcome": "reading_divergence",
+   "detail": "10 posizioni note diverse su 36",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "ARKH3B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 22 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "ARKH4A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 26 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 6"
+  },
+  {
+   "id": "ARKH4B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 25 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 6"
+  },
+  {
+   "id": "ARKHZF9",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 9",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "GO2V",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 14 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "MILZB2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MILZB3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MILZB4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH102",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 0",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PKZB26",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "THEZB15",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 3",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KH101",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH103",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 0 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PKZA27",
+   "outcome": "reading_divergence",
+   "detail": "7 posizioni note diverse su 10",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "PH54",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH104",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 0 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH105",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 0",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  }
+ ],
+ "sigla": {
+  "n_source_records": 759,
+  "n_compared": 1712,
+  "counts": {
+   "identical": 277,
+   "length_diff": 417,
+   "reading_divergence": 21,
+   "not_comparable": 30,
+   "absent_in_source": 967
+  },
+  "identical_pct_of_compared": 16.2,
+  "identical_pct_of_present": 37.2,
+  "only_in_source_n": 14,
+  "only_in_source": [
+   "HTWC3020",
+   "KE6",
+   "KH97",
+   "KNWC<24A>",
+   "KNWC<24B>",
+   "KNWC<25>",
+   "PE6",
+   "THE10",
+   "THE11",
+   "THE12",
+   "THE7A",
+   "THE7B",
+   "THE8",
+   "THE9"
+  ],
+  "sigla_unmapped_codes": {
+   "A411B": 12,
+   "AB131C": 5,
+   "A517": 4,
+   "A402": 4,
+   "A561": 3,
+   "AB131": 3,
+   "A605": 3,
+   "A417": 3,
+   "A409": 3,
+   "A408": 3
+  },
+  "n_documents": 802,
+  "merged_faces": 43,
+  "known_signs_counts": {
+   "identical": 502,
+   "segmentation_only": 2,
+   "length_diff": 198,
+   "reading_divergence": 43,
+   "absent_in_source": 967
+  },
+  "known_signs_identical_pct_of_present": 67.4
+ },
+ "sigla_divergences": [
+  {
+   "id": "HT2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 12 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 38 vs 23 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 11"
+  },
+  {
+   "id": "HT4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "HT5",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT6A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 31 vs 33",
+   "words": "parole:reading_divergence parole 9 vs 9"
+  },
+  {
+   "id": "HT6B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 24",
+   "words": "parole:reading_divergence parole 7 vs 7"
+  },
+  {
+   "id": "HT8A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 27 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 6"
+  },
+  {
+   "id": "HT9A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 28 vs 30",
+   "words": "parole:reading_divergence parole 10 vs 8"
+  },
+  {
+   "id": "HT10A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 27 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 8"
+  },
+  {
+   "id": "HT10B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 21 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT11A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "HT11B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 18 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 6"
+  },
+  {
+   "id": "HT13",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 27 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 8"
+  },
+  {
+   "id": "HT14",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 18",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT15",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 4 vs 3"
+  },
+  {
+   "id": "HT17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "HT18",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 11 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT20",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 22",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT21",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 15",
+   "words": "parole:reading_divergence parole 2 vs 1"
+  },
+  {
+   "id": "HT22",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni note diverse su 3",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT23A",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 30",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT23B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "HT24A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 3"
+  },
+  {
+   "id": "HT24B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 0"
+  },
+  {
+   "id": "HT25A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 36 vs 28 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT25B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "HT26A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 4"
+  },
+  {
+   "id": "HT26B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 5"
+  },
+  {
+   "id": "HT27A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 37 vs 31 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 8"
+  },
+  {
+   "id": "HT27B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 18 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 3"
+  },
+  {
+   "id": "HT28A",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 5 vs 5"
+  },
+  {
+   "id": "HT28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 28 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT29",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 31 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 7"
+  },
+  {
+   "id": "HT30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 32 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT31",
+   "outcome": "length_diff",
+   "detail": "lunghezze 38 vs 33 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 9"
+  },
+  {
+   "id": "HT32",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 18 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT33",
+   "outcome": "reading_divergence",
+   "detail": "14 posizioni note diverse su 18",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT34",
+   "outcome": "length_diff",
+   "detail": "lunghezze 32 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 4"
+  },
+  {
+   "id": "HT36",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT37",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 8"
+  },
+  {
+   "id": "HT38",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 1"
+  },
+  {
+   "id": "HT39",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 17 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "HT40",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "HT41A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 3"
+  },
+  {
+   "id": "HT41B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT42+59",
+   "outcome": "length_diff",
+   "detail": "lunghezze 31 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 5"
+  },
+  {
+   "id": "HT43",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT44A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 12 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT44B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "HT45A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT45B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT46A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT46B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT47A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 8"
+  },
+  {
+   "id": "HT47B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT49A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 41 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 12"
+  },
+  {
+   "id": "HT49B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 7"
+  },
+  {
+   "id": "HT50A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT50B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT51A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT51B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT52A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT52B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT53A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 5"
+  },
+  {
+   "id": "HT53B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT54A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT54B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT55A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 6"
+  },
+  {
+   "id": "HT55B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "HT56A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT56B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT57A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT57B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT58",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT60",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 10 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT61",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT62+73",
+   "outcome": "length_diff",
+   "detail": "lunghezze 52 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 10"
+  },
+  {
+   "id": "HT63",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "HT64",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT65",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT66",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "HT68",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT69",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT70",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT74",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT75",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT78",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT79+83",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 7"
+  },
+  {
+   "id": "HT80",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT81",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "HT82",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT84",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT85A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 24 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 9"
+  },
+  {
+   "id": "HT85B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 9"
+  },
+  {
+   "id": "HT86A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 24",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT86B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 14 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT87",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 28 (+lacune)",
+   "words": "parole:reading_divergence parole 9 vs 8"
+  },
+  {
+   "id": "HT88",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 31 (+lacune)",
+   "words": "parole:reading_divergence parole 12 vs 11"
+  },
+  {
+   "id": "HT89",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 21 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 5"
+  },
+  {
+   "id": "HT90",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 19 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT91",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 25 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT92",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 6",
+   "words": "parole:reading_divergence parole 2 vs 1"
+  },
+  {
+   "id": "HT93A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 55 vs 50 (+lacune)",
+   "words": "parole:reading_divergence parole 13 vs 13"
+  },
+  {
+   "id": "HT93B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT94A",
+   "outcome": "reading_divergence",
+   "detail": "8 posizioni note diverse su 27",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT94B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 24 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 9"
+  },
+  {
+   "id": "HT95A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 26 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 6"
+  },
+  {
+   "id": "HT95B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 7"
+  },
+  {
+   "id": "HT96A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 33 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 7"
+  },
+  {
+   "id": "HT96B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 18 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT97A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 28 vs 25 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 7"
+  },
+  {
+   "id": "HT98A",
+   "outcome": "reading_divergence",
+   "detail": "13 posizioni note diverse su 26",
+   "words": "parole:reading_divergence parole 5 vs 8"
+  },
+  {
+   "id": "HT98B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 9 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT99A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 9 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT100",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 23 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT101",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 22 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "HT102",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 21 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 7"
+  },
+  {
+   "id": "HT103",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 20 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 5"
+  },
+  {
+   "id": "HT107",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT108",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "HT109",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 5"
+  },
+  {
+   "id": "HT110A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 12 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "HT110B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 14 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HT112A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT112B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT113",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT113TER",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT114B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT115A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 44 vs 40 (+lacune)",
+   "words": "parole:reading_divergence parole 11 vs 7"
+  },
+  {
+   "id": "HT115B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 31 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 9"
+  },
+  {
+   "id": "HT116A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 34 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 6"
+  },
+  {
+   "id": "HT116B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT117A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 61",
+   "words": "parole:reading_divergence parole 20 vs 20"
+  },
+  {
+   "id": "HT118",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 19 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 5"
+  },
+  {
+   "id": "HT120",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 23 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 5"
+  },
+  {
+   "id": "HT122A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 52 vs 46 (+lacune)",
+   "words": "parole:reading_divergence parole 16 vs 19"
+  },
+  {
+   "id": "HT122B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 26 (+lacune)",
+   "words": "parole:reading_divergence parole 8 vs 8"
+  },
+  {
+   "id": "HT123+124A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 48 vs 51 (+lacune)",
+   "words": "parole:reading_divergence parole 11 vs 12"
+  },
+  {
+   "id": "HT123+124B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 36 vs 35 (+lacune)",
+   "words": "parole:reading_divergence parole 10 vs 10"
+  },
+  {
+   "id": "HT126A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "HT126B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 6 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT127A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT127B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT128A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 23 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 7"
+  },
+  {
+   "id": "HT128B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HT129",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT130",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "HT131A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT131B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT132",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "HT135A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "HT135B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "HT136A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT136B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT137",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "HT139",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT140",
+   "outcome": "length_diff",
+   "detail": "lunghezze 40 vs 32 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 7"
+  },
+  {
+   "id": "HT141",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "HT142",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT144",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "HT146",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "HT147",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT154.",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HT154A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "HT154C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HT154E",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT154G",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT154JA",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "HT154JB",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "HT154K",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HT154L",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HT154N",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "HTWA1021",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 6",
+   "words": "parole:reading_divergence parole 2 vs 1"
+  },
+  {
+   "id": "HTWA1021BIS",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTWA1032",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTWA1172",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTWC3004",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 4",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "HTWC3017",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 1"
+  },
+  {
+   "id": "HTZB159",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTZB160",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "HTZB161",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "HTZD157+156",
+   "outcome": "reading_divergence",
+   "detail": "17 posizioni note diverse su 18",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "KE1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH5",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 25 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH6",
+   "outcome": "length_diff",
+   "detail": "lunghezze 54 vs 31 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 7"
+  },
+  {
+   "id": "KH7A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 47 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 8"
+  },
+  {
+   "id": "KH7B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 12 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH8",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KH9",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 2"
+  },
+  {
+   "id": "KH10",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 14 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "KH11",
+   "outcome": "length_diff",
+   "detail": "lunghezze 37 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 3"
+  },
+  {
+   "id": "KH12",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH13",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KH14",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH15",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH16",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH18",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 10 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH19",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  },
+  {
+   "id": "KH20",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 10 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH21",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 5 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH22",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH23",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH24",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH25",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH26",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH27",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH28",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH29",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH31",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH32",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH33",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH34",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH35",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH36",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH37",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH38",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH39",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KH40",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KH41",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH42",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH43",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  },
+  {
+   "id": "KH44",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH45",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH46",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH47",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "KH49",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH50",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KH51",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH52",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH53",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH54",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH55",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH56",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH57",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KH58",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH59",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH60",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KH61",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH62",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH63",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH64",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH65",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH66",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH67",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH68+71",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH69",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH70",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH72",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH73",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH74",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "KH75",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 6 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH76",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH77",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH78",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH79+89",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 5"
+  },
+  {
+   "id": "KH80",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH81",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH82",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH83",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 5 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH84",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH85",
+   "outcome": "length_diff",
+   "detail": "lunghezze 20 vs 9 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH86",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 3"
+  },
+  {
+   "id": "KH88",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH90",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "KH91",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 13 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KH92",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "KH93",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH94",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KH95",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KH96",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KH97A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH97B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KH99",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "KH100",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KHWA1003",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWA1004",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2004",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2006",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2007",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2008",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWC2009",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KHWC2010",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2011",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2012",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2013",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2014",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2015",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2016",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2017",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2018",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2019",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2020",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2021",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2022",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2023",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2024",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2025",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2036",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2047",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2054",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  },
+  {
+   "id": "KHWC2055",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  },
+  {
+   "id": "KHWC2057",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2062",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2065",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  },
+  {
+   "id": "KHWC2067",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2070",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2084",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2097",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2103",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2109",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2114",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KHWC2117",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KN2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KN22A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KN22B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KN22C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KN28A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KN28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 6 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "KN32A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KN32B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 5"
+  },
+  {
+   "id": "KN54",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KN49",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "KNWB33",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "KNWC3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KNWC29",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KNWC30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "KNZA10",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 18 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 5"
+  },
+  {
+   "id": "KNZA18",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 11 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 4"
+  },
+  {
+   "id": "KNZB4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "KNZB20",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "KNZB35",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "KNZC7",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 20",
+   "words": "parole:reading_divergence parole 5 vs 4"
+  },
+  {
+   "id": "MA1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA2A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA2B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 4"
+  },
+  {
+   "id": "MA2C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 7 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA4B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "MA6A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA6B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA6C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA6D",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA9",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA10A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "MA10B",
+   "outcome": "reading_divergence",
+   "detail": "7 posizioni note diverse su 10",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA10C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MA10D",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "MI2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "MYZF2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 0 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PE1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 16 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 4"
+  },
+  {
+   "id": "PE2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 29 (+lacune)",
+   "words": "parole:reading_divergence parole 7 vs 8"
+  },
+  {
+   "id": "PH1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 9 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH1B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 15 (+lacune)",
+   "words": "parole:reading_divergence parole 4 vs 4"
+  },
+  {
+   "id": "PH3A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 3"
+  },
+  {
+   "id": "PH3B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 5 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 3"
+  },
+  {
+   "id": "PH7A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 15 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH7B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH8A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH8B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH9A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH9B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH10",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH12A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PH12B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH13A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PH13B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH13C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH14A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH14B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH15A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH15B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH16A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7 (+lacune)",
+   "words": "parole:reading_divergence parole 2 vs 2"
+  },
+  {
+   "id": "PH16B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 6",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH17A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH17B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH18A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PH18B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH19",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH22A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 0 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PH25",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH26",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH27",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 3 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 2"
+  },
+  {
+   "id": "PH28A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 10 (+lacune)",
+   "words": "parole:reading_divergence parole 3 vs 3"
+  },
+  {
+   "id": "PH28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH29A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH29B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1 (+lacune)",
+   "words": "parole:reading_divergence parole 0 vs 1"
+  },
+  {
+   "id": "PH30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 8 (+lacune)",
+   "words": "parole:reading_divergence parole 1 vs 2"
+  },
+  {
+   "id": "PH(?)31A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 31 vs 22 (+lacune)",
+   "words": "parole:reading_divergence parole 5 vs 6"
+  },
+  {
+   "id": "PH(?)31B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 25 (+lacune)",
+   "words": "parole:reading_divergence parole 6 vs 7"
+  },
+  {
+   "id": "PHWA32",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 4",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PHWB33",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PHWC40",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 4",
+   "words": "parole:reading_divergence parole 1 vs 1"
+  },
+  {
+   "id": "PHWC44",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": "parole:identical "
+  },
+  {
+   "id": "PHWC46",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": "parole:reading_divergence parole 1 vs 0"
+  }
+ ],
+ "younger": {
+  "n_source_records": 418,
+  "n_compared": 1712,
+  "counts": {
+   "reading_divergence": 357,
+   "identical": 54,
+   "absent_in_source": 1301
+  },
+  "identical_pct_of_compared": 3.2,
+  "identical_pct_of_present": 13.1,
+  "only_in_source_n": 7,
+  "only_in_source": [
+   "KH97",
+   "PH12",
+   "PH13",
+   "PH14",
+   "PH15",
+   "PH9",
+   "THEZB11"
+  ]
+ },
+ "younger_divergences": [
+  {
+   "id": "HT1",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT2",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT3",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT4",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT6A",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT6B",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT7B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT8A",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT8B",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT9A",
+   "outcome": "reading_divergence",
+   "detail": "parole 10 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT9B",
+   "outcome": "reading_divergence",
+   "detail": "parole 11 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT10A",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT10B",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT11A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT11B",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT12",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 13",
+   "words": ""
+  },
+  {
+   "id": "HT13",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT14",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT15",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT16",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT17",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT18",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT19",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT20",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT21",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT22",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT24A",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 17",
+   "words": ""
+  },
+  {
+   "id": "HT24B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT25A",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT26A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT26B",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT28A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT28B",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT29",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT32",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT33",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT34",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 24",
+   "words": ""
+  },
+  {
+   "id": "HT35",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT36",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT37",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 13",
+   "words": ""
+  },
+  {
+   "id": "HT38",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT39",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT41A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT43",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT44A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT44B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT47A",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT49A",
+   "outcome": "reading_divergence",
+   "detail": "parole 8 vs 13",
+   "words": ""
+  },
+  {
+   "id": "HT49B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT50A",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT50B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT51A",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT51B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT52B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT53A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT54B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT55A",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT55B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT56A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT56B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT57A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT58",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT60",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT61",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT63",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT64",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT65",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT66",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT67",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT68",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT69",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT72",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT78",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT81",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT84",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT85A",
+   "outcome": "reading_divergence",
+   "detail": "parole 10 vs 13",
+   "words": ""
+  },
+  {
+   "id": "HT85B",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT87",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT88",
+   "outcome": "reading_divergence",
+   "detail": "parole 12 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT89",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT90",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT91",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT93A",
+   "outcome": "reading_divergence",
+   "detail": "parole 13 vs 25",
+   "words": ""
+  },
+  {
+   "id": "HT94A",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT94B",
+   "outcome": "reading_divergence",
+   "detail": "parole 10 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT96A",
+   "outcome": "reading_divergence",
+   "detail": "parole 10 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT96B",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT97A",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT97B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT98A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT99A",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT99B",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT100",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT101",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT102",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT103",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT104",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT106",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT107",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT108",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT109",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT110A",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT110B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT111A",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT111B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT113",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT114B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT115A",
+   "outcome": "reading_divergence",
+   "detail": "parole 11 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT115B",
+   "outcome": "reading_divergence",
+   "detail": "parole 8 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT116A",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT117B",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT118",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT119",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT120",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT121",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT122A",
+   "outcome": "reading_divergence",
+   "detail": "parole 16 vs 24",
+   "words": ""
+  },
+  {
+   "id": "HT122B",
+   "outcome": "reading_divergence",
+   "detail": "parole 8 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT125A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT125B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT126A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT126B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT127A",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT127B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT129",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT130",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT131A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT131B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT133",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT135A",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT144",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT146",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT147",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT154.",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT154A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT154C",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT154N",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HTWC3004",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3005",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3006",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3008",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3009",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3012",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3013",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3015",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3016",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HTWC3017",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HTWC3019",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTZD155",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 9",
+   "words": ""
+  },
+  {
+   "id": "KH1",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH2",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH3",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH5",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 8",
+   "words": ""
+  },
+  {
+   "id": "KH6",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 8",
+   "words": ""
+  },
+  {
+   "id": "KH7A",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 12",
+   "words": ""
+  },
+  {
+   "id": "KH7B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH8",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH9",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH10",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH11",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 11",
+   "words": ""
+  },
+  {
+   "id": "KH12",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 6",
+   "words": ""
+  },
+  {
+   "id": "KH14",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH16",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH17",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH18",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 8",
+   "words": ""
+  },
+  {
+   "id": "KH19",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH20",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH21",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH22",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH24",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH27",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH28",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH29",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH31",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH32",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH33",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH34",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH36",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH37",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH39",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH43",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH45",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH47",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH49",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH50",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH51",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH53",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH54",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH55",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH57",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH58",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH59",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH60",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH61",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH62",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH63",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH64",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH73",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH74",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 6",
+   "words": ""
+  },
+  {
+   "id": "KH76",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH81",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH82",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH83",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH84",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH85",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH88",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH90",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH91",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH92",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH94",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH95",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH99",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KHWC2001",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2002",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2006",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2007",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2008",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2009",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2010",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2011",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2012",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2013",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2014",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2015",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2016",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2017",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2018",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2019",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2020",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2021",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2022",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2023",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2024",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2026",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2027",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2028",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2031",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2032",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2033",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2034",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2035",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2036",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2037",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2038",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2039",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2040",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2041",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2042",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2043",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2045",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2046",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2047",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2048",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2049",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2050",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2051",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2052",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2053",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2054",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2055",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2056",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2057",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2058",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2060",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2061",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2062",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2064",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2065",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2066",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2067",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2068",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2070",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2097",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2098",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2099",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KHWC2100",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2101",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2103",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2104",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2105",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2106",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2109",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2110",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2111",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2113",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2115",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2117",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2118",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2122",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2124",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KN1A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KN1B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KN2",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KN22C",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KN28B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KN32B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KNWC3",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNWC26",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNWC30",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNWC42",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNZB35",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KOZA1",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 3",
+   "words": ""
+  },
+  {
+   "id": "MA1B",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "MA1C",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "MA2B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "MA4A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "MA4B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "MA10A",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "MA10B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 4",
+   "words": ""
+  },
+  {
+   "id": "MA10C",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "MAWC7",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "MAZE11",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "PE2",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 12",
+   "words": ""
+  },
+  {
+   "id": "PH1A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PH1B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PH3A",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 10",
+   "words": ""
+  },
+  {
+   "id": "PH3B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "PH6",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 5",
+   "words": ""
+  },
+  {
+   "id": "PH7B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PH10",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "PH16A",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "PH16B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PH27",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PH30",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PK1",
+   "outcome": "reading_divergence",
+   "detail": "parole 13 vs 16",
+   "words": ""
+  },
+  {
+   "id": "PK3",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 5",
+   "words": ""
+  },
+  {
+   "id": "PKZG22",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "ZA1A",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "ZA1B",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "ZA4A",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 14",
+   "words": ""
+  },
+  {
+   "id": "ZA5A",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 6",
+   "words": ""
+  },
+  {
+   "id": "ZA5B",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "ZA6A",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 10",
+   "words": ""
+  },
+  {
+   "id": "ZA6B",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 9",
+   "words": ""
+  },
+  {
+   "id": "ZA9",
+   "outcome": "reading_divergence",
+   "detail": "parole 5 vs 10",
+   "words": ""
+  },
+  {
+   "id": "ZA10A",
+   "outcome": "reading_divergence",
+   "detail": "parole 7 vs 8",
+   "words": ""
+  },
+  {
+   "id": "ZA10B",
+   "outcome": "reading_divergence",
+   "detail": "parole 11 vs 16",
+   "words": ""
+  },
+  {
+   "id": "ZA11A",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 15",
+   "words": ""
+  },
+  {
+   "id": "ZA11B",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 11",
+   "words": ""
+  },
+  {
+   "id": "ZA12A",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "ZA12B",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 4",
+   "words": ""
+  },
+  {
+   "id": "ZA14",
+   "outcome": "reading_divergence",
+   "detail": "parole 8 vs 9",
+   "words": ""
+  },
+  {
+   "id": "ZA15A",
+   "outcome": "reading_divergence",
+   "detail": "parole 9 vs 13",
+   "words": ""
+  },
+  {
+   "id": "ZA15B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "ZA16",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 3",
+   "words": ""
+  },
+  {
+   "id": "ZA18A",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 5",
+   "words": ""
+  },
+  {
+   "id": "ZA20",
+   "outcome": "reading_divergence",
+   "detail": "parole 6 vs 8",
+   "words": ""
+  },
+  {
+   "id": "ZA21A",
+   "outcome": "reading_divergence",
+   "detail": "parole 4 vs 9",
+   "words": ""
+  },
+  {
+   "id": "ZA21B",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 4",
+   "words": ""
+  },
+  {
+   "id": "ZA22",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "ZA26A",
+   "outcome": "reading_divergence",
+   "detail": "parole 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "ZA28",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "ZA29",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 2",
+   "words": ""
+  },
+  {
+   "id": "ZA31",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "ZA32",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "ZAZG34",
+   "outcome": "reading_divergence",
+   "detail": "parole 0 vs 1",
+   "words": ""
+  },
+  {
+   "id": "ARZF2",
+   "outcome": "reading_divergence",
+   "detail": "parole 1 vs 13",
+   "words": ""
+  },
+  {
+   "id": "CRZG4",
+   "outcome": "reading_divergence",
+   "detail": "parole 2 vs 9",
+   "words": ""
+  }
+ ],
+ "younger_signs": {
+  "n_source_records": 418,
+  "n_compared": 1712,
+  "counts": {
+   "not_comparable": 5,
+   "reading_divergence": 55,
+   "length_diff": 220,
+   "identical": 131,
+   "absent_in_source": 1301
+  },
+  "identical_pct_of_compared": 7.7,
+  "identical_pct_of_present": 31.9,
+  "only_in_source_n": 7,
+  "only_in_source": [
+   "KH97",
+   "PH12",
+   "PH13",
+   "PH14",
+   "PH15",
+   "PH9",
+   "THEZB11"
+  ],
+  "known_signs_counts": {
+   "length_diff": 230,
+   "reading_divergence": 49,
+   "identical": 132,
+   "absent_in_source": 1301
+  },
+  "known_signs_identical_pct_of_present": 32.1
+ },
+ "younger_signs_divergences": [
+  {
+   "id": "HT1",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": ""
+  },
+  {
+   "id": "HT2",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni diverse su 12",
+   "words": ""
+  },
+  {
+   "id": "HT3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 22",
+   "words": ""
+  },
+  {
+   "id": "HT5",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT6A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 26",
+   "words": ""
+  },
+  {
+   "id": "HT6B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 20",
+   "words": ""
+  },
+  {
+   "id": "HT7B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 6",
+   "words": ""
+  },
+  {
+   "id": "HT8A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 20",
+   "words": ""
+  },
+  {
+   "id": "HT8B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT9A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 22",
+   "words": ""
+  },
+  {
+   "id": "HT9B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 24",
+   "words": ""
+  },
+  {
+   "id": "HT10A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 21",
+   "words": ""
+  },
+  {
+   "id": "HT11A",
+   "outcome": "reading_divergence",
+   "detail": "6 posizioni note diverse su 15",
+   "words": ""
+  },
+  {
+   "id": "HT11B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 17 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT12",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 19",
+   "words": ""
+  },
+  {
+   "id": "HT13",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": ""
+  },
+  {
+   "id": "HT14",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 7 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT15",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT16",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 11",
+   "words": ""
+  },
+  {
+   "id": "HT17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT18",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT19",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 9",
+   "words": ""
+  },
+  {
+   "id": "HT20",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 15",
+   "words": ""
+  },
+  {
+   "id": "HT21",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT22",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT24A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 25",
+   "words": ""
+  },
+  {
+   "id": "HT24B",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni diverse su 5",
+   "words": ""
+  },
+  {
+   "id": "HT25A",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": ""
+  },
+  {
+   "id": "HT26A",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 13",
+   "words": ""
+  },
+  {
+   "id": "HT26B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 10 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT28A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 24",
+   "words": ""
+  },
+  {
+   "id": "HT28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 19",
+   "words": ""
+  },
+  {
+   "id": "HT29",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 21",
+   "words": ""
+  },
+  {
+   "id": "HT32",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 16",
+   "words": ""
+  },
+  {
+   "id": "HT33",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 15",
+   "words": ""
+  },
+  {
+   "id": "HT34",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 28",
+   "words": ""
+  },
+  {
+   "id": "HT35",
+   "outcome": "reading_divergence",
+   "detail": "11 posizioni diverse su 14",
+   "words": ""
+  },
+  {
+   "id": "HT36",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT37",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 17",
+   "words": ""
+  },
+  {
+   "id": "HT38",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT39",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 17",
+   "words": ""
+  },
+  {
+   "id": "HT41A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT43",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 8",
+   "words": ""
+  },
+  {
+   "id": "HT44A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT44B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT47A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 16",
+   "words": ""
+  },
+  {
+   "id": "HT49A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 23",
+   "words": ""
+  },
+  {
+   "id": "HT50A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT50B",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 2",
+   "words": ""
+  },
+  {
+   "id": "HT51A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT51B",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": ""
+  },
+  {
+   "id": "HT55A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 8",
+   "words": ""
+  },
+  {
+   "id": "HT56A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT56B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "HT58",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 9",
+   "words": ""
+  },
+  {
+   "id": "HT60",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT61",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 3",
+   "words": ""
+  },
+  {
+   "id": "HT63",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT64",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT65",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "HT66",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT67",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT72",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT81",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT84",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 5",
+   "words": ""
+  },
+  {
+   "id": "HT85A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 22 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT86A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 21",
+   "words": ""
+  },
+  {
+   "id": "HT86B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT87",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 27",
+   "words": ""
+  },
+  {
+   "id": "HT88",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 29",
+   "words": ""
+  },
+  {
+   "id": "HT89",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT90",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 13",
+   "words": ""
+  },
+  {
+   "id": "HT91",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT92",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT93A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 41 vs 43 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "HT94A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT94B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 22",
+   "words": ""
+  },
+  {
+   "id": "HT96A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 24",
+   "words": ""
+  },
+  {
+   "id": "HT96B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT97A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 23 vs 20",
+   "words": ""
+  },
+  {
+   "id": "HT97B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 2",
+   "words": ""
+  },
+  {
+   "id": "HT98B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT99A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT99B",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni note diverse su 10",
+   "words": ""
+  },
+  {
+   "id": "HT100",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT101",
+   "outcome": "length_diff",
+   "detail": "lunghezze 16 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT102",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni note diverse su 18",
+   "words": ""
+  },
+  {
+   "id": "HT103",
+   "outcome": "length_diff",
+   "detail": "lunghezze 18 vs 16",
+   "words": ""
+  },
+  {
+   "id": "HT104",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 18",
+   "words": ""
+  },
+  {
+   "id": "HT106",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT107",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT108",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13",
+   "words": ""
+  },
+  {
+   "id": "HT110A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT110B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT111A",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 8",
+   "words": ""
+  },
+  {
+   "id": "HT111B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT112A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT114A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT115A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 35 vs 34",
+   "words": ""
+  },
+  {
+   "id": "HT115B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 24",
+   "words": ""
+  },
+  {
+   "id": "HT116A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 26 vs 20",
+   "words": ""
+  },
+  {
+   "id": "HT116B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HT117B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 9",
+   "words": ""
+  },
+  {
+   "id": "HT118",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 14",
+   "words": ""
+  },
+  {
+   "id": "HT119",
+   "outcome": "length_diff",
+   "detail": "lunghezze 19 vs 18",
+   "words": ""
+  },
+  {
+   "id": "HT120",
+   "outcome": "length_diff",
+   "detail": "lunghezze 21 vs 19",
+   "words": ""
+  },
+  {
+   "id": "HT121",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT122B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 23",
+   "words": ""
+  },
+  {
+   "id": "HT125A",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 6",
+   "words": ""
+  },
+  {
+   "id": "HT125B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT126A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 13 vs 11",
+   "words": ""
+  },
+  {
+   "id": "HT126B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3",
+   "words": ""
+  },
+  {
+   "id": "HT127A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 12",
+   "words": ""
+  },
+  {
+   "id": "HT127B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 10",
+   "words": ""
+  },
+  {
+   "id": "HT129",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 9",
+   "words": ""
+  },
+  {
+   "id": "HT130",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 7",
+   "words": ""
+  },
+  {
+   "id": "HT131A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HT131B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HT132",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 6",
+   "words": ""
+  },
+  {
+   "id": "HT133",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 4",
+   "words": ""
+  },
+  {
+   "id": "HT135A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 11",
+   "words": ""
+  },
+  {
+   "id": "HT147",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HT154.",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 3",
+   "words": ""
+  },
+  {
+   "id": "HTWC3004",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3005",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3006",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HTWC3008",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4",
+   "words": ""
+  },
+  {
+   "id": "HTWC3009",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3012",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 2",
+   "words": ""
+  },
+  {
+   "id": "HTWC3015",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1",
+   "words": ""
+  },
+  {
+   "id": "HTWC3016",
+   "outcome": "reading_divergence",
+   "detail": "4 posizioni diverse su 5",
+   "words": ""
+  },
+  {
+   "id": "HTWC3017",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 5",
+   "words": ""
+  },
+  {
+   "id": "HTWC3019",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "HTZD155",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 10",
+   "words": ""
+  },
+  {
+   "id": "KH1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH5",
+   "outcome": "length_diff",
+   "detail": "lunghezze 25 vs 22 (+lacune)",
+   "words": ""
+  },
+  {
+   "id": "KH6",
+   "outcome": "length_diff",
+   "detail": "lunghezze 31 vs 18",
+   "words": ""
+  },
+  {
+   "id": "KH7A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 29 vs 21",
+   "words": ""
+  },
+  {
+   "id": "KH7B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 12 vs 9",
+   "words": ""
+  },
+  {
+   "id": "KH8",
+   "outcome": "length_diff",
+   "detail": "lunghezze 9 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH9",
+   "outcome": "length_diff",
+   "detail": "lunghezze 15 vs 10",
+   "words": ""
+  },
+  {
+   "id": "KH11",
+   "outcome": "length_diff",
+   "detail": "lunghezze 24 vs 15",
+   "words": ""
+  },
+  {
+   "id": "KH12",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 6",
+   "words": ""
+  },
+  {
+   "id": "KH13",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 6",
+   "words": ""
+  },
+  {
+   "id": "KH14",
+   "outcome": "length_diff",
+   "detail": "lunghezze 11 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH16",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH17",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH18",
+   "outcome": "reading_divergence",
+   "detail": "9 posizioni diverse su 10",
+   "words": ""
+  },
+  {
+   "id": "KH19",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH20",
+   "outcome": "length_diff",
+   "detail": "lunghezze 10 vs 9",
+   "words": ""
+  },
+  {
+   "id": "KH21",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH22",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH23",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH27",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH28",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH29",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH31",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH32",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH33",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH34",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH36",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH37",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH39",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 3",
+   "words": ""
+  },
+  {
+   "id": "KH43",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH47",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH54",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "KH55",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH57",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH58",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH60",
+   "outcome": "reading_divergence",
+   "detail": "4 posizioni diverse su 9",
+   "words": ""
+  },
+  {
+   "id": "KH61",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH63",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 2",
+   "words": ""
+  },
+  {
+   "id": "KH73",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH74",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 7",
+   "words": ""
+  },
+  {
+   "id": "KH76",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH81",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH82",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH83",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 5",
+   "words": ""
+  },
+  {
+   "id": "KH84",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KH85",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KH86",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 4",
+   "words": ""
+  },
+  {
+   "id": "KH88",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "KH91",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KH92",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 9",
+   "words": ""
+  },
+  {
+   "id": "KHWC2006",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2007",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2008",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2009",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2010",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2011",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2012",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2013",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2014",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2015",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2016",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2017",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2018",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2019",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2020",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2021",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2022",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2023",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2024",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2031",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2032",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2046",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2047",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2048",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2049",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2050",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2051",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2052",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2053",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2054",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2055",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2057",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2058",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2062",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2064",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2065",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2066",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2070",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2099",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2103",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2106",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "KHWC2109",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2113",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KHWC2117",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KHWC2122",
+   "outcome": "length_diff",
+   "detail": "lunghezze 1 vs 0",
+   "words": ""
+  },
+  {
+   "id": "KHWC2124",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "KN2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KN28B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KN54",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KNWC3",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNWC26",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 2",
+   "words": ""
+  },
+  {
+   "id": "KNWC30",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNWC42",
+   "outcome": "length_diff",
+   "detail": "lunghezze 2 vs 1",
+   "words": ""
+  },
+  {
+   "id": "KNZB35",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "KOZA1",
+   "outcome": "length_diff",
+   "detail": "lunghezze 27 vs 5",
+   "words": ""
+  },
+  {
+   "id": "MA1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "MA1B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 6",
+   "words": ""
+  },
+  {
+   "id": "MA4A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 5 vs 3",
+   "words": ""
+  },
+  {
+   "id": "MA4B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "MA10A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "MA10B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "MA10C",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 1",
+   "words": ""
+  },
+  {
+   "id": "MAZE11",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "PH1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 5",
+   "words": ""
+  },
+  {
+   "id": "PH1B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 2",
+   "words": ""
+  },
+  {
+   "id": "PH2",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 15",
+   "words": ""
+  },
+  {
+   "id": "PH3A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 11",
+   "words": ""
+  },
+  {
+   "id": "PH3B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 3 vs 4",
+   "words": ""
+  },
+  {
+   "id": "PH6",
+   "outcome": "not_comparable",
+   "detail": "lacune: segni noti concordano",
+   "words": ""
+  },
+  {
+   "id": "PH7B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "PH10",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 3",
+   "words": ""
+  },
+  {
+   "id": "PKZG22",
+   "outcome": "length_diff",
+   "detail": "lunghezze 0 vs 5",
+   "words": ""
+  },
+  {
+   "id": "ZA1A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 5",
+   "words": ""
+  },
+  {
+   "id": "ZA4A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 29",
+   "words": ""
+  },
+  {
+   "id": "ZA5A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 15",
+   "words": ""
+  },
+  {
+   "id": "ZA5B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 11",
+   "words": ""
+  },
+  {
+   "id": "ZA6A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 17 vs 15",
+   "words": ""
+  },
+  {
+   "id": "ZA6B",
+   "outcome": "reading_divergence",
+   "detail": "5 posizioni diverse su 15",
+   "words": ""
+  },
+  {
+   "id": "ZA8",
+   "outcome": "length_diff",
+   "detail": "lunghezze 30 vs 29",
+   "words": ""
+  },
+  {
+   "id": "ZA9",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 20",
+   "words": ""
+  },
+  {
+   "id": "ZA10B",
+   "outcome": "length_diff",
+   "detail": "lunghezze 34 vs 33",
+   "words": ""
+  },
+  {
+   "id": "ZA11A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 22 vs 24",
+   "words": ""
+  },
+  {
+   "id": "ZA11B",
+   "outcome": "reading_divergence",
+   "detail": "3 posizioni diverse su 15",
+   "words": ""
+  },
+  {
+   "id": "ZA14",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 24",
+   "words": ""
+  },
+  {
+   "id": "ZA15A",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni note diverse su 34",
+   "words": ""
+  },
+  {
+   "id": "ZA15B",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 5",
+   "words": ""
+  },
+  {
+   "id": "ZA18A",
+   "outcome": "reading_divergence",
+   "detail": "2 posizioni diverse su 7",
+   "words": ""
+  },
+  {
+   "id": "ZA21A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 14 vs 13",
+   "words": ""
+  },
+  {
+   "id": "ZA22",
+   "outcome": "length_diff",
+   "detail": "lunghezze 7 vs 3",
+   "words": ""
+  },
+  {
+   "id": "ZA26A",
+   "outcome": "length_diff",
+   "detail": "lunghezze 8 vs 7",
+   "words": ""
+  },
+  {
+   "id": "ZA28",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "ZAZG34",
+   "outcome": "reading_divergence",
+   "detail": "1 posizioni diverse su 1",
+   "words": ""
+  },
+  {
+   "id": "ARZF2",
+   "outcome": "length_diff",
+   "detail": "lunghezze 4 vs 22",
+   "words": ""
+  },
+  {
+   "id": "CRZG4",
+   "outcome": "length_diff",
+   "detail": "lunghezze 6 vs 12",
+   "words": ""
+  }
+ ]
+}

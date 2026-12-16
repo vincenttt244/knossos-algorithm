@@ -1,0 +1,34 @@
+__pycache__/
+*.pyc
+corpus.db
+*.db
+.knossos-cache/
+.env
+
+# Dati di terzi: archivio locale ricerca/confronto, non redistribuire nel repo
+# SigLA CC BY-NC-SA 4.0; Younger e snapshot lineara.xyz senza licenza di
+# redistribuzione accertata. Script, report e MANIFEST con hash restano.
+cross_corpus_2026-12-10/sigla/
+cross_corpus_2026-12-10/sigla_live/*.json
+cross_corpus_2026-12-10/younger_wayback/
+corpus_snapshot_2026-12-09/*.js
+# kaphtor: dati originali CC BY 4.0, ma corpus.json/sigla_db.json contengono
+# anche materiale di terzi (trascrizioni GORILA, decodifica SigLA) con
+# condizioni proprie: fuori dal repo pubblico finche' Vincenzo non decide
+# diversamente con attribuzione esplicita. LICENSE/README/MANIFEST restano.
+cross_corpus_2026-12-10/kaphtor/*.json
+# DAMOS Lineare B CC BY-NC-SA 4.0: uso solo locale, non pubblicare (ml/linearb/README.md)
+ml/linearb/
+# Artefatti binari di training: peso repo, rigenerabili dagli script in ml/
+ml/models/
+*.log
+.venv/
+.DS_Store
+
+# Artefatti di packaging locale (wheel/sdist): rigenerabili da pyproject.toml
+dist/
+build/
+*.egg-info/
+
+executed-notebooks/
+*.executed.ipynb

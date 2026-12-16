@@ -1,0 +1,2033 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1C4C78">
+<meta name="description" content="Knossos Algorithm — esplora e verifica ipotesi su 1.712 tavolette in Lineare A della Creta dell'età del Bronzo, con dati, calcoli e ipotesi separati.">
+<title>Knossos Algorithm — Lineare A</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=Noto+Sans+Linear+A&display=swap">
+<style>
+/* ============================================================
+   Knossos Algorithm — visual system
+   Palette drawn from Neopalatial fresco pigments:
+   Egyptian blue · haematite red · ochre saffron · lime plaster · lamp-black
+   ============================================================ */
+:root{
+  --plaster:#E7E3D9;
+  --ink:#141B24;
+  --blue:#1C4C78;
+  --red:#A3352A;
+  --saffron:#D4A03C;
+
+  --surface:color-mix(in srgb, var(--plaster) 45%, #fff);
+  --line:color-mix(in srgb, var(--ink) 15%, transparent);
+  --line-strong:color-mix(in srgb, var(--ink) 30%, transparent);
+  --muted:color-mix(in srgb, var(--ink) 70%, var(--plaster));
+  --blue-deep:color-mix(in srgb, var(--blue) 78%, var(--ink));
+  --on-blue:var(--plaster);
+  --on-blue-muted:color-mix(in srgb, var(--plaster) 72%, var(--blue));
+
+  --f-display:"Marcellus","Trajan Pro",Georgia,serif;
+  --f-body:"Source Serif 4",Georgia,"Times New Roman",serif;
+  --f-glyph:"Noto Sans Linear A",sans-serif;
+  --f-mono:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;
+
+  --radius:3px;
+  --nav-w:17rem;
+  --topbar-h:3.75rem;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{background:var(--plaster);color:var(--ink);scroll-behavior:smooth;scroll-padding-top:calc(var(--topbar-h) + 1.5rem);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--f-body);font-size:1.0625rem;line-height:1.55;font-optical-sizing:auto;text-rendering:optimizeLegibility}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--saffron);outline-offset:3px}
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+.skip{position:absolute;left:1rem;top:-4rem;z-index:100;background:var(--saffron);color:var(--ink);padding:.6rem 1rem;font-family:var(--f-display);text-decoration:none;border-radius:var(--radius)}
+.skip:focus{top:1rem}
+
+/* ---------- Top bar ---------- */
+.topbar{
+  position:sticky;top:0;z-index:50;height:var(--topbar-h);
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:0 clamp(1rem,3vw,2.5rem);
+  background:color-mix(in srgb, var(--blue-deep) 94%, transparent);
+  color:var(--on-blue);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  border-bottom:1px solid color-mix(in srgb, var(--plaster) 14%, transparent);
+}
+.brand{display:flex;align-items:center;gap:.7rem;text-decoration:none}
+.brand-glyph{font-family:var(--f-glyph);font-size:1.6rem;line-height:1;color:var(--saffron)}
+.brand-name{font-family:var(--f-display);font-size:1.05rem;letter-spacing:.14em;text-transform:uppercase}
+.lang-bar{display:flex;align-items:center;gap:.6rem;font-size:.875rem;color:var(--on-blue-muted)}
+.lang-bar > span{font-family:var(--f-display);letter-spacing:.1em;text-transform:uppercase;font-size:.8125rem}
+.lang-switch{display:inline-flex;border:1px solid color-mix(in srgb, var(--plaster) 35%, transparent);border-radius:999px;padding:3px}
+.lang-switch button{
+  appearance:none;border:0;background:transparent;color:var(--on-blue);
+  font-family:var(--f-display);font-size:.875rem;letter-spacing:.06em;
+  padding:.3rem .85rem;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;
+}
+.lang-switch button[aria-pressed="true"]{background:var(--plaster);color:var(--blue-deep)}
+.lang-switch button:not([aria-pressed="true"]):hover{background:color-mix(in srgb, var(--plaster) 14%, transparent)}
+@media (max-width:520px){.lang-bar > span{display:none}.brand-name{font-size:.8125rem;letter-spacing:.08em;white-space:nowrap}}
+
+/* ---------- Hero ---------- */
+.hero{
+  position:relative;overflow:hidden;color:var(--on-blue);
+  background:
+    radial-gradient(120% 90% at 85% 10%, var(--blue) 0%, transparent 60%),
+    var(--blue-deep);
+}
+.hero::after{ /* faint plaster grain */
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;mix-blend-mode:overlay;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.hero-inner{
+  position:relative;z-index:1;max-width:84rem;margin:0 auto;
+  padding:clamp(3rem,7vw,6.5rem) clamp(1.25rem,4vw,3rem) clamp(2.5rem,5vw,4rem);
+  display:grid;gap:clamp(2.5rem,5vw,5rem);grid-template-columns:minmax(0,1fr);align-items:center;
+}
+@media (min-width:1000px){.hero-inner{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr)}}
+.eyebrow{
+  margin:0 0 1.25rem;font-family:var(--f-display);font-size:.875rem;letter-spacing:.22em;text-transform:uppercase;color:var(--saffron);
+}
+.hero h1{
+  margin:0;font-family:var(--f-display);font-weight:400;
+  font-size:clamp(2.6rem,6.2vw,5.4rem);line-height:1.02;letter-spacing:-.005em;text-wrap:balance;
+}
+.lede{margin:1.5rem 0 0;max-width:38rem;font-size:clamp(1.125rem,1.6vw,1.3rem);line-height:1.5;color:var(--on-blue-muted);text-wrap:pretty}
+.caveat{
+  margin:1.75rem 0 0;max-width:38rem;display:flex;gap:.8rem;align-items:flex-start;
+  font-size:1rem;line-height:1.5;color:var(--on-blue);
+}
+.caveat::before{content:"";flex:none;width:.6rem;height:.6rem;margin-top:.5rem;background:var(--red);transform:rotate(45deg);box-shadow:0 0 0 3px color-mix(in srgb, var(--red) 30%, transparent)}
+.sites{list-style:none;margin:2rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.5rem}
+.sites li{
+  font-family:var(--f-display);font-size:.875rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.35rem .8rem;border:1px solid color-mix(in srgb, var(--plaster) 28%, transparent);border-radius:999px;color:var(--on-blue-muted);
+}
+.cta{margin-top:2.5rem;display:flex;flex-wrap:wrap;gap:.75rem}
+.cta a{
+  display:inline-flex;align-items:center;gap:.6rem;text-decoration:none;
+  font-family:var(--f-display);font-size:.95rem;letter-spacing:.12em;text-transform:uppercase;
+  padding:.85rem 1.4rem;border-radius:var(--radius);transition:background .2s;
+}
+.cta a:first-child{background:var(--saffron);color:var(--ink)}
+.cta a:first-child:hover{background:color-mix(in srgb, var(--saffron) 85%, var(--plaster))}
+.cta a:last-child{border:1px solid color-mix(in srgb, var(--plaster) 40%, transparent);color:var(--on-blue)}
+.cta a:last-child:hover{background:color-mix(in srgb, var(--plaster) 10%, transparent)}
+
+/* The tablet — signature object */
+.tablet-wrap{margin:0;display:flex;flex-direction:column;align-items:center;gap:1.1rem}
+.tablet{
+  position:relative;width:min(100%,25rem);aspect-ratio:3/4.1;
+  padding:2.2rem 1.9rem;border-radius:14px 18px 12px 22px / 16px 12px 20px 14px;
+  background:
+    radial-gradient(140% 90% at 30% 15%, color-mix(in srgb, var(--saffron) 62%, var(--plaster)) 0%, transparent 70%),
+    radial-gradient(120% 110% at 80% 95%, color-mix(in srgb, var(--red) 45%, var(--saffron)) 0%, transparent 70%),
+    color-mix(in srgb, var(--saffron) 55%, var(--red));
+  box-shadow:
+    inset 0 2px 0 color-mix(in srgb, var(--plaster) 40%, transparent),
+    inset 0 -14px 30px color-mix(in srgb, var(--ink) 30%, transparent),
+    0 40px 60px -30px color-mix(in srgb, var(--ink) 85%, transparent),
+    0 0 0 1px color-mix(in srgb, var(--ink) 25%, transparent);
+  transform:rotate(-2.5deg);
+  display:flex;flex-direction:column;justify-content:space-between;
+  color:color-mix(in srgb, var(--ink) 78%, var(--red));
+}
+.tablet::before{ /* broken corner */
+  content:"";position:absolute;right:-1px;bottom:-1px;width:28%;height:16%;
+  background:var(--blue-deep);clip-path:polygon(100% 0,100% 100%,0 100%,40% 70%,62% 58%,78% 24%);
+}
+.tablet-line{
+  font-family:var(--f-glyph);font-size:clamp(1.6rem,2.6vw,2.1rem);line-height:1.2;letter-spacing:.18em;
+  padding-bottom:.55rem;border-bottom:1.5px solid color-mix(in srgb, var(--ink) 30%, transparent);
+  text-shadow:0 1px 0 color-mix(in srgb, var(--plaster) 45%, transparent), 0 -1px 0 color-mix(in srgb, var(--ink) 35%, transparent);
+  white-space:nowrap;overflow:hidden;
+}
+.tablet-line:last-child{border-bottom:0}
+.tablet-cap{
+  max-width:25rem;margin:0;text-align:center;font-size:.875rem;line-height:1.5;color:var(--on-blue-muted);font-style:italic;
+}
+
+/* Frieze of signs */
+.frieze{
+  position:relative;z-index:1;display:flex;white-space:nowrap;overflow:hidden;
+  border-top:1px solid color-mix(in srgb, var(--plaster) 16%, transparent);
+  padding:1rem 0;color:color-mix(in srgb, var(--plaster) 55%, var(--blue));
+  font-family:var(--f-glyph);font-size:1.75rem;letter-spacing:.6em;
+  mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 8%,#000 92%,transparent);
+}
+.frieze span{display:inline-block;flex:none;padding-right:.6em;animation:drift 140s linear infinite}
+@keyframes drift{to{transform:translateX(-100%)}}
+
+/* Fresco band: saffron / black / red registers, as on Knossian borders */
+.band{height:14px;background:linear-gradient(var(--saffron) 0 33%, var(--ink) 33% 45%, var(--red) 45% 100%)}
+
+/* Curatorial label (status) */
+.curator{max-width:84rem;margin:0 auto;padding:0 clamp(1.25rem,4vw,3rem)}
+.nota{
+  position:relative;margin:0;padding:clamp(1.5rem,3vw,2.25rem) clamp(1.5rem,3vw,2.5rem);
+  background:var(--surface);border:1px solid var(--line);border-top:0;
+  display:grid;gap:.75rem 3rem;grid-template-columns:minmax(0,1fr);
+  box-shadow:0 24px 40px -32px color-mix(in srgb, var(--ink) 60%, transparent);
+}
+@media (min-width:900px){.nota{grid-template-columns:15rem minmax(0,1fr)}}
+.nota strong{font-family:var(--f-display);font-weight:400;font-size:1.25rem;line-height:1.3;color:var(--red)}
+.nota span{font-size:1rem;line-height:1.65;color:var(--muted)}
+@media (min-width:1200px){.nota span{columns:2;column-gap:2.5rem}}
+
+/* ---------- Shell: TOC + main ---------- */
+.shell{
+  max-width:84rem;margin:0 auto;padding:clamp(2.5rem,5vw,4rem) clamp(1.25rem,4vw,3rem) 5rem;
+  display:grid;grid-template-columns:minmax(0,1fr);gap:3rem;
+}
+@media (min-width:1080px){.shell{grid-template-columns:var(--nav-w) minmax(0,1fr)}}
+
+.toc{font-size:.9375rem}
+.toc-title{margin:0 0 1rem;font-family:var(--f-display);font-size:.8125rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted)}
+.toc-group{margin:0 0 1.4rem}
+.toc-group h2{margin:0 0 .4rem;font-family:var(--f-display);font-weight:400;font-size:.875rem;letter-spacing:.16em;text-transform:uppercase;color:var(--red)}
+.toc ol{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.toc a{
+  display:flex;gap:.75rem;align-items:baseline;padding:.42rem .6rem;border-radius:var(--radius);
+  text-decoration:none;color:var(--ink);line-height:1.35;transition:background .15s,color .15s;
+}
+.toc a .rn{flex:none;width:2.1rem;font-family:var(--f-display);font-size:.8125rem;color:var(--muted);letter-spacing:.06em}
+.toc a:hover{background:color-mix(in srgb, var(--blue) 8%, transparent)}
+.toc a[aria-current="true"]{background:var(--blue);color:var(--on-blue)}
+.toc a[aria-current="true"] .rn{color:var(--saffron)}
+
+@media (min-width:1080px){
+  .toc{position:sticky;top:calc(var(--topbar-h) + 1.5rem);align-self:start;max-height:calc(100vh - var(--topbar-h) - 3rem);overflow:auto;padding-right:.5rem}
+}
+@media (max-width:1079px){
+  .toc{
+    position:sticky;top:var(--topbar-h);z-index:40;margin:0 calc(-1 * clamp(1.25rem,4vw,3rem));
+    padding:.6rem clamp(1.25rem,4vw,3rem);background:color-mix(in srgb, var(--plaster) 92%, transparent);
+    backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);border-bottom:1px solid var(--line);
+    display:flex;gap:1.25rem;overflow-x:auto;scrollbar-width:none;
+  }
+  .toc::-webkit-scrollbar{display:none}
+  .toc-title{display:none}
+  .toc-group{margin:0;display:flex;align-items:center;gap:.4rem;flex:none}
+  .toc-group h2{margin:0 .3rem 0 0;font-size:.8125rem}
+  .toc ol{flex-direction:row;gap:.2rem}
+  .toc a{white-space:nowrap;padding:.35rem .6rem;font-size:.875rem}
+  .toc a .rn{width:auto}
+  html{scroll-padding-top:calc(var(--topbar-h) + 4.5rem)}
+}
+
+/* ---------- Rooms (sections) ---------- */
+main{min-width:0;display:flex;flex-direction:column;gap:clamp(4rem,7vw,6rem)}
+main:focus{outline:none}
+.room{min-width:0}
+.room-head{
+  display:grid;grid-template-columns:clamp(4.5rem,9vw,7rem) minmax(0,1fr);align-items:end;gap:0 1.5rem;
+  padding-bottom:1.25rem;margin-bottom:1.75rem;border-bottom:1px solid var(--line-strong);
+}
+.numeral{
+  grid-row:1 / span 2;font-family:var(--f-display);font-size:clamp(1.9rem,3.8vw,2.9rem);line-height:.95;color:var(--red);
+  text-align:right;padding-right:1.25rem;border-right:1px solid var(--line-strong);align-self:stretch;display:flex;align-items:flex-end;justify-content:flex-end;
+}
+.room-head .kicker{grid-column:2;margin:0 0 .35rem;font-family:var(--f-display);font-size:.8125rem;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+.room-head h2{grid-column:2;margin:0;font-family:var(--f-display);font-weight:400;font-size:clamp(1.75rem,3.2vw,2.5rem);line-height:1.1;text-wrap:balance}
+
+.note{
+  margin:0 0 1.75rem;display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem 2rem;
+  padding:1.25rem 1.4rem;background:color-mix(in srgb, var(--saffron) 12%, var(--plaster));
+  border-radius:var(--radius);border:1px solid color-mix(in srgb, var(--saffron) 35%, transparent);
+}
+@media (min-width:860px){.note{grid-template-columns:10rem minmax(0,1fr)}}
+.note-label{font-family:var(--f-display);font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:color-mix(in srgb, var(--red) 85%, var(--ink));padding-top:.2rem}
+.note p{margin:0;font-size:.9688rem;line-height:1.65;color:color-mix(in srgb, var(--ink) 85%, var(--plaster));max-width:75ch;text-wrap:pretty}
+
+.grid{display:grid;grid-template-columns:minmax(0,1fr);gap:1.25rem}
+@media (min-width:1360px){.grid.two{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* ---------- Tool card ---------- */
+.tool{
+  min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  display:flex;flex-direction:column;
+  transition:border-color .2s, box-shadow .2s;
+}
+.tool:hover{border-color:var(--line-strong);box-shadow:0 18px 30px -28px color-mix(in srgb, var(--ink) 70%, transparent)}
+.tool-head{display:flex;align-items:baseline;gap:.75rem;padding:1.1rem 1.4rem .2rem}
+.tool-head h3{margin:0;font-family:var(--f-display);font-weight:400;font-size:1.2rem;line-height:1.3;color:var(--blue-deep);text-wrap:balance}
+.tool-body{padding:1rem 1.4rem 1.4rem;display:flex;flex-direction:column;gap:1rem;flex:1}
+.tool-body > .out:last-child{margin-top:auto}
+.sub-label{margin:0;font-size:.9rem;font-style:italic;color:var(--muted)}
+.divider{height:1px;background:var(--line);margin:.25rem 0}
+
+.controls{display:flex;flex-wrap:wrap;align-items:flex-end;gap:.9rem 1.1rem}
+.field{display:flex;flex-direction:column;gap:.3rem;min-width:0}
+.field > label{font-size:.875rem;line-height:1.3;color:var(--muted)}
+.field.grow{flex:1 1 14rem}
+.field.wide{flex:1 1 100%}
+
+input:not([type]),input[type="text"],input[type="number"],select,textarea{
+  font:inherit;font-family:var(--f-mono);font-size:.9375rem;color:var(--ink);
+  background:var(--plaster);border:1px solid var(--line-strong);border-radius:var(--radius);
+  padding:.55rem .7rem;min-height:2.6rem;max-width:100%;
+  transition:border-color .15s, background .15s, box-shadow .15s;
+}
+input[type="number"]{width:5.5rem}
+input:not([type]),input[type="text"]{width:11rem}
+.field.grow input,.field.wide input{width:100%}
+select{
+  appearance:none;-webkit-appearance:none;padding-right:2.2rem;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);
+  background-position:calc(100% - 1.05rem) 1.1rem, calc(100% - .75rem) 1.1rem;
+  background-size:.3rem .3rem,.3rem .3rem;background-repeat:no-repeat;
+}
+textarea{width:100%;min-height:7.5rem;line-height:1.6;resize:vertical}
+input:hover,select:hover,textarea:hover{border-color:color-mix(in srgb, var(--ink) 45%, transparent)}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);background:var(--surface);box-shadow:0 0 0 3px color-mix(in srgb, var(--blue) 18%, transparent)}
+::placeholder{color:color-mix(in srgb, var(--ink) 45%, var(--plaster))}
+
+/* Checkbox chips */
+.check{
+  display:inline-flex;align-items:center;gap:.55rem;cursor:pointer;user-select:none;
+  min-height:2.6rem;padding:0 .85rem 0 .65rem;border:1px solid var(--line-strong);border-radius:999px;
+  font-size:.9rem;color:var(--ink);transition:background .15s,border-color .15s;
+}
+.check:hover{border-color:color-mix(in srgb, var(--ink) 45%, transparent)}
+.check input{
+  appearance:none;-webkit-appearance:none;margin:0;flex:none;width:1.05rem;height:1.05rem;
+  border:1.5px solid color-mix(in srgb, var(--ink) 55%, transparent);border-radius:2px;display:grid;place-items:center;cursor:pointer;background:var(--surface);
+}
+.check input::after{content:"";width:.5rem;height:.28rem;border-left:2px solid var(--plaster);border-bottom:2px solid var(--plaster);transform:translateY(-1px) rotate(-45deg) scale(0);transition:transform .15s}
+.check input:checked{background:var(--blue);border-color:var(--blue)}
+.check input:checked::after{transform:translateY(-1px) rotate(-45deg) scale(1)}
+.check:has(input:checked){background:color-mix(in srgb, var(--blue) 8%, transparent);border-color:color-mix(in srgb, var(--blue) 45%, transparent)}
+.check:has(input:focus-visible){outline:2px solid var(--saffron);outline-offset:2px}
+
+/* Buttons */
+.actions{display:flex;flex-wrap:wrap;gap:.6rem}
+.btn{
+  appearance:none;cursor:pointer;min-height:2.6rem;padding:.55rem 1.15rem;border-radius:var(--radius);
+  font-family:var(--f-display);font-size:.9rem;letter-spacing:.1em;text-transform:uppercase;line-height:1.2;
+  border:1px solid var(--blue);background:var(--blue);color:var(--on-blue);
+  display:inline-flex;align-items:center;gap:.6rem;transition:background .15s,transform .1s,border-color .15s;
+}
+.btn::before{content:"";width:.42rem;height:.42rem;background:var(--saffron);transform:rotate(45deg);flex:none}
+.btn:hover{background:var(--blue-deep);border-color:var(--blue-deep)}
+.btn:active{transform:translateY(1px)}
+.btn.ghost{background:transparent;color:var(--blue-deep);border-color:color-mix(in srgb, var(--blue) 55%, transparent)}
+.btn.ghost::before{background:var(--red)}
+.btn.ghost:hover{background:color-mix(in srgb, var(--blue) 8%, transparent)}
+.btn.warn{background:var(--red);border-color:var(--red)}
+.btn.warn:hover{background:color-mix(in srgb, var(--red) 80%, var(--ink));border-color:color-mix(in srgb, var(--red) 80%, var(--ink))}
+
+/* ---------- Output (API readout) ---------- */
+.out{
+  min-width:0;border-radius:var(--radius);overflow:hidden;background:var(--ink);
+  border:1px solid color-mix(in srgb, var(--ink) 80%, transparent);
+}
+.out-bar{
+  position:relative;display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:.5rem .9rem;border-bottom:1px solid color-mix(in srgb, var(--plaster) 10%, transparent);
+  font-family:var(--f-display);font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;
+  color:color-mix(in srgb, var(--plaster) 62%, var(--ink));
+}
+.badge{
+  display:inline-flex;align-items:center;gap:.45rem;font-family:var(--f-mono);font-size:.8125rem;letter-spacing:.02em;text-transform:none;white-space:nowrap;
+  color:color-mix(in srgb, var(--plaster) 70%, var(--ink));
+}
+.badge::before{content:"";width:.5rem;height:.5rem;border-radius:50%;background:color-mix(in srgb, var(--plaster) 35%, var(--ink))}
+.badge[data-state="loading"]::before{background:var(--saffron);animation:pulse 1s ease-in-out infinite}
+.badge[data-state="ok"]{color:var(--plaster)}
+.badge[data-state="ok"]::before{background:color-mix(in srgb, var(--blue) 35%, var(--plaster))}
+.badge[data-state="err"]{color:color-mix(in srgb, var(--red) 40%, var(--plaster))}
+.badge[data-state="err"]::before{background:var(--red)}
+@keyframes pulse{50%{opacity:.25}}
+.out-bar::after{content:"";position:absolute;left:0;bottom:-1px;height:2px;width:0;background:var(--saffron)}
+.out[data-state="loading"] .out-bar::after{animation:load 1.4s ease-in-out infinite}
+@keyframes load{0%{left:0;width:0}50%{left:0;width:60%}100%{left:100%;width:0}}
+
+.out pre{
+  margin:0;padding:1rem 1.1rem;max-height:30rem;min-height:5.5rem;overflow:auto;
+  font-family:var(--f-mono);font-size:.875rem;line-height:1.6;white-space:pre-wrap;word-break:break-word;
+  color:color-mix(in srgb, var(--plaster) 92%, var(--ink));
+  scrollbar-color:color-mix(in srgb, var(--plaster) 25%, var(--ink)) transparent;
+}
+.out pre:empty::before{content:attr(data-empty);color:color-mix(in srgb, var(--plaster) 48%, var(--ink));font-style:italic;font-family:var(--f-body)}
+.out pre::selection{background:var(--saffron);color:var(--ink)}
+
+/* ---------- Export tiles ---------- */
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:.75rem}
+.tiles a{
+  display:flex;flex-direction:column;gap:.35rem;padding:1.1rem 1.2rem;text-decoration:none;
+  background:var(--blue-deep);color:var(--on-blue);border-radius:var(--radius);
+  transition:background .2s, transform .2s;
+}
+.tiles a:hover{background:var(--blue);transform:translateY(-2px)}
+.tiles a .fmt{font-family:var(--f-display);font-size:1.2rem;letter-spacing:.04em}
+.tiles a .path{font-family:var(--f-mono);font-size:.8125rem;color:var(--on-blue-muted);word-break:break-all}
+.tiles a .dl{margin-top:.4rem;font-family:var(--f-display);font-size:.8125rem;letter-spacing:.16em;text-transform:uppercase;color:var(--saffron)}
+
+/* ---------- Footer ---------- */
+.site-foot{background:var(--ink);color:color-mix(in srgb, var(--plaster) 80%, var(--ink))}
+.site-foot .band{height:10px}
+.foot-inner{
+  max-width:84rem;margin:0 auto;padding:3rem clamp(1.25rem,4vw,3rem);
+  display:grid;gap:1.5rem 3rem;grid-template-columns:minmax(0,1fr);align-items:start;
+}
+@media (min-width:860px){.foot-inner{grid-template-columns:auto minmax(0,1fr)}}
+.foot-mark{font-family:var(--f-glyph);font-size:2.25rem;letter-spacing:.3em;color:var(--saffron);line-height:1}
+.site-foot .small{margin:0;max-width:62ch;font-size:.9688rem;line-height:1.65}
+.foot-brand{font-family:var(--f-display);letter-spacing:.16em;text-transform:uppercase;font-size:.875rem;color:var(--plaster);margin:0 0 .6rem}
+
+/* ---------- Entrance ---------- */
+@media (prefers-reduced-motion:no-preference){
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .9s cubic-bezier(.2,.7,.2,1) forwards}
+  .reveal:nth-child(2){animation-delay:.08s}.reveal:nth-child(3){animation-delay:.16s}
+  .reveal:nth-child(4){animation-delay:.24s}.reveal:nth-child(5){animation-delay:.32s}
+  .reveal:nth-child(6){animation-delay:.4s}
+  .tablet-wrap{opacity:0;transform:translateY(14px);animation:rise 1.2s .25s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .frieze span{animation:none}
+  *{transition:none!important}
+}
+@media print{
+  .topbar,.toc,.frieze,.hero::after{display:none}
+  .shell{display:block}
+  .out{background:none;border:1px solid #999}
+  .out pre{color:#000;max-height:none}
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="ui_skip">Vai al contenuto</a>
+
+<header class="topbar">
+  <a class="brand" href="#top">
+    <span class="brand-glyph" aria-hidden="true">&#x10600;</span>
+    <span class="brand-name">Knossos Algorithm</span>
+  </a>
+  <div class="lang-bar" role="group" aria-label="Lingua / Language">
+    <span data-i18n="lang_label">Lingua:</span>
+    <div class="lang-switch">
+      <button id="btn-it" type="button" aria-pressed="true">Italiano</button>
+      <button id="btn-en" type="button" aria-pressed="false">English</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero" id="top">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <p class="eyebrow reveal" data-i18n="hero_eyebrow">Epigrafia computazionale · Creta, età del Bronzo</p>
+      <h1 class="reveal" data-i18n="title">Knossos Algorithm — Lineare A</h1>
+      <p class="lede reveal" data-i18n="subtitle">Esplora 1.712 tavolette in Lineare A della Creta dell'età del Bronzo: conta, confronta e verifica ciò che è scritto e metti alla prova ipotesi su dati reali. Dati, calcoli e ipotesi restano sempre separati ed etichettati.</p>
+      <p class="caveat reveal" data-i18n="hero_caveat">Metodo: livelli (a) corroborato, (b) compatibile ma non provato, (c) non supportato o inconcludente. Nessuna traduzione inventata; frazioni, limiti ML e provenienza sono dichiarati.</p>
+      <ul class="sites reveal" aria-label="Siti / Sites">
+        <li>Haghia Triada</li><li>Knossos</li><li>Phaistos</li><li>Zakros</li>
+      </ul>
+      <div class="cta reveal">
+        <a href="#sec-analyze" data-i18n="cta_analyze">Analizza una tavoletta</a>
+        <a href="#sec-example-tablets" data-i18n="cta_examples">Prova una tavoletta di esempio</a>
+        <a href="#sec-academic-sources" data-i18n="cta_sources">Consulta le fonti</a>
+      </div>
+    </div>
+    <figure class="tablet-wrap">
+      <div class="tablet" aria-hidden="true">
+        <div class="tablet-line">&#x10626;&#x10665;&#x1060C; &#x2E31; &#x10689;&#x10618;</div>
+        <div class="tablet-line">&#x1060E;&#x10681;&#x10636; &#x2E31; &#x10616;&#x1066F;</div>
+        <div class="tablet-line">&#x10611;&#x1063D;&#x10617; &#x2E31; &#x1060F;&#x1061F;&#x10639;</div>
+        <div class="tablet-line">&#x10665;&#x1060C; &#x2E31; &#x1060B;&#x1068E;</div>
+        <div class="tablet-line">&#x1064A;&#x1066B; &#x2E31; &#x1068A;&#x1061E;</div>
+        <div class="tablet-line">&#x1068F;&#x1062E;&#x1061A; &#x2E31; &#x1065F;&#x10618;</div>
+      </div>
+      <figcaption class="tablet-cap" data-i18n="tablet_caption">Composizione decorativa di segni dal blocco Unicode Lineare A. Non riproduce una tavoletta reale e non implica alcuna lettura.</figcaption>
+    </figure>
+  </div>
+  <div class="frieze" aria-hidden="true"><span>&#x10600;&#x10601;&#x10602;&#x10603;&#x10604;&#x10605;&#x10606;&#x10607;&#x10608;&#x10609;&#x1060A;&#x1060B;&#x1060C;&#x1060D;&#x1060E;&#x1060F;&#x10610;&#x10611;&#x10612;&#x10613;&#x10614;&#x10615;&#x10616;&#x10617;&#x10618;&#x10619;&#x1061A;&#x1061B;&#x1061C;&#x1061D;&#x1061E;&#x1061F;&#x10620;&#x10621;&#x10622;&#x10623;&#x10624;&#x10625;&#x10626;&#x10627;&#x10628;&#x10629;&#x1062A;&#x1062B;&#x1062C;&#x1062D;&#x1062E;&#x1062F;&#x10630;&#x10631;&#x10632;&#x10633;&#x10634;&#x10635;&#x10636;&#x10637;&#x10638;&#x10639;&#x1063A;&#x1063B;&#x1063C;&#x1063D;&#x1063E;&#x1063F;</span><span>&#x10600;&#x10601;&#x10602;&#x10603;&#x10604;&#x10605;&#x10606;&#x10607;&#x10608;&#x10609;&#x1060A;&#x1060B;&#x1060C;&#x1060D;&#x1060E;&#x1060F;&#x10610;&#x10611;&#x10612;&#x10613;&#x10614;&#x10615;&#x10616;&#x10617;&#x10618;&#x10619;&#x1061A;&#x1061B;&#x1061C;&#x1061D;&#x1061E;&#x1061F;&#x10620;&#x10621;&#x10622;&#x10623;&#x10624;&#x10625;&#x10626;&#x10627;&#x10628;&#x10629;&#x1062A;&#x1062B;&#x1062C;&#x1062D;&#x1062E;&#x1062F;&#x10630;&#x10631;&#x10632;&#x10633;&#x10634;&#x10635;&#x10636;&#x10637;&#x10638;&#x10639;&#x1063A;&#x1063B;&#x1063C;&#x1063D;&#x1063E;&#x1063F;</span></div>
+</div>
+<div class="band" aria-hidden="true"></div>
+
+<div class="curator">
+  <div class="nota" role="note">
+    <strong data-i18n="status_title">Versione attuale, in linguaggio comune.</strong>
+    <span data-i18n="status_text">Questa UI è funzionale.</span>
+  </div>
+</div>
+
+<div class="shell">
+  <nav class="toc" aria-label="Indice / Contents">
+    <p class="toc-title" data-i18n="nav_title">Indice</p>
+    <div class="toc-group">
+      <h2 data-i18n="nav_corpus">Corpus</h2>
+      <ol>
+        <li><a href="#sec-example-tablets"><span class="rn">★</span><span data-i18n="nav_examples">Esempi da toccare</span></a></li>
+        <li><a href="#sec-stato"><span class="rn">I</span><span data-i18n="h_state">Il sito funziona?</span></a></li>
+        <li><a href="#sec-tavolette"><span class="rn">II</span><span data-i18n="h_tablets">Cerca tra le tavolette</span></a></li>
+        <li><a href="#sec-analyze"><span class="rn">III</span><span data-i18n="h_analyze">Analizza una tavoletta</span></a></li>
+        <li><a href="#sec-kwic"><span class="rn">IV</span><span data-i18n="h_kwic">Dove compare una parola o un segno</span></a></li>
+        <li><a href="#sec-kober"><span class="rn">V</span><span data-i18n="h_kober">Parole con inizi e finali simili</span></a></li>
+        <li><a href="#sec-linearb"><span class="rn">VI</span><span data-i18n="h_linearb">Confronto con la Lineare B, già decifrata</span></a></li>
+      </ol>
+    </div>
+    <div class="toc-group">
+      <h2 data-i18n="nav_algorithms">Algoritmi</h2>
+      <ol>
+        <li><a href="#sec-advanced"><span class="rn">VII</span><span data-i18n="h_advanced">Strumenti di analisi (1–7)</span></a></li>
+        <li><a href="#sec-new-algorithms"><span class="rn">VIII</span><span data-i18n="h_new_algorithms">Altri conteggi utili (8–12)</span></a></li>
+        <li><a href="#sec-sign-type-ml"><span class="rn">IX</span><span data-i18n="h_sign_type_ml">Che tipo di segno è? (13)</span></a></li>
+        <li><a href="#sec-research-expansion"><span class="rn">X</span><span data-i18n="h_research_expansion">Confronti e conteggi di ricerca (15–18, 21–22)</span></a></li>
+      </ol>
+    </div>
+    <div class="toc-group">
+      <h2 data-i18n="nav_sources">Fonti e contesto</h2>
+      <ol>
+        <li><a href="#sec-academic-sources"><span class="rn">XI</span><span data-i18n="h_academic_sources">19. Studi e fonti verificate</span></a></li>
+        <li><a href="#sec-historical-context"><span class="rn">XII</span><span data-i18n="h_historical_context">20. La civiltà minoica, in breve</span></a></li>
+      </ol>
+    </div>
+    <div class="toc-group">
+      <h2 data-i18n="nav_data">Dati</h2>
+      <ol>
+        <li><a href="#sec-import"><span class="rn">XIII</span><span data-i18n="h_import">Aggiungi dati</span></a></li>
+        <li><a href="#sec-export"><span class="rn">XIV</span><span data-i18n="h_export">Scarica i risultati</span></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <main id="main" tabindex="-1">
+
+<style>
+.purpose{margin:.35rem 0 .8rem;color:var(--muted);font-size:1rem;max-width:62ch}
+.plain-summary{display:none;margin:.8rem 0;padding:1rem;border:1px solid var(--line-strong);border-left:4px solid var(--saffron);background:var(--surface);border-radius:var(--radius)}
+.plain-summary:not(:empty){display:block}
+.plain-summary h4{margin:0 0 .5rem;font-family:var(--f-display);font-weight:400}
+.plain-summary .warn{border-left:4px solid var(--red);padding:.5rem .8rem;margin:.5rem 0;background:color-mix(in srgb,var(--red) 8%,transparent)}
+.plain-summary dl{display:grid;grid-template-columns:minmax(10rem,1fr) 2fr;gap:.35rem .9rem;margin:.6rem 0}
+.plain-summary dt{font-weight:600}.plain-summary dd{margin:0;overflow-wrap:anywhere}
+.plain-summary .tech{display:block;font-size:.82rem;color:var(--muted);font-family:var(--f-mono)}
+.complete-label{margin:1rem 0 .3rem;font-family:var(--f-display);font-size:.95rem}
+.ex-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(13rem,1fr));gap:1rem;margin:1rem 0}
+.ex-card{border:1px solid var(--line-strong);background:var(--surface);padding:1rem;border-radius:var(--radius)}
+.ex-card h3{margin:.2rem 0}.ex-card button,.ex-controls button,.ex-detail button{min-height:44px;padding:.55rem .9rem;cursor:pointer}
+.ex-banner{display:none;border:2px solid var(--red);padding:.8rem 1rem;margin:1rem 0;background:color-mix(in srgb,var(--red) 10%,transparent)}
+.ex-banner.on{display:flex;gap:1rem;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.ex-controls{display:flex;flex-wrap:wrap;gap:.5rem;margin:.8rem 0}
+.ex-controls button[aria-pressed="true"]{outline:3px solid var(--saffron);outline-offset:1px}
+.ex-legend{display:flex;flex-wrap:wrap;gap:.5rem 1rem;margin:.6rem 0;font-size:.95rem}
+.ex-legend span{border:1px solid var(--line);padding:.25rem .6rem;border-radius:999px;background:var(--surface)}
+.ex-wrap{perspective:900px;overflow:auto;padding:1rem;border:1px solid var(--line-strong);background:color-mix(in srgb,var(--saffron) 10%,var(--plaster));touch-action:pan-y}
+.ex-clay{transform-style:preserve-3d;transition:transform .25s ease;background:linear-gradient(145deg,#d9b48c,#c79a68);color:#241a10;border-radius:18px;padding:1.2rem;box-shadow:0 18px 40px rgba(20,27,36,.25);min-width:min(42rem,100%)}
+.ex-line{display:flex;flex-wrap:wrap;gap:.55rem;align-items:stretch;margin:.55rem 0}
+.ex-unit{display:flex;flex-direction:column;align-items:center;gap:.15rem;border:2px solid transparent;border-radius:10px;padding:.3rem;background:rgba(255,250,238,.28)}
+.ex-unit.selected{border-color:var(--blue);background:#fff8e8}
+.ex-unit.highlight{outline:3px solid var(--red);outline-offset:1px}
+.ex-unit.dim{opacity:.45}
+.ex-signs{display:flex;gap:.15rem}
+.ex-sign{min-width:44px;min-height:44px;font-family:var(--f-glyph);font-size:1.7rem;line-height:1;background:transparent;border:0;cursor:pointer;color:inherit;padding:.2rem}
+.ex-sign:focus-visible,.ex-unit:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.ex-translit{font-family:var(--f-mono);font-size:.85rem}
+.ex-handle{min-width:44px;min-height:44px;cursor:grab;background:transparent;border:0;font-size:1.1rem;touch-action:none}
+.ex-local-analysis{border-top:1px solid var(--line);margin-top:.8rem;padding-top:.8rem}.ex-detail{margin:1rem 0;padding:1rem;border:1px solid var(--line-strong);border-left:4px solid var(--blue);background:var(--surface)}
+.ex-simple .ex-clay{transform:none!important;box-shadow:none}
+@media (prefers-reduced-motion:reduce){.ex-clay{transition:none}html{scroll-behavior:auto}}
+@media (max-width:640px){.plain-summary dl{grid-template-columns:1fr}.ex-clay{padding:.8rem}}
+</style>
+<section id="sec-example-tablets" class="room" aria-labelledby="h-sec-example-tablets">
+  <header class="room-head"><span class="numeral" aria-hidden="true">★</span><p class="kicker" data-i18n="ex_kicker">Inizia da qui</p><h2 id="h-sec-example-tablets" data-i18n="ex_title">Prova con una tavoletta di esempio</h2><p class="purpose" data-i18n="ex_intro">Scegli una tavoletta di esempio e toccala: ogni segno si può esaminare, le merci e i totali si evidenziano, e puoi ruotarla e ingrandirla. L'originale non cambia mai.</p></header>
+  <div class="tool" style="margin:1rem 0">
+    <div class="tool-head"><h3 data-i18n="smart_title">Scrivi come ti viene: tavoletta, segno o parola</h3><p class="purpose" data-i18n="smart_intro">Un unico campo: HT13, HT 13, HT013, *118, AB118, ku, VIN, ku-ro o un glifo. Se è ambiguo, le opzioni sono dichiarate, mai indovinate in silenzio. Le facce compagne si collegano da sole, con avviso.</p></div>
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field"><label for="smart-q" data-i18n="label_smart_q">Tavoletta, segno o parola:</label><input id="smart-q" value="HT013" size="18"></div>
+        <div class="field"><label for="smart-mode" data-i18n="label_mode">Profilo di ricerca:</label><select id="smart-mode"><option value="" data-i18n="mode_default">Valori abituali</option><option value="conservativo" data-i18n="mode_conservativo">Conservativo: pochi candidati solidi</option><option value="esplorativo" data-i18n="mode_esplorativo">Esplorativo: più candidati da scartare a mano</option></select></div>
+        <button id="btn-inspect" class="btn" type="button" data-i18n="btn_inspect">Guarda</button>
+        <button id="btn-dossier" class="btn" type="button" data-i18n="btn_dossier">Dossier completo</button>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-inspect" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-inspect"></pre></div>
+    </div>
+  </div>
+  <div class="ex-cards" id="ex-cards">
+    <article class="ex-card"><h3>HT13 · Haghia Triada (HT)</h3><p data-i18n="ex_ht13">Cosa guardare: il totale che non torna, dichiarato 261/2, somma 131, differenza -1/2.</p><button id="ex-open-ht13" type="button" data-tablet="HT13" data-i18n="ex_open">Apri e tocca la tavoletta</button></article>
+    <article class="ex-card"><h3>HT121 · Haghia Triada (HT)</h3><p data-i18n="ex_ht121">Cosa guardare: merci e quantità, grano, olio e vino registrati riga per riga.</p><button id="ex-open-ht121" type="button" data-tablet="HT121" data-i18n="ex_open">Apri e tocca la tavoletta</button></article>
+    <article class="ex-card"><h3>HT122B · Haghia Triada (HT)</h3><p data-i18n="ex_ht122">Cosa guardare: le facce della stessa tavoletta, insieme, e il totale generale po-to-ku-ro.</p><button id="ex-open-ht122b" type="button" data-tablet="HT122B" data-i18n="ex_open">Apri e tocca la tavoletta</button></article>
+    <article class="ex-card"><h3>HT62+73 · Haghia Triada (HT)</h3><p data-i18n="ex_ht62">Cosa guardare: parti mancanti o danneggiate in quasi ogni riga, e cosa si può ancora capire.</p><button id="ex-open-ht62" type="button" data-tablet="HT62+73" data-i18n="ex_open">Apri e tocca la tavoletta</button></article>
+  </div>
+  <p class="purpose" data-i18n="ex_drag_help">Per spostare un'unità usa la maniglia ⠿, oppure selezionala e usa Sposta a sinistra/destra o le frecce della tastiera. Trascina sull'argilla vuota per ruotare; pizzica con due dita per ingrandire.</p>
+  <div class="ex-banner" id="ex-banner" role="alert"><span data-i18n="ex_banner">Prova tua: ordine modificato da te, non è la tavoletta originale.</span><button id="ex-restore" type="button" data-i18n="ex_restore">Ripristina l'originale</button></div>
+  <div class="ex-controls" id="ex-controls">
+    <button id="ex-toggle-goods" type="button" aria-pressed="false" data-i18n="ex_goods">Evidenzia le merci</button>
+    <button id="ex-toggle-totals" type="button" aria-pressed="false" data-i18n="ex_totals">Evidenzia i totali</button>
+    <button id="ex-toggle-gaps" type="button" aria-pressed="false" data-i18n="ex_gaps">Evidenzia le parti mancanti</button>
+    <button id="ex-show-all" type="button" data-i18n="ex_show_all">Mostra tutto</button>
+    <button id="ex-move-left" type="button" data-i18n="ex_move_left">Sposta a sinistra</button>
+    <button id="ex-move-right" type="button" data-i18n="ex_move_right">Sposta a destra</button>
+    <button id="ex-rotate" type="button" data-i18n="ex_rotate">Ruota</button>
+    <button id="ex-zoom-in" type="button" data-i18n="ex_zoom_in">Ingrandisci</button>
+    <button id="ex-zoom-out" type="button" data-i18n="ex_zoom_out">Riduci</button>
+    <button id="ex-front" type="button" data-i18n="ex_front">Vista frontale</button>
+    <button id="ex-simple" type="button" aria-pressed="false" data-i18n="ex_simple">Vista semplice</button>
+    <button id="ex-face-a" type="button" data-i18n="ex_face_a">Faccia A</button>
+    <button id="ex-face-b" type="button" data-i18n="ex_face_b">Faccia B</button>
+    <button id="ex-reset" type="button" data-i18n="ex_reset">Ripristina</button>
+  </div>
+  <div class="ex-legend" id="ex-legend">
+    <span data-i18n="ex_leg_word">Parola</span><span data-i18n="ex_leg_goods">Merce o persona (logogramma)</span><span data-i18n="ex_leg_syll">Sillaba (sillabogramma)</span><span data-i18n="ex_leg_qty">Quantità</span><span data-i18n="ex_leg_gap">Parte mancante (lacuna)</span><span data-i18n="ex_leg_total">Totale ku-ro / po-to-ku-ro</span>
+  </div>
+  <h3 id="ex-tablet-title" data-i18n="ex_none">Nessuna tavoletta aperta: scegli un esempio qui sopra.</h3>
+  <div class="ex-wrap" id="ex-tablet-wrap"><div class="ex-clay" id="ex-tablet"></div></div>
+  <div class="ex-detail" id="ex-detail" aria-live="polite"><p data-i18n="ex_detail_none">Tocca un segno o un'unità sulla tavoletta: qui comparirà la spiegazione in linguaggio comune.</p>
+    <div class="ex-controls"><button id="ex-kwic-btn" type="button" data-i18n="ex_kwic">Dove altro compare?</button><button id="ex-signtype-btn" type="button" data-i18n="ex_signtype">Che tipo di segno è?</button></div>
+  </div>
+  <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-ex-result" aria-live="polite"></div><p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p><pre id="ex-result"></pre></div>
+</section>
+
+<!-- 1. Stato -->
+<section id="sec-stato" class="room" aria-labelledby="h-sec-stato">
+  <header class="room-head"><span class="numeral" aria-hidden="true">I</span><p class="kicker" data-i18n="nav_corpus">Corpus</p><h2 id="h-sec-stato" data-i18n="h_state">Il sito funziona?</h2><p class="purpose" data-i18n="purpose_h_state">Controlla che il sito risponda e quanti dati contiene.</p></header>
+  <article class="tool">
+    <div class="tool-head"><h3 data-i18n="t_status">Interrogazione del servizio</h3><p class="purpose" data-i18n="purpose_t_status">Controlla che il sito risponda e quanti dati contiene.</p></div>
+    <div class="tool-body">
+      <div class="actions">
+        <button id="btn-health" class="btn" type="button" data-i18n="btn_health">Controlla se il sito risponde</button>
+        <button id="btn-stats" class="btn ghost" type="button" data-i18n="btn_stats">Mostra i numeri del corpus</button>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-health" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-health" data-i18n-ph="out_prompt">Premi un pulsante per chiamare l'API.</pre></div>
+    </div>
+  </article>
+</section>
+
+<!-- 2. Tavolette -->
+<section id="sec-tavolette" class="room" aria-labelledby="h-sec-tavolette">
+  <header class="room-head"><span class="numeral" aria-hidden="true">II</span><p class="kicker" data-i18n="nav_corpus">Corpus</p><h2 id="h-sec-tavolette" data-i18n="h_tablets">Cerca tra le tavolette</h2><p class="purpose" data-i18n="purpose_h_tablets">Trova tavolette per sito o per parola, poi aprine una.</p></header>
+  <div class="grid two">
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="t_list">Elenco del corpus</h3><p class="purpose" data-i18n="purpose_t_list">Trova tavolette per sito o per parola, poi aprine una.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="q-site" data-i18n="label_site">Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:</label><input id="q-site" size="8"></div>
+          <div class="field grow"><label for="q-text" data-i18n="label_search">Cerca una parola o un segno, per esempio ku-ro:</label><input id="q-text" size="12"></div>
+          <label class="check"><input id="q-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-tablets" class="btn" type="button" data-i18n="btn_list">Cerca le tavolette</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-tablets" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-tablets"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="t_detail">Scheda della tavoletta</h3><p class="purpose" data-i18n="purpose_t_detail">Apri una tavoletta e guarda unità, segni e provenienza.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field grow"><label for="tablet-detail" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="tablet-detail" value="HT13" size="12"></div>
+          <button id="btn-tablet-detail" class="btn" type="button" data-i18n="btn_detail">Apri la tavoletta</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-tablet-detail" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-tablet-detail"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 3. Analizza -->
+<section id="sec-analyze" class="room" aria-labelledby="h-sec-analyze">
+  <header class="room-head"><span class="numeral" aria-hidden="true">III</span><p class="kicker" data-i18n="nav_corpus">Corpus</p><h2 id="h-sec-analyze" data-i18n="h_analyze">Analizza una tavoletta</h2><p class="purpose" data-i18n="purpose_h_analyze">Separa dati certi, calcoli e ipotesi su una tavoletta.</p></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_analyze">L'analisi separa dati epigrafici certi, calcoli deterministici e ipotesi. Le ipotesi R4/R5/R6 non sono disponibili in questa versione.</p></aside>
+  <article class="tool">
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field"><label for="tablet-id" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="tablet-id" value="HT13" size="12"></div>
+        <div class="field"><label for="analyze-mode" data-i18n="label_mode">Che cosa vuoi analizzare:</label>
+          <select id="analyze-mode"><option value="auto">auto</option><option value="glyph">glyph</option><option value="translit">translit</option></select></div>
+        <label class="check"><input id="legacy-aliases" type="checkbox"> <span data-i18n="label_legacy">accetta anche i vecchi codici dei segni</span></label>
+        <button id="btn-analyze" class="btn" type="button" data-i18n="btn_analyze">Analizza</button>
+      </div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="field wide">
+        <label for="text" data-i18n="label_paste_text">Oppure incolla una trascrizione, per esempio ku-ro 10:</label>
+        <textarea id="text">da-ta-ru VIN 5
+ke-ra-mi VIN [...]
+pa-ta-ne VIN 3
+ku-ro VIN 10</textarea>
+      </div>
+      <div class="actions"><button id="btn-analyze-text" class="btn" type="button" data-i18n="btn_analyze_text">Analizza testo</button></div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-analyze" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-analyze"></pre></div>
+    </div>
+  </article>
+</section>
+
+<!-- 4. KWIC -->
+<section id="sec-kwic" class="room" aria-labelledby="h-sec-kwic">
+  <header class="room-head"><span class="numeral" aria-hidden="true">IV</span><p class="kicker" data-i18n="nav_corpus">Corpus</p><h2 id="h-sec-kwic" data-i18n="h_kwic">Dove compare una parola o un segno</h2><p class="purpose" data-i18n="purpose_h_kwic">Vedi ogni occorrenza con il contesto, per capirne l'uso.</p></header>
+  <article class="tool">
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field grow"><label for="kwic-q" data-i18n="label_kwic_q">Parola o segno, per esempio ku o AB118:</label><input id="kwic-q" value="ku" size="12"></div>
+        <div class="field"><label for="kwic-width" data-i18n="label_width">Quante unità mostrare intorno:</label><input id="kwic-width" type="number" value="4" min="1" max="12"></div>
+        <label class="check"><input id="kwic-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+        <button id="btn-kwic" class="btn" type="button" data-i18n="btn_search">Cerca</button>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-kwic" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-kwic"></pre></div>
+    </div>
+  </article>
+</section>
+
+<!-- 5. Kober -->
+<section id="sec-kober" class="room" aria-labelledby="h-sec-kober">
+  <header class="room-head"><span class="numeral" aria-hidden="true">V</span><p class="kicker" data-i18n="nav_corpus">Corpus</p><h2 id="h-sec-kober" data-i18n="h_kober">Parole con inizi e finali simili</h2><p class="purpose" data-i18n="purpose_h_kober">Trova parole simili: possono condividere parti grammaticali.</p></header>
+  <article class="tool">
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field"><label for="kober-minlen" data-i18n="label_minlen">Lunghezza minima della parola:</label><input id="kober-minlen" type="number" value="3" min="1"></div>
+        <div class="field"><label for="kober-minprefix" data-i18n="label_minprefix">Inizio comune minimo:</label><input id="kober-minprefix" type="number" value="2" min="1"></div>
+        <div class="field"><label for="kober-maxdist" data-i18n="label_maxdist">Distanza massima ammessa:</label><input id="kober-maxdist" type="number" value="2" min="0" max="3"></div>
+        <div class="field"><label for="kober-minfreq" data-i18n="label_minfreq">Quante volte deve comparire almeno:</label><input id="kober-minfreq" type="number" value="1" min="1"></div>
+        <label class="check"><input id="kober-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+        <button id="btn-kober" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-kober" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-kober"></pre></div>
+    </div>
+  </article>
+</section>
+
+<!-- 6. Lineare B -->
+<section id="sec-linearb" class="room" aria-labelledby="h-sec-linearb">
+  <header class="room-head"><span class="numeral" aria-hidden="true">VI</span><p class="kicker" data-i18n="nav_corpus">Corpus</p><h2 id="h-sec-linearb" data-i18n="h_linearb">Confronto con la Lineare B, già decifrata</h2><p class="purpose" data-i18n="purpose_h_linearb">Confronta con la scrittura sorella già decifrata per verificare somiglianze e differenze.</p></header>
+  <article class="tool">
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field grow"><label for="lb-word" data-i18n="label_word">Parola, per esempio pa-i-to:</label><input id="lb-word" value="pa-i-to" size="14"></div>
+        <button id="btn-linearb" class="btn" type="button" data-i18n="btn_compare">Confronta</button>
+        <button id="btn-lb-scan" class="btn ghost" type="button" data-i18n="btn_lb_scan">Cerca somiglianze in tutto il corpus</button>
+        <label class="check"><input id="lb-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-linearb" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-linearb"></pre></div>
+    </div>
+  </article>
+</section>
+
+<!-- 7. Algoritmi avanzati -->
+<section id="sec-advanced" class="room" aria-labelledby="h-sec-advanced">
+  <header class="room-head"><span class="numeral" aria-hidden="true">VII</span><p class="kicker" data-i18n="nav_algorithms">Algoritmi</p><h2 id="h-sec-advanced" data-i18n="h_advanced">Strumenti di analisi (1–7)</h2></header>
+  <div class="grid two">
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_gaps">1. Ricostruire un numero mancante dai totali</h3><p class="purpose" data-i18n="purpose_h_gaps">Usa i totali per capire se un numero mancante è ricostruibile.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="gaps-id" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="gaps-id" value="HT13" size="12"></div>
+          <label class="check"><input id="gaps-unverified" type="checkbox" checked> <span data-i18n="label_unverified">usa anche frazioni non ancora verificate, marcate come tali</span></label>
+          <button id="btn-gaps" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-gaps" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-gaps"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_similarity">2. Segni usati in contesti simili</h3><p class="purpose" data-i18n="purpose_h_similarity">Segni in contesti simili possono avere ruoli simili.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="sim-target" data-i18n="label_target">Segno da confrontare, per esempio A346:</label><input id="sim-target" value="A346" size="12"></div>
+          <div class="field"><label for="sim-level" data-i18n="label_level">Confronta segni o parole:</label>
+            <select id="sim-level"><option value="sign">sign</option><option value="word">word</option></select></div>
+          <div class="field"><label for="sim-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="sim-top" type="number" value="10" min="1"></div>
+          <label class="check"><input id="sim-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-similarity" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-similarity" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-similarity"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_network">3. Chi è collegato a chi, e a quali merci</h3><p class="purpose" data-i18n="purpose_h_network">Mostra collegamenti tra nomi, luoghi e merci registrate.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="net-weight" data-i18n="label_weight">Quanto conta ogni collegamento:</label>
+            <select id="net-weight"><option value="frequenza">frequenza</option><option value="quantita">quantita</option></select></div>
+          <label class="check"><input id="net-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <label class="check"><input id="net-graph" type="checkbox" checked> <span data-i18n="label_graph">mostra anche la mappa dei collegamenti</span></label>
+          <button id="btn-network" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-network" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-network"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_entropy">4. Dove finisce una parte di parola</h3><p class="purpose" data-i18n="purpose_h_entropy">Cerca punti in cui una parola sembra spezzarsi in parti.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="ent-threshold" data-i18n="label_threshold">Soglia di separazione:</label><input id="ent-threshold" type="number" step="0.1" value="1.5"></div>
+          <div class="field"><label for="ent-minocc" data-i18n="label_minocc">Quante volte deve comparire almeno:</label><input id="ent-minocc" type="number" value="3" min="1"></div>
+          <label class="check"><input id="ent-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-entropy" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-entropy" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-entropy"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_bivalence">5. Segni che stanno da soli o dentro le parole</h3><p class="purpose" data-i18n="purpose_h_bivalence">Distingue segni autonomi da segni dentro le parole.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="biv-minocc" data-i18n="label_minocc">Quante volte deve comparire almeno:</label><input id="biv-minocc" type="number" value="2" min="1"></div>
+          <div class="field"><label for="biv-definition" data-i18n="label_definition">Come contare “da solo”:</label>
+            <select id="biv-definition"><option value="strict">strict</option><option value="soft">soft</option></select></div>
+          <label class="check"><input id="biv-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-bivalence" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-bivalence" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-bivalence"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_multiface">6. Le facce della stessa tavoletta, insieme</h3><p class="purpose" data-i18n="purpose_h_multiface">Legge insieme le facce, così i totali tornano meglio.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="multi-id" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="multi-id" value="HT122b" size="12"></div>
+          <label class="check"><input id="multi-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-multiface" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-multiface" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-multiface"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_collocations">7. Parole che compaiono spesso insieme</h3><p class="purpose" data-i18n="purpose_h_collocations">Parole vicine spesso possono formare un'espressione abituale.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="col-minfreq" data-i18n="label_minfreq">Quante volte deve comparire almeno:</label><input id="col-minfreq" type="number" value="1" min="1"></div>
+          <div class="field"><label for="col-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="col-top" type="number" value="50" min="1"></div>
+          <label class="check"><input id="col-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-collocations" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-collocations" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-collocations"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 8. Nuovi algoritmi deterministici (8-12) -->
+<section id="sec-new-algorithms" class="room" aria-labelledby="h-sec-new-algorithms">
+  <header class="room-head"><span class="numeral" aria-hidden="true">VIII</span><p class="kicker" data-i18n="nav_algorithms">Algoritmi</p><h2 id="h-sec-new-algorithms" data-i18n="h_new_algorithms">Altri conteggi utili (8–12)</h2></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_new_algorithms">Solo conteggi deterministici sul corpus.</p></aside>
+  <div class="grid two">
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_cooccurrences">8. Segni che compaiono spesso nella stessa riga</h3><p class="purpose" data-i18n="purpose_h_cooccurrences">Segni nella stessa riga possono appartenere alla stessa voce.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="cooc-minfreq" data-i18n="label_minfreq">Quante volte deve comparire almeno:</label><input id="cooc-minfreq" type="number" value="2" min="1"></div>
+          <div class="field"><label for="cooc-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="cooc-top" type="number" value="50" min="1"></div>
+          <label class="check"><input id="cooc-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-cooccurrences" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-cooccurrences" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-cooccurrences"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_ngrams">9. Coppie e terne di segni che si ripetono</h3><p class="purpose" data-i18n="purpose_h_ngrams">Sequenze ripetute possono essere parti di parola ricorrenti.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="ngram-n" data-i18n="label_n">Coppie (2) o terne (3):</label>
+            <select id="ngram-n"><option value="2">2</option><option value="3">3</option></select></div>
+          <div class="field"><label for="ngram-minfreq" data-i18n="label_minfreq">Quante volte deve comparire almeno:</label><input id="ngram-minfreq" type="number" value="2" min="1"></div>
+          <div class="field"><label for="ngram-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="ngram-top" type="number" value="50" min="1"></div>
+          <label class="check"><input id="ngram-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-ngrams" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-ngrams" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-ngrams"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_distribution">10. Dove compare un segno, e in che posizione</h3><p class="purpose" data-i18n="purpose_h_distribution">La posizione aiuta a capire il ruolo di un segno.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="dist-top-signs" data-i18n="label_top_signs">Quanti segni mostrare:</label><input id="dist-top-signs" type="number" value="5" min="1" max="20"></div>
+          <label class="check"><input id="dist-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-distribution" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <p class="sub-label" data-i18n="note_distribution_eb">Vista prudente per i siti piccoli: i siti con poche tavolette vengono avvicinati con cautela alla media generale, e il dato grezzo resta sempre visibile accanto. Nota tecnica: Empirical Bayes, solo segni.</p>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-distribution" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-distribution"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_zipf">11. Quanto spesso ricorrono le parole</h3><p class="purpose" data-i18n="purpose_h_zipf">Mostra quante parole compaiono una sola volta.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="zipf-minfreq" data-i18n="label_minfreq">Quante volte deve comparire almeno:</label><input id="zipf-minfreq" type="number" value="1" min="1"></div>
+          <div class="field"><label for="zipf-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="zipf-top" type="number" value="50" min="1"></div>
+          <label class="check"><input id="zipf-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-zipf" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <p class="sub-label" data-i18n="note_zipf">Conteggio descrittivo (Zipf, nota tecnica): le parole sono troppo poche per provare una legge generale.</p>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-zipf" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-zipf"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_anomalies">12. Totali che non tornano e testi duplicati</h3><p class="purpose" data-i18n="purpose_h_anomalies">Segnala conti da ricontrollare e testi identici.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="anom-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="anom-top" type="number" value="200" min="1"></div>
+          <label class="check"><input id="anom-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <button id="btn-anomalies" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-anomalies" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-anomalies"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 8b. Tipo di segno ML (13) — integrazione v4 2026-12-10. I candidati
+     logogramma D6' (ex algoritmo 14) sono stati RIMOSSI da UI e API il
+     2026-12-10 (ml/FALSE_POSITIVES_CLARIFICATION.md): precisione held-out
+     26,8% ± 6,7, ~3 falsi allarmi su 4 — un prototipo a bassa precisione
+     non è una funzionalità del sito. La funzione resta in
+     advanced_algorithms.py come diagnostica di ricerca. -->
+<section id="sec-sign-type-ml" class="room" aria-labelledby="h-sec-sign-type-ml">
+  <header class="room-head"><span class="numeral" aria-hidden="true">IX</span><p class="kicker" data-i18n="nav_algorithms">Algoritmi</p><h2 id="h-sec-sign-type-ml" data-i18n="h_sign_type_ml">Che tipo di segno è? (13)</h2></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_sign_type_ml">Integrazione v4.</p></aside>
+  <article class="tool">
+    <div class="tool-head"><h3 data-i18n="h_sign_type">13. Che tipo di segno è?</h3><p class="purpose" data-i18n="purpose_h_sign_type">Dice se è sillaba, merce, quantità o parte mancante.</p></div>
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field"><label for="st-tablet" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="st-tablet" value="HT13" size="12"></div>
+        <div class="field"><label for="st-unit-seq" data-i18n="label_unit_seq">Numero dell'unità sulla tavoletta:</label><input id="st-unit-seq" type="number" value="0" min="0"></div>
+        <div class="field"><label for="st-sign-index" data-i18n="label_sign_index">Quale segno nell'unità, partendo da 0:</label><input id="st-sign-index" type="number" value="0" min="0"></div>
+        <button id="btn-sign-type" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-sign-type" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-sign-type"></pre></div>
+      <div class="divider" aria-hidden="true"></div>
+      <div class="controls">
+        <div class="field grow"><label for="st-word" data-i18n="label_word">Parola, per esempio pa-i-to:</label><input id="st-word" value="AB081 AB002" size="20"></div>
+        <div class="field"><label for="st-position" data-i18n="label_position">Posizione nella parola, partendo da 0:</label><input id="st-position" type="number" value="0" min="0"></div>
+        <div class="field"><label for="st-context" data-i18n="label_context">Tipo di tavoletta:</label>
+          <select id="st-context"><option value="PAGINA_TOTALE">PAGINA_TOTALE</option><option value="PAGINA_MERCE">PAGINA_MERCE</option><option value="PAGINA_PAROLA" selected>PAGINA_PAROLA</option><option value="OGGETTO_Z">OGGETTO_Z</option><option value="ROUNDEL_W">ROUNDEL_W</option><option value="ALTRO">ALTRO</option></select></div>
+        <button id="btn-sign-type-free" class="btn" type="button" data-i18n="btn_sign_type_free">Prova con una parola scritta da te</button>
+      </div>
+      <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-sign-type-free" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-sign-type-free"></pre></div>
+    </div>
+  </article>
+</section>
+
+<!-- 8c. Espansione di ricerca (15-18) — 2026-12-10. Solo conteggi
+     deterministici sul corpus reale, con livello di valutazione (a)/(b)
+     da ml/EVALUATION_FRAMEWORK.md. Nessun ML nuovo. L'algoritmo 18 espone
+     solo esiti di confronto da cross_corpus_2026-12-10/alignment.json,
+     mai il testo delle fonti. -->
+<section id="sec-research-expansion" class="room" aria-labelledby="h-sec-research-expansion">
+  <header class="room-head"><span class="numeral" aria-hidden="true">X</span><p class="kicker" data-i18n="nav_algorithms">Algoritmi</p><h2 id="h-sec-research-expansion" data-i18n="h_research_expansion">Confronti e conteggi di ricerca (15–18, 21–22)</h2></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_research_expansion">Quattro analisi deterministiche di ricerca.</p></aside>
+  <div class="grid two">
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_site_commodity">15. Merci registrate in ogni sito</h3><p class="purpose" data-i18n="purpose_h_site_commodity">Confronta merci e quantità registrate in ogni sito.</p></div>
+      <div class="tool-body">
+        <div class="actions"><button id="btn-site-commodity" class="btn" type="button" data-i18n="btn_run">Esegui</button></div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-site-commodity" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-site-commodity"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_formulas">16. Espressioni che si ripetono</h3><p class="purpose" data-i18n="purpose_h_formulas">Espressioni ripetute possono essere formule amministrative o rituali.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="frm-min-tablets" data-i18n="label_min_tablets">In quante tavolette almeno:</label><input id="frm-min-tablets" type="number" value="2" min="2"></div>
+          <div class="field"><label for="frm-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="frm-top" type="number" value="50" min="1"></div>
+          <button id="btn-formulas" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-formulas" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-formulas"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_lacunae">17. Parti mancanti o danneggiate</h3><p class="purpose" data-i18n="purpose_h_lacunae">Misura quanto manca, tavoletta per tavoletta e sito per sito.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="lac-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="lac-top" type="number" value="100" min="1"></div>
+          <button id="btn-lacunae" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-lacunae" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-lacunae"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_cross_source">18. Le edizioni concordano su questa tavoletta?</h3><p class="purpose" data-i18n="purpose_h_cross_source">Controlla se le edizioni leggono la tavoletta allo stesso modo.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="cs-tablet" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="cs-tablet" value="HT13" size="12"></div>
+          <button id="btn-cross-source" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+          <button id="btn-cross-summary" class="btn ghost" type="button" data-i18n="btn_cross_summary">Riepilogo per edizione</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-cross-source" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-cross-source"></pre></div>
+        <div class="out"><div class="out-bar"><span data-i18n="btn_cross_summary">Riepilogo per edizione</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-cross-summary" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-cross-summary"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_similar">21. Espressioni simili, anche danneggiate</h3><p class="purpose" data-i18n="purpose_h_similar">Trova parole quasi uguali a espressioni ripetute, anche incomplete.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="simexpr-threshold" data-i18n="label_similarity_min">Somiglianza minima, da 0,5 a 1:</label><input id="simexpr-threshold" type="number" step="0.05" value="0.75" min="0.5" max="1"></div>
+          <div class="field"><label for="simexpr-top" data-i18n="label_top">Quanti risultati mostrare:</label><input id="simexpr-top" type="number" value="50" min="1" max="500"></div>
+          <label class="check"><input id="simexpr-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+          <div class="field"><label for="simexpr-mode" data-i18n="label_mode">Profilo di ricerca:</label><select id="simexpr-mode"><option value="" data-i18n="mode_default">Valori abituali</option><option value="conservativo" data-i18n="mode_conservativo">Conservativo: pochi candidati solidi</option><option value="esplorativo" data-i18n="mode_esplorativo">Esplorativo: più candidati da scartare a mano</option></select></div>
+          <button id="btn-similar" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <p class="sub-label" data-i18n="note_similar">Attenzione: sono candidati da verificare a mano, non scoperte automatiche. Nota tecnica: allineamento Smith-Waterman segno per segno, con controllo casuale dichiarato.</p>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-similar" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-similar"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_context_hypotheses">22. Ipotesi sul contesto dei simboli</h3><p class="purpose" data-i18n="purpose_h_context_hypotheses">Dove un segno compare e con cosa, con numeri e atteso a caso. Non dice il significato.</p></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="ctxhyp-tablet" data-i18n="label_ctxhyp_tablet">Tavoletta, per esempio HT13 (facoltativo):</label><input id="ctxhyp-tablet" value="HT13" size="12"></div>
+          <div class="field"><label for="ctxhyp-sign" data-i18n="label_ctxhyp_sign">Segno, per esempio ni (facoltativo):</label><input id="ctxhyp-sign" size="12"></div>
+          <div class="field"><label for="ctxhyp-word" data-i18n="label_ctxhyp_word">Parola, per esempio sa-ra2 (facoltativo):</label><input id="ctxhyp-word" size="16"></div>
+          <div class="field"><label for="ctxhyp-category" data-i18n="label_ctxhyp_category">Tipo di contesto (facoltativo):</label><input id="ctxhyp-category" size="18" placeholder="line_commodity"></div>
+          <div class="field"><label for="ctxhyp-limit" data-i18n="label_top">Quanti risultati mostrare:</label><input id="ctxhyp-limit" type="number" value="20" min="1" max="200"></div>
+          <div class="field"><label for="ctxhyp-mode" data-i18n="label_mode">Profilo di ricerca:</label><select id="ctxhyp-mode"><option value="" data-i18n="mode_default">Valori abituali</option><option value="conservativo" data-i18n="mode_conservativo">Conservativo: pochi candidati solidi</option><option value="esplorativo" data-i18n="mode_esplorativo">Esplorativo: più candidati da scartare a mano</option></select></div>
+          <button id="btn-context-hypotheses" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        </div>
+        <p class="sub-label" data-i18n="note_context_hypotheses">Attenzione: ipotesi compatibili ma non provate, livello (b). Dicono dove un segno compare, mai che cosa significa. Verifica sul GORILA prima di interpretare.</p>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-context-hypotheses" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-context-hypotheses"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 7b. Fonti accademiche salvate nella piattaforma -->
+<section id="sec-academic-sources" class="room" aria-labelledby="h-sec-academic-sources">
+  <header class="room-head"><span class="numeral" aria-hidden="true">XI</span><p class="kicker" data-i18n="nav_sources">Fonti e contesto</p><h2 id="h-sec-academic-sources" data-i18n="h_academic_sources">19. Studi e fonti verificate</h2><p class="purpose" data-i18n="purpose_h_academic_sources">Studi verificati, con limiti dichiarati e collegamenti alle fonti.</p></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_academic_sources">Fonti accademiche verificate.</p></aside>
+  <article class="tool">
+    <div class="tool-head"><h3 data-i18n="h_academic_list">19. Elenco degli studi e delle fonti</h3></div>
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field grow"><label for="ac-category" data-i18n="label_category">Tipo di fonte:</label><input id="ac-category" value="" size="24" placeholder="es. articolo_peer_reviewed" data-i18n-ph="ph_category"></div>
+        <div class="field"><label for="ac-year" data-i18n="label_year">Anno, per esempio 2024:</label><input id="ac-year" type="number" value="" min="1000" max="2100"></div>
+        <button id="btn-academic-sources" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        <button id="btn-academic-summary" class="btn ghost" type="button" data-i18n="btn_academic_summary">Riepilogo per tipo e anno</button>
+      </div>
+      <div class="grid two">
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-academic-sources" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-academic-sources"></pre></div>
+        <div class="out"><div class="out-bar"><span data-i18n="btn_academic_summary">Riepilogo per tipo e anno</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-academic-summary" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-academic-summary"></pre></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 7c. Contesto storico generale della civiltà minoica (2026-12-10, n. 20) -->
+<section id="sec-historical-context" class="room" aria-labelledby="h-sec-historical-context">
+  <header class="room-head"><span class="numeral" aria-hidden="true">XII</span><p class="kicker" data-i18n="nav_sources">Fonti e contesto</p><h2 id="h-sec-historical-context" data-i18n="h_historical_context">20. La civiltà minoica, in breve</h2><p class="purpose" data-i18n="purpose_h_historical_context">Solo storia minoica, con date contestate dichiarate.</p></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_historical_context">Contesto storico generale.</p></aside>
+  <article class="tool">
+    <div class="tool-head"><h3 data-i18n="h_historical_list">20. Voci di contesto storico</h3></div>
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field grow"><label for="hc-tema" data-i18n="label_tema">Argomento:</label><input id="hc-tema" value="" size="24" placeholder="es. religione" data-i18n-ph="ph_tema"></div>
+        <button id="btn-historical-context" class="btn" type="button" data-i18n="btn_run">Esegui</button>
+        <button id="btn-historical-summary" class="btn ghost" type="button" data-i18n="btn_historical_summary">Riepilogo per tema e livello</button>
+      </div>
+      <div class="grid two">
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-historical-context" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-historical-context"></pre></div>
+        <div class="out"><div class="out-bar"><span data-i18n="btn_historical_summary">Riepilogo per tema e livello</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-historical-summary" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-historical-summary"></pre></div>
+      </div>
+    </div>
+  </article>
+</section>
+
+<!-- 8. Import -->
+<section id="sec-import" class="room" aria-labelledby="h-sec-import">
+  <header class="room-head"><span class="numeral" aria-hidden="true">XIII</span><p class="kicker" data-i18n="nav_data">Dati</p><h2 id="h-sec-import" data-i18n="h_import">Aggiungi dati</h2><p class="purpose" data-i18n="purpose_h_import">Aggiungi dati da indirizzo web o testo, con provenienza.</p></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_import">L'import da URL accetta solo gli host consentiti (anti-SSRF). L'import del corpus completo richiede rete.</p></aside>
+  <div class="grid two">
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_import_url">Aggiungi da un indirizzo web</h3></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field wide"><label for="imp-url" data-i18n="label_url">Indirizzo web:</label><input id="imp-url" value="https://lineara.xyz/LinearAInscriptions.js" size="55"></div>
+          <div class="field"><label for="imp-url-id" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="imp-url-id" size="10"></div>
+          <button id="btn-import-url" class="btn" type="button" data-i18n="btn_import">Aggiungi</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-import-url" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-import-url"></pre></div>
+      </div>
+    </article>
+    <article class="tool">
+      <div class="tool-head"><h3 data-i18n="h_import_paste">Aggiungi da testo incollato</h3></div>
+      <div class="tool-body">
+        <div class="controls">
+          <div class="field"><label for="paste-id" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="paste-id" value="TEST1" size="10"></div>
+        </div>
+        <div class="field wide">
+          <label for="paste-text" class="sr-only" data-i18n="h_import_paste">Aggiungi da testo incollato</label>
+          <textarea id="paste-text">ka-u-de-ta VIN | te |
+re-za 5 [...] J [...]
+te-tu 56</textarea>
+        </div>
+        <div class="actions">
+          <button id="btn-import-paste" class="btn" type="button" data-i18n="btn_import">Aggiungi</button>
+          <button id="btn-import-corpus" class="btn warn" type="button" data-i18n="btn_import_corpus">Aggiungi tutto il corpus da lineara.xyz</button>
+        </div>
+        <div class="out"><div class="out-bar"><span data-i18n="ui_response">Risposta API</span><span class="badge"></span></div><div class="plain-summary" id="summary-out-import" aria-live="polite"></div>
+<p class="complete-label" data-i18n="ui_complete_data">Dati completi per i ricercatori</p>
+<pre id="out-import"></pre></div>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- 9. Export -->
+<section id="sec-export" class="room" aria-labelledby="h-sec-export">
+  <header class="room-head"><span class="numeral" aria-hidden="true">XIV</span><p class="kicker" data-i18n="nav_data">Dati</p><h2 id="h-sec-export" data-i18n="h_export">Scarica i risultati</h2><p class="purpose" data-i18n="purpose_h_export">Scarica risultati e tavolette in formati riutilizzabili.</p></header>
+  <aside class="note"><span class="note-label" data-i18n="ui_note">Nota metodologica</span><p data-i18n="note_export">L'EpiDoc è dichiarato non validato contro lo schema TEI. I link si aggiornano con i campi qui sopra.</p></aside>
+  <article class="tool">
+    <div class="tool-body">
+      <div class="controls">
+        <div class="field grow"><label for="exp-tablet" data-i18n="label_tablet_id">Codice della tavoletta, per esempio HT13:</label><input id="exp-tablet" value="HT13" size="12"></div>
+        <div class="field grow"><label for="exp-sign" data-i18n="label_kwic_q">Parola o segno, per esempio ku o AB118:</label><input id="exp-sign" value="ku" size="8"></div>
+      </div>
+      <div class="tiles">
+        <a id="link-csv-kwic" href="/api/export/csv-kwic?sign=ku" download><span class="fmt">CSV-KWIC</span><span class="path">/api/export/csv-kwic</span><span class="dl" data-i18n="ui_download">Scarica</span></a>
+        <a id="link-csv-units" href="/api/export/csv-units?tablet=HT13" download><span class="fmt" data-i18n="ui_csv_units">CSV unità</span><span class="path">/api/export/csv-units</span><span class="dl" data-i18n="ui_download">Scarica</span></a>
+        <a id="link-json" href="/api/export/json?tablet=HT13" download><span class="fmt">JSON</span><span class="path">/api/export/json</span><span class="dl" data-i18n="ui_download">Scarica</span></a>
+        <a id="link-epidoc" href="/api/export/epidoc?tablet=HT13" download><span class="fmt">EpiDoc/TEI</span><span class="path">/api/export/epidoc</span><span class="dl" data-i18n="ui_download">Scarica</span></a>
+      </div>
+    </div>
+  </article>
+</section>
+
+  </main>
+</div>
+
+<footer class="site-foot">
+  <div class="band" aria-hidden="true"></div>
+  <div class="foot-inner">
+    <div class="foot-mark" aria-hidden="true">&#x10600;&#x10601;&#x10602;</div>
+    <div>
+      <p class="foot-brand">Knossos Algorithm</p>
+      <p class="small" data-i18n="footer">Digital Humanities. Dati certi, calcoli e ipotesi sempre separati. Frazioni non verificate marcate come tali. Da dove viene ogni dato è sempre indicato. Corpus: lineara.xyz di Robert Hogan, trascrizioni GORILA di Godart e Olivier via G. Douros.</p>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+it: {
+lang_label:"Lingua:", title:"Knossos Algorithm — Lineare A",
+subtitle:"Esplora 1.712 tavolette in Lineare A della Creta dell'età del Bronzo: conta, confronta e verifica ciò che è scritto e metti alla prova ipotesi su dati reali. Dati, calcoli e ipotesi restano sempre separati ed etichettati.",
+status_title:"Versione attuale, in linguaggio comune.",
+status_text:"Interfaccia attuale in linguaggio comune, con tavolette di esempio interattive, per esplorare e verificare ipotesi sulle 1.712 tavolette del corpus da lineara.xyz, importabile dalla sezione Aggiungi dati. Dati epigrafici certi, calcoli deterministici e ipotesi sono separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata. Le regole R4/R5/R6 dell'analyzer originale non sono disponibili. Il database dei segni è verificato (vedi README_FIX.md). il seed iniziale contiene 2 tavolette reali, 9 tavolette seed utente NON verificate e 3 fixture sintetiche. Gli strumenti sono 21: i 7 originari più 5 nuovi deterministici (co-occorrenze, n-grammi, distribuzione, Zipf, anomalie), più il tipo di segno ML (livello A, integrazione v3/v4), più 4 analisi di ricerca deterministiche (15–18: rete siti-merci, formule ripetute, lacune, confronto tra fonti), più le fonti accademiche salvate nella piattaforma (19), più il contesto storico generale (20: 26 voci, solo storia, niente sistema di scrittura), più le espressioni simili anche danneggiate (21: candidati da verificare, con controllo casuale), più le ipotesi sul contesto dei simboli (22: 74 ipotesi forti livello (b) su 5.684 confronti, dove un segno compare, mai il significato). La distribuzione dei segni (10) mostra anche una vista prudente per i siti piccoli, dato grezzo sempre affiancato. I candidati logogramma D6' (ex algoritmo 14) sono stati rimossi da UI e API il 2026-12-10: precisione held-out 26,8% ± 6,7, circa 3 falsi allarmi su 4 — un prototipo a bassa precisione non è una funzionalità del sito (ml/FALSE_POSITIVES_CLARIFICATION.md).",
+h_state:"Il sito funziona?", btn_health:"Controlla se il sito risponde", btn_stats:"Mostra i numeri del corpus", out_prompt:"Tocca un pulsante: qui comparirà prima il riepilogo chiaro, poi i dati completi.",
+h_tablets:"Cerca tra le tavolette", label_site:"Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Cerca una parola o un segno, per esempio ku-ro:", label_synth:"includi le 3 tavolette di prova inventate", btn_list:"Cerca le tavolette",
+label_tablet_id:"Codice della tavoletta, per esempio HT13:", btn_detail:"Apri la tavoletta",
+h_analyze:"Analizza una tavoletta", label_mode:"Che cosa vuoi analizzare:", label_legacy:"accetta anche i vecchi codici dei segni", btn_analyze:"Analizza",
+label_paste_text:"Oppure incolla una trascrizione, per esempio ku-ro 10:", btn_analyze_text:"Analizza testo",
+note_analyze:"L'analisi separa dati epigrafici certi, calcoli deterministici e ipotesi. Le ipotesi R4/R5/R6 non sono disponibili in questa versione.",
+h_kwic:"Dove compare una parola o un segno", label_kwic_q:"Parola o segno, per esempio ku o AB118:", label_width:"Quante unità mostrare intorno:", btn_search:"Cerca",
+h_kober:"Parole con inizi e finali simili", label_minlen:"Lunghezza minima della parola:", label_minprefix:"Inizio comune minimo:", label_maxdist:"Distanza massima ammessa:", label_minfreq:"Quante volte deve comparire almeno:", btn_run:"Esegui",
+h_linearb:"Confronto con la Lineare B, già decifrata", label_word:"Parola, per esempio pa-i-to:", btn_compare:"Confronta", btn_lb_scan:"Cerca somiglianze in tutto il corpus",
+h_advanced:"Strumenti di analisi (1–7)", h_gaps:"1. Ricostruire un numero mancante dai totali", label_unverified:"usa anche frazioni non ancora verificate, marcate come tali",
+h_similarity:"2. Segni usati in contesti simili", label_target:"Segno da confrontare, per esempio A346:", label_level:"Confronta segni o parole:", label_top:"Quanti risultati mostrare:",
+h_network:"3. Chi è collegato a chi, e a quali merci", label_weight:"Quanto conta ogni collegamento:", label_graph:"mostra anche la mappa dei collegamenti",
+h_entropy:"4. Dove finisce una parte di parola", label_threshold:"Soglia di separazione:", label_minocc:"Quante volte deve comparire almeno:",
+h_bivalence:"5. Segni che stanno da soli o dentro le parole", label_definition:"Come contare “da solo”:",
+h_multiface:"6. Le facce della stessa tavoletta, insieme", h_collocations:"7. Parole che compaiono spesso insieme",
+h_new_algorithms:"Altri conteggi utili (8–12)",
+h_sign_type_ml:"Che tipo di segno è? (13)",
+note_sign_type_ml:"Integrazione v4 (2026-12-10, ml/SIGN_TYPE_V4_REPORT.md). 13. Tipo di segno: filtro deterministico prima del ML (lacuna e quantità non passano dal modello: il loro tipo è noto per costruzione) + Naive Bayes sulle sole unità con segni (sillabogramma vs logogramma), alpha 0,1, temperatura 4,7. Accuratezza held-out globale (filtro + ML) 95,0% ± 0,5 su 5 seed — ma il 40,5% delle righe è deterministico al 100% per costruzione, quindi il numero del modello è quello sulle sole unità ambigue: 91,5% ± 0,9, bilanciata 87,6% ± 3,4; sillabogramma 91,8%, logogramma (richiamo) 83,4% (da 56,7% della v3). Le probabilità sono calibrate con temperatura (ECE 0,077 → 0,042) e vanno lette come indicative. Ogni risposta dice se il tipo è deterministico o predetto dal ML; una predizione ML non è mai verità e non predice glosse. I candidati logogramma D6' (ex algoritmo 14) sono stati rimossi da UI e API il 2026-12-10: precisione held-out 26,8% ± 6,7, circa 3 falsi allarmi su 4 — un prototipo a bassa precisione non è una funzionalità del sito (ml/FALSE_POSITIVES_CLARIFICATION.md).",
+h_sign_type:"13. Che tipo di segno è?",
+label_unit_seq:"Numero dell'unità sulla tavoletta:", label_sign_index:"Quale segno nell'unità, partendo da 0:", label_position:"Posizione nella parola, partendo da 0:",
+label_context:"Tipo di tavoletta:", btn_sign_type_free:"Prova con una parola scritta da te",
+note_new_algorithms:"Conteggi deterministici sul corpus, con formula dichiarata, per verificare ipotesi su dati reali; nessuna traduzione inventata. Co-occorrenze: segni nella stessa riga, con indice di Jaccard. N-grammi: sequenze di segni adiacenti dentro una parola. Distribuzione: conteggi per sito e per posizione nella parola. Zipf: solo descrittiva. Anomalie: testi identici e discrepanze numeriche esatte.",
+h_cooccurrences:"8. Segni che compaiono spesso nella stessa riga", h_ngrams:"9. Coppie e terne di segni che si ripetono",
+h_distribution:"10. Dove compare un segno, e in che posizione", h_zipf:"11. Quanto spesso ricorrono le parole",
+h_anomalies:"12. Totali che non tornano e testi duplicati", label_n:"Coppie (2) o terne (3):", label_top_signs:"Quanti segni mostrare:",
+h_research_expansion:"Confronti e conteggi di ricerca (15–18, 21–22)",
+note_research_expansion:"Analisi deterministiche di ricerca (2026-12-10, strumento 21 aggiunto 2026-12-11). 15. Rete siti-merci: conteggi per coppia (sito, glossa verificata GRA/VIN/VIR/OLIV/OLE), con somma e mediana solo sulle quantità valorizzate. 16. Formule ripetute oltre ku-ro: parole intere e bigrammi di parole ripetuti in almeno 2 tavolette; ku-ro e po-to-ku-ro sono escluse dal top e riportate come controllo. 17. Analisi delle lacune: quota di lacune per tavoletta e per sito, e lacune adiacenti a quantità. 18. Confronto tra fonti per tavoletta: esiti da alignment.json (kaphtor, SigLA, Younger); il file elenca solo le divergenze (troncate a 400 voci: per SigLA ne mancano 68) e non elenca per id né le identiche né le assenti, quindi una tavoletta assente dalle liste è “non riportata nel file”, non “identica” né “assente”. 21. Espressioni simili anche danneggiate: candidati da verificare a mano, confronto segno per segno, controllo casuale 13 veri contro media 2,79 su 200 mescolamenti dei segni. 22. Ipotesi sul contesto dei simboli: 74 ipotesi forti livello (b) su 5.684 confronti con cancello dichiarato prima, 63 stabilità alta, 11 cautela, 33 supporto concentrato, numeri con base e atteso a caso, mai significati. Livello (a) per i conteggi, (b) per ogni interpretazione.",
+h_site_commodity:"15. Merci registrate in ogni sito", h_formulas:"16. Espressioni che si ripetono",
+h_lacunae:"17. Parti mancanti o danneggiate", h_cross_source:"18. Le edizioni concordano su questa tavoletta?",
+h_similar:"21. Espressioni simili, anche danneggiate", label_similarity_min:"Somiglianza minima, da 0,5 a 1:",
+note_similar:"Attenzione: sono candidati da verificare a mano, non scoperte automatiche. Nella prova di controllo, mescolando i segni a caso 200 volte uscivano in media 2,79 candidati contro 13 veri. Nota tecnica: allineamento Smith-Waterman segno per segno.",
+h_context_hypotheses:"22. Ipotesi sul contesto dei simboli", label_ctxhyp_tablet:"Tavoletta, per esempio HT13 (facoltativo):", label_ctxhyp_sign:"Segno, per esempio ni (facoltativo):", label_ctxhyp_word:"Parola, per esempio sa-ra2 (facoltativo):", label_ctxhyp_category:"Tipo di contesto (facoltativo):",
+note_context_hypotheses:"Attenzione: ipotesi compatibili ma non provate, livello (b), solo quelle che superano il cancello dichiarato prima su 5.684 confronti: 74 ipotesi forti: 63 stabilità alta, 11 cautela, 33 supporto concentrato. Ogni risultato mostra replicazione su 200 divisioni a metà, tavolette e siti di supporto e quota massima di un sito. Dicono dove un segno compare e con cosa, mai che cosa significa. Nessuna traduzione inventata; verifica epigrafica sul GORILA prima di interpretare. Codice tecnico solo nei dati completi per i ricercatori.",
+note_distribution_eb:"Vista prudente per i siti piccoli: i siti con poche tavolette vengono avvicinati con cautela alla media generale, e il dato grezzo resta sempre visibile accanto. Nota tecnica: Empirical Bayes, solo segni, mai merci.",
+h_academic_sources:"19. Studi e fonti verificate", note_academic_sources:"Le 55 fonti accademiche verificate di ACADEMIC_SOURCES.md (26 + 17 dell'aggiornamento 2026-12-10 + 12 di contesto storico generale §11, estese 2026-12-11) sono salvate dentro la piattaforma in academic_sources.json e consultabili qui, con filtri per categoria e anno. Ogni voce ha titolo, autori, istituzione, anno, rivista o editore, DOI o URL, licenza, affidabilità e rilevanza. Avvertenze oneste: 13 voci non hanno DOI né URL e 6 non hanno anno in ACADEMIC_SOURCES.md — i campi sono null e il limite è dichiarato in “note”, non inventato. Tsirkas 2026 è un preprint non peer-reviewed; kaphtor e lineara.xyz/eu sono risorse di progetto, non edizioni accademiche; Schoep 2012: testo integrale non aperto; World History Encyclopedia e Khan Academy solo incrociate, livello (b); molti testi integrali non sono stati aperti (metadati e DOI verificati via ricerca). ACADEMIC_SOURCES.md resta il file di riferimento: qui sono salvati i metadati, non i testi delle fonti. Livello (a) per esistenza e metadati delle fonti verificate, (b) per ogni interpretazione che ne discende.", h_academic_list:"19. Elenco degli studi e delle fonti", label_category:"Tipo di fonte:", ph_category:"es. articolo_peer_reviewed", ph_tema:"es. religione", label_year:"Anno, per esempio 2024:", btn_academic_summary:"Riepilogo per tipo e anno", h_historical_context:"20. La civiltà minoica, in breve", note_historical_context:"26 voci di contesto storico generale della civiltà minoica (cronologia, palazzi, società/politica, economia/commercio, religione, fine) in minoan_imprint.json, sezione contesto_storico_generale. Ogni voce ha fonte attendibile e livello (a)/(b). Solo storia: il sistema di scrittura è ESCLUSO da questa sezione per decisione esplicita. Avvertenze oneste: le date assolute sono contestate (cronologia alta/bassa, eruzione di Thera: entrambe le versioni registrate); quanto fosse centralizzato il sistema palaziale è contestato (Evans contro Schoep); le cause delle distruzioni di fine LM IB e del crollo intorno al 1200 a.C. non sono note; le voci (b) da World History Encyclopedia e Khan Academy sono incrociate con UNESCO o Oxford Handbook e vanno incrociate prima di citare in pubblicazione. Il file di riferimento è HISTORICAL_CONTEXT.md: qui sono salvati i fatti di contesto, non le interpretazioni linguistiche.", h_historical_list:"20. Voci di contesto storico", label_tema:"Argomento:", btn_historical_summary:"Riepilogo per tema e livello",
+label_min_tablets:"In quante tavolette almeno:", btn_cross_summary:"Riepilogo per edizione",
+note_zipf:"Conteggio descrittivo (Zipf, nota tecnica): le parole sono troppo poche per provare una legge generale.",
+h_import:"Aggiungi dati", h_import_url:"Aggiungi da un indirizzo web", label_url:"Indirizzo web:", btn_import:"Aggiungi", h_import_paste:"Aggiungi da testo incollato",
+btn_import_corpus:"Aggiungi tutto il corpus da lineara.xyz",
+note_import:"L'import da URL accetta solo gli host consentiti (anti-SSRF). L'import del corpus completo richiede rete.",
+h_export:"Scarica i risultati", note_export:"L'EpiDoc è dichiarato non validato contro lo schema TEI. I link si aggiornano con i campi qui sopra.",
+footer:"Digital Humanities. Dati certi, calcoli e ipotesi sempre separati. Frazioni non verificate marcate come tali. Da dove viene ogni dato è sempre indicato. Corpus: lineara.xyz di Robert Hogan, trascrizioni GORILA di Godart e Olivier via G. Douros."
+},
+en: {
+lang_label:"Language:", title:"Knossos Algorithm — Linear A",
+subtitle:"Explore 1,712 Linear A tablets from Bronze Age Crete: count, compare and check what is written, and test hypotheses against real data. Data, calculations and hypotheses are always kept separate and labelled.",
+status_title:"Current version, in plain language.",
+status_text:"Current plain-language interface, with interactive example tablets, to explore and test hypotheses on the 1,712 tablets of the corpus from lineara.xyz, importable from the Add data section. Certain epigraphic data, deterministic calculations and hypotheses are kept separate and labelled (a)/(b)/(c); no invented translation. Rules R4/R5/R6 from the original analyzer are not available. The sign database is verified (see README_FIX.md). the initial seed contains 2 real tablets, 9 unverified user-seed tablets and 3 synthetic fixtures. There are 21 tools: the original 7 plus 5 new deterministic ones (co-occurrences, n-grams, distribution, Zipf, anomalies), plus the ML sign type (level A, v3/v4 integration), plus 4 deterministic research analyses (15–18: site-commodity network, repeated formulas, gaps, cross-source comparison), plus the academic sources saved in the platform (19), plus the general historical context (20: 26 entries, history only, no writing system), plus similar expressions even when damaged (21: candidates to check, with a random control), plus context hypotheses for symbols (22: 74 strong level (b) hypotheses over 5,684 comparisons, where a sign appears, never its meaning). Sign distribution (10) also shows a careful view for small sites, raw figure always beside it. The D6' logogram candidates (former algorithm 14) were removed from the UI and the API on 2026-12-10: held-out precision 26.8% ± 6.7, about 3 false alarms in 4 — a low-precision prototype is not a site feature (ml/FALSE_POSITIVES_CLARIFICATION.md).",
+h_state:"Is the site working?", btn_health:"Check that the site responds", btn_stats:"Show the corpus numbers", out_prompt:"Tap a button: a clear summary will appear here first, then the complete data.",
+h_tablets:"Search the tablets", label_site:"Site, for example HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Search a word or sign, for example ku-ro:", label_synth:"include the 3 invented test tablets", btn_list:"Search the tablets",
+label_tablet_id:"Tablet code, for example HT13:", btn_detail:"Open the tablet",
+h_analyze:"Analyse a tablet", label_mode:"What do you want to analyse:", label_legacy:"also accept old sign codes", btn_analyze:"Analyze",
+label_paste_text:"Or paste a transcription, for example ku-ro 10:", btn_analyze_text:"Analyze text",
+note_analyze:"The analysis separates certain epigraphic data, deterministic calculations and hypotheses. Hypotheses R4/R5/R6 are not available in this version.",
+h_kwic:"Where a word or sign appears", label_kwic_q:"Word or sign, for example ku or AB118:", label_width:"How many units to show around it:", btn_search:"Search",
+h_kober:"Words with similar beginnings and endings", label_minlen:"Minimum word length:", label_minprefix:"Minimum shared beginning:", label_maxdist:"Maximum distance allowed:", label_minfreq:"Minimum times it must appear:", btn_run:"Run",
+h_linearb:"Comparison with Linear B, already deciphered", label_word:"Word, for example pa-i-to:", btn_compare:"Compare", btn_lb_scan:"Look for similarities across the corpus",
+h_advanced:"Analysis tools (1–7)", h_gaps:"1. Reconstruct a missing number from the totals", label_unverified:"also use fractions not yet verified, marked as such",
+h_similarity:"2. Signs used in similar contexts", label_target:"Sign to compare, for example A346:", label_level:"Compare signs or words:", label_top:"How many results to show:",
+h_network:"3. Who is connected to whom, and to which goods", label_weight:"How much each connection counts:", label_graph:"also show the connection map",
+h_entropy:"4. Where a part of a word ends", label_threshold:"Separation threshold:", label_minocc:"Minimum times it must appear:",
+h_bivalence:"5. Signs that stand alone or inside words", label_definition:"How to count “standing alone”:",
+h_multiface:"6. The faces of the same tablet, together", h_collocations:"7. Words that often appear together",
+h_new_algorithms:"More useful counts (8–12)",
+h_sign_type_ml:"What type of sign is it? (13)",
+note_sign_type_ml:"Integration v4 (2026-12-10, ml/SIGN_TYPE_V4_REPORT.md). 13. Sign type: deterministic filter before ML (gaps and quantities never reach the model: their type is known by construction) + Naive Bayes on sign-bearing units only (syllabogram vs logogram), alpha 0.1, temperature 4.7. Held-out global accuracy (filter + ML) 95.0% ± 0.5 over 5 seeds — but 40.5% of rows are deterministic at 100% by construction, so the model's number is the ambiguous-only one: 91.5% ± 0.9, balanced 87.6% ± 3.4; syllabogram 91.8%, logogram (recall) 83.4% (up from 56.7% in v3). Probabilities are temperature-calibrated (ECE 0.077 → 0.042) and should be read as indicative. Every answer states whether the type is deterministic or ML-predicted; an ML prediction is never truth and predicts no glosses. The D6' logogram candidates (former algorithm 14) were removed from the UI and the API on 2026-12-10: held-out precision 26.8% ± 6.7, about 3 false alarms in 4 — a low-precision prototype is not a site feature (ml/FALSE_POSITIVES_CLARIFICATION.md).",
+h_sign_type:"13. What type of sign is it?",
+label_unit_seq:"Unit number on the tablet:", label_sign_index:"Which sign in the unit, starting from 0:", label_position:"Position in the word, starting from 0:",
+label_context:"Tablet type:", btn_sign_type_free:"Try a word you type yourself",
+note_new_algorithms:"Deterministic counts on the corpus, with a stated formula, to test hypotheses against real data; no invented translation. Co-occurrences: signs in the same line, with the Jaccard index. N-grams: adjacent sign sequences inside a word. Distribution: counts by site and by position in the word. Zipf: descriptive only. Anomalies: identical texts and exact numerical discrepancies.",
+h_cooccurrences:"8. Signs that often appear in the same line", h_ngrams:"9. Repeated pairs and triples of signs",
+h_distribution:"10. Where a sign appears, and in which position", h_zipf:"11. How often words recur",
+h_anomalies:"12. Totals that do not add up, and duplicated texts", label_n:"Pairs (2) or triples (3):", label_top_signs:"How many signs to show:",
+h_research_expansion:"Research comparisons and counts (15–18, 21–22)",
+note_research_expansion:"Deterministic research analyses (2026-12-10, tool 21 added 2026-12-11). 15. Site-commodity network: counts per (site, verified gloss GRA/VIN/VIR/OLIV/OLE) pair, with sum and median over valued quantities only. 16. Repeated formulas beyond ku-ro: whole words and word bigrams repeated in at least 2 tablets; ku-ro and po-to-ku-ro are excluded from the top list and reported as a control. 17. Gap analysis: share of gaps per tablet and per site, and gaps adjacent to quantities. 18. Cross-source comparison per tablet: outcomes from alignment.json (kaphtor, SigLA, Younger); the file lists only divergences (truncated at 400 entries: 68 missing for SigLA) and lists neither identical nor absent tablets by id, so a tablet absent from the lists is “not reported in the file”, not “identical” nor “absent”. 21. Similar expressions even when damaged: candidates to check by hand, sign-by-sign comparison, random control 13 real against a 2.79 average over 200 sign shuffles. 22. Context hypotheses for symbols: 74 strong level (b) hypotheses over 5,684 comparisons with a gate declared in advance, 63 high stability, 11 caution, 33 concentrated support, numbers with base and chance expectation, never meanings. Level (a) for counts, (b) for any interpretation.",
+h_site_commodity:"15. Goods recorded at each site", h_formulas:"16. Expressions that repeat",
+h_lacunae:"17. Missing or damaged parts", h_cross_source:"18. Do the editions agree on this tablet?",
+h_similar:"21. Similar expressions, even when damaged", label_similarity_min:"Minimum similarity, from 0.5 to 1:",
+note_similar:"Careful: these are candidates to check by hand, not automatic discoveries. In the control test, shuffling signs at random 200 times gave 2.79 candidates on average, against 13 real ones. Technical note: Smith-Waterman sign-by-sign alignment.",
+h_context_hypotheses:"22. Context hypotheses for symbols", label_ctxhyp_tablet:"Tablet, for example HT13 (optional):", label_ctxhyp_sign:"Sign, for example ni (optional):", label_ctxhyp_word:"Word, for example sa-ra2 (optional):", label_ctxhyp_category:"Context type (optional):",
+note_context_hypotheses:"Careful: compatible but not proven hypotheses, level (b), only those passing the gate declared in advance over 5,684 comparisons: 74 strong hypotheses: 63 high stability, 11 caution, 33 concentrated support. Each result shows replication over 200 split-half divisions, supporting tablets and sites, and the largest site share. They say where a sign appears and with what, never what it means. No invented translation; check epigraphically against GORILA before interpreting. Technical codes only in the complete data for researchers.",
+note_distribution_eb:"Careful view for small sites: sites with few tablets are gently moved toward the general average, and the raw figure always stays visible beside it. Technical note: Empirical Bayes, signs only, never goods.",
+h_academic_sources:"19. Verified studies and sources", note_academic_sources:"The 55 verified academic sources in ACADEMIC_SOURCES.md (26 + 17 from the 2026-12-10 update + 12 general historical context §11, extended 2026-12-11) are saved inside the platform in academic_sources.json and can be consulted here, with filters by category and year. Each entry has title, authors, institution, year, journal or publisher, DOI or URL, licence, reliability and relevance. Honest warnings: 13 entries have neither DOI nor URL and 6 have no year in ACADEMIC_SOURCES.md — the fields are null and the limit is stated in “note”, not invented. Tsirkas 2026 is a non-peer-reviewed preprint; kaphtor and lineara.xyz/eu are project resources, not academic editions; Schoep 2012: full text not opened; World History Encyclopedia and Khan Academy cross-checked only, level (b); many full texts were not opened (metadata and DOIs verified by search). ACADEMIC_SOURCES.md remains the reference file: metadata, not the sources’ texts, are saved here. Level (a) for the existence and metadata of verified sources, (b) for any interpretation that follows from them.", h_academic_list:"19. List of studies and sources", label_category:"Source type:", ph_category:"e.g. articolo_peer_reviewed", ph_tema:"e.g. religione", label_year:"Year, for example 2024:", btn_academic_summary:"Summary by type and year", h_historical_context:"20. Minoan civilisation, in brief", note_historical_context:"26 entries of general historical context for Minoan civilisation (chronology, palaces, society/politics, economy/trade, religion, end) in minoan_imprint.json, section contesto_storico_generale. Each entry has a trusted source and a level (a)/(b). History only: the writing system is EXCLUDED from this section by explicit decision. Honest warnings: absolute dates are contested (high/low chronology, Thera eruption: both versions recorded); how centralised the palatial system was is contested (Evans vs Schoep); the causes of the late LM IB destructions and of the collapse around 1200 BC are not known; (b) entries from the World History Encyclopedia and Khan Academy are cross-checked against UNESCO or the Oxford Handbook and should be cross-checked before citing in a publication. The reference file is HISTORICAL_CONTEXT.md: context facts are saved here, not linguistic interpretations.", h_historical_list:"20. Historical context entries", label_tema:"Topic:", btn_historical_summary:"Summary by theme and level",
+label_min_tablets:"In at least how many tablets:", btn_cross_summary:"Summary by edition",
+note_zipf:"Descriptive count (Zipf, technical note): there are too few words to prove a general law.",
+h_import:"Add data", h_import_url:"Add from a web address", label_url:"Web address:", btn_import:"Add", h_import_paste:"Add from pasted text",
+btn_import_corpus:"Add the full corpus from lineara.xyz",
+note_import:"URL import accepts only allowlisted hosts (anti-SSRF). Importing the full corpus requires network access.",
+h_export:"Download the results", note_export:"The EpiDoc export is declared not validated against the TEI schema. The links update with the fields above.",
+footer:"Digital Humanities. Certain data, calculations and hypotheses are always kept separate. Unverified fractions are marked as such. Where every datum comes from is always shown. Corpus: lineara.xyz by Robert Hogan, GORILA transcriptions by Godart and Olivier via G. Douros."
+}};
+let LANG = "it";
+function setLang(lang){
+  LANG = (lang === "en") ? "en" : "it";
+  document.documentElement.lang = LANG;
+  try{ localStorage.setItem("linearA-lang", LANG); }catch(e){}
+  document.getElementById("btn-it").setAttribute("aria-pressed", String(LANG==="it"));
+  document.getElementById("btn-en").setAttribute("aria-pressed", String(LANG==="en"));
+  document.querySelectorAll("[data-i18n]").forEach(el=>{
+    const k = el.getAttribute("data-i18n");
+    if(I18N[LANG][k]) el.textContent = I18N[LANG][k];
+  });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el=>{
+    const k = el.getAttribute("data-i18n-ph");
+    if(!I18N[LANG][k]) return;
+    if(el.tagName==="INPUT" || el.tagName==="TEXTAREA") el.placeholder = I18N[LANG][k];
+    else el.textContent = I18N[LANG][k];
+  });
+}
+(function initLang(){
+  let saved = null;
+  try{ saved = localStorage.getItem("linearA-lang"); }catch(e){}
+  if(saved==="it" || saved==="en"){ setLang(saved); return; }
+  const nav = (navigator.language || "").toLowerCase();
+  setLang(nav.startsWith("en") ? "en" : "it");
+})();
+document.getElementById("btn-it").onclick = ()=>setLang("it");
+document.getElementById("btn-en").onclick = ()=>setLang("en");
+
+async function call(url, opts, outId){
+  const out = document.getElementById(outId);
+  out.textContent = LANG==="it" ? "Caricamento…" : "Loading…";
+  try{
+    const r = await fetch(url, opts);
+    const t = await r.text();
+    let pretty = t;
+    try{ pretty = JSON.stringify(JSON.parse(t), null, 2); }catch(e){}
+    out.textContent = "HTTP " + r.status + "\n" + pretty;
+  }catch(e){ out.textContent = (LANG==="it" ? "Errore di rete: " : "Network error: ") + e; }
+}
+function qs(params){
+  return Object.entries(params).filter(([,v])=>v!==undefined && v!==null && v!=="").map(([k,v])=>encodeURIComponent(k)+"="+encodeURIComponent(v)).join("&");
+}
+function updateExportLinks(){
+  const tablet = document.getElementById("exp-tablet").value.trim() || "HT13";
+  const sign = document.getElementById("exp-sign").value.trim() || "ku";
+  document.getElementById("link-csv-kwic").href = "/api/export/csv-kwic?" + qs({sign});
+  document.getElementById("link-csv-units").href = "/api/export/csv-units?" + qs({tablet});
+  document.getElementById("link-json").href = "/api/export/json?" + qs({tablet});
+  document.getElementById("link-epidoc").href = "/api/export/epidoc?" + qs({tablet});
+}
+document.getElementById("exp-tablet").addEventListener("input", updateExportLinks);
+document.getElementById("exp-sign").addEventListener("input", updateExportLinks);
+updateExportLinks();
+
+document.getElementById("btn-health").onclick = ()=>call("/api/health", {}, "out-health");
+document.getElementById("btn-stats").onclick = ()=>call("/api/stats", {}, "out-health");
+document.getElementById("btn-tablets").onclick = ()=>{
+  const q = qs({site: document.getElementById("q-site").value.trim(), q: document.getElementById("q-text").value.trim(), include_synthetic: document.getElementById("q-synth").checked});
+  call("/api/tablets?" + q, {}, "out-tablets");
+};
+document.getElementById("btn-tablet-detail").onclick = ()=>{
+  const id = encodeURIComponent(document.getElementById("tablet-detail").value.trim());
+  call("/api/tablets/" + id, {}, "out-tablet-detail");
+};
+document.getElementById("btn-analyze").onclick = ()=>{
+  call("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+    tablet_id: document.getElementById("tablet-id").value.trim(),
+    mode: document.getElementById("analyze-mode").value,
+    legacy_aliases: document.getElementById("legacy-aliases").checked})}, "out-analyze");
+};
+document.getElementById("btn-analyze-text").onclick = ()=>{
+  call("/api/analyze", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+    text: document.getElementById("text").value,
+    mode: document.getElementById("analyze-mode").value,
+    legacy_aliases: document.getElementById("legacy-aliases").checked})}, "out-analyze");
+};
+document.getElementById("btn-kwic").onclick = ()=>{
+  const q = qs({sign: document.getElementById("kwic-q").value.trim(), width: document.getElementById("kwic-width").value, include_synthetic: document.getElementById("kwic-synth").checked});
+  call("/api/kwic?" + q, {}, "out-kwic");
+};
+document.getElementById("btn-kober").onclick = ()=>{
+  const q = qs({min_len: document.getElementById("kober-minlen").value, min_prefix: document.getElementById("kober-minprefix").value, max_dist: document.getElementById("kober-maxdist").value, min_freq: document.getElementById("kober-minfreq").value, include_synthetic: document.getElementById("kober-synth").checked});
+  call("/api/kober?" + q, {}, "out-kober");
+};
+document.getElementById("btn-linearb").onclick = ()=>{
+  call("/api/linearb?" + qs({word: document.getElementById("lb-word").value.trim()}), {}, "out-linearb");
+};
+document.getElementById("btn-lb-scan").onclick = ()=>{
+  call("/api/linearb/scan?" + qs({include_synthetic: document.getElementById("lb-synth").checked}), {}, "out-linearb");
+};
+document.getElementById("btn-gaps").onclick = ()=>{
+  call("/api/advanced/gaps", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+    tablet_id: document.getElementById("gaps-id").value.trim(),
+    use_unverified_fractions: document.getElementById("gaps-unverified").checked})}, "out-gaps");
+};
+document.getElementById("btn-similarity").onclick = ()=>{
+  const q = qs({target: document.getElementById("sim-target").value.trim(), level: document.getElementById("sim-level").value, top: document.getElementById("sim-top").value, include_synthetic: document.getElementById("sim-synth").checked});
+  call("/api/advanced/similarity?" + q, {}, "out-similarity");
+};
+document.getElementById("btn-network").onclick = ()=>{
+  const q = qs({weight_mode: document.getElementById("net-weight").value, include_synthetic: document.getElementById("net-synth").checked, include_graph: document.getElementById("net-graph").checked});
+  call("/api/advanced/network?" + q, {}, "out-network");
+};
+document.getElementById("btn-entropy").onclick = ()=>{
+  const q = qs({threshold: document.getElementById("ent-threshold").value, min_occ: document.getElementById("ent-minocc").value, include_synthetic: document.getElementById("ent-synth").checked});
+  call("/api/advanced/entropy?" + q, {}, "out-entropy");
+};
+document.getElementById("btn-bivalence").onclick = ()=>{
+  const q = qs({min_occ: document.getElementById("biv-minocc").value, definition: document.getElementById("biv-definition").value, include_synthetic: document.getElementById("biv-synth").checked});
+  call("/api/advanced/bivalence?" + q, {}, "out-bivalence");
+};
+document.getElementById("btn-multiface").onclick = ()=>{
+  const id = encodeURIComponent(document.getElementById("multi-id").value.trim());
+  const q = qs({include_synthetic: document.getElementById("multi-synth").checked});
+  call("/api/advanced/multiface/" + id + "?" + q, {}, "out-multiface");
+};
+document.getElementById("btn-collocations").onclick = ()=>{
+  const q = qs({min_freq: document.getElementById("col-minfreq").value, top: document.getElementById("col-top").value, include_synthetic: document.getElementById("col-synth").checked});
+  call("/api/advanced/collocations?" + q, {}, "out-collocations");
+};
+document.getElementById("btn-cooccurrences").onclick = ()=>{
+  const q = qs({min_freq: document.getElementById("cooc-minfreq").value, top: document.getElementById("cooc-top").value, include_synthetic: document.getElementById("cooc-synth").checked});
+  call("/api/advanced/cooccurrences?" + q, {}, "out-cooccurrences");
+};
+document.getElementById("btn-ngrams").onclick = ()=>{
+  const q = qs({n: document.getElementById("ngram-n").value, min_freq: document.getElementById("ngram-minfreq").value, top: document.getElementById("ngram-top").value, include_synthetic: document.getElementById("ngram-synth").checked});
+  call("/api/advanced/sign-ngrams?" + q, {}, "out-ngrams");
+};
+document.getElementById("btn-distribution").onclick = ()=>{
+  const q = qs({top_signs: document.getElementById("dist-top-signs").value, include_synthetic: document.getElementById("dist-synth").checked});
+  call("/api/advanced/distribution?" + q, {}, "out-distribution");
+};
+document.getElementById("btn-zipf").onclick = ()=>{
+  const q = qs({min_freq: document.getElementById("zipf-minfreq").value, top: document.getElementById("zipf-top").value, include_synthetic: document.getElementById("zipf-synth").checked});
+  call("/api/advanced/zipf?" + q, {}, "out-zipf");
+};
+document.getElementById("btn-sign-type").onclick = ()=>{
+  const q = qs({tablet_id: document.getElementById("st-tablet").value.trim(), unit_seq: document.getElementById("st-unit-seq").value, sign_index: document.getElementById("st-sign-index").value});
+  call("/api/advanced/sign-type?" + q, {}, "out-sign-type");
+};
+document.getElementById("btn-sign-type-free").onclick = ()=>{
+  const q = qs({word: document.getElementById("st-word").value.trim(), position: document.getElementById("st-position").value, context: document.getElementById("st-context").value});
+  call("/api/advanced/sign-type?" + q, {}, "out-sign-type-free");
+};
+document.getElementById("btn-anomalies").onclick = ()=>{
+  const q = qs({top: document.getElementById("anom-top").value, include_synthetic: document.getElementById("anom-synth").checked});
+  call("/api/advanced/anomalies?" + q, {}, "out-anomalies");
+};
+document.getElementById("btn-site-commodity").onclick = ()=>{
+  call("/api/advanced/site-commodity", {}, "out-site-commodity");
+};
+document.getElementById("btn-formulas").onclick = ()=>{
+  const q = qs({min_tablets: document.getElementById("frm-min-tablets").value, top: document.getElementById("frm-top").value});
+  call("/api/advanced/formulas?" + q, {}, "out-formulas");
+};
+document.getElementById("btn-lacunae").onclick = ()=>{
+  const q = qs({top: document.getElementById("lac-top").value});
+  call("/api/advanced/lacunae?" + q, {}, "out-lacunae");
+};
+document.getElementById("btn-cross-source").onclick = ()=>{
+  const q = qs({tablet_id: document.getElementById("cs-tablet").value.trim()});
+  call("/api/advanced/cross-source?" + q, {}, "out-cross-source");
+};
+document.getElementById("btn-cross-summary").onclick = ()=>{
+  call("/api/advanced/cross-source/summary", {}, "out-cross-summary");
+};
+document.getElementById("btn-inspect").onclick = ()=>{
+  const q = qs({q: document.getElementById("smart-q").value.trim(), mode: document.getElementById("smart-mode").value, lang: LANG});
+  call("/api/inspect?" + q, {}, "out-inspect");
+};
+document.getElementById("btn-dossier").onclick = ()=>{
+  const raw = document.getElementById("smart-q").value.trim().replace(/[\s\-_]+/g, "").toUpperCase();
+  const q = qs({mode: document.getElementById("smart-mode").value, lang: LANG});
+  call("/api/dossier/" + encodeURIComponent(raw) + "?" + q, {}, "out-inspect");
+};
+document.getElementById("btn-similar").onclick = ()=>{
+  const mode = document.getElementById("simexpr-mode").value;
+  const q = qs({threshold: mode ? "" : document.getElementById("simexpr-threshold").value, mode: mode, top: document.getElementById("simexpr-top").value, include_synthetic: document.getElementById("simexpr-synth").checked});
+  call("/api/advanced/similar-expressions?" + q, {}, "out-similar");
+};
+document.getElementById("btn-context-hypotheses").onclick = ()=>{
+  const mode = document.getElementById("ctxhyp-mode").value;
+  const q = qs({tablet_id: document.getElementById("ctxhyp-tablet").value.trim(), sign: document.getElementById("ctxhyp-sign").value.trim(), word: document.getElementById("ctxhyp-word").value.trim(), category: document.getElementById("ctxhyp-category").value.trim(), limit: mode ? "" : document.getElementById("ctxhyp-limit").value, mode: mode, lang: LANG});
+  call("/api/advanced/context-hypotheses?" + q, {}, "out-context-hypotheses");
+};
+document.getElementById("btn-academic-sources").onclick = ()=>{
+  const q = qs({category: document.getElementById("ac-category").value.trim(), year: document.getElementById("ac-year").value});
+  call("/api/advanced/academic-sources?" + q, {}, "out-academic-sources");
+};
+document.getElementById("btn-academic-summary").onclick = ()=>{
+  call("/api/advanced/academic-sources/summary", {}, "out-academic-summary");
+};
+document.getElementById("btn-historical-context").onclick = ()=>{
+  const q = qs({tema: document.getElementById("hc-tema").value.trim()});
+  call("/api/advanced/historical-context?" + q, {}, "out-historical-context");
+};
+document.getElementById("btn-historical-summary").onclick = ()=>{
+  call("/api/advanced/historical-context/summary", {}, "out-historical-summary");
+};
+document.getElementById("btn-import-url").onclick = ()=>{
+  call("/api/import/url", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+    url: document.getElementById("imp-url").value.trim(),
+    tablet_id: document.getElementById("imp-url-id").value.trim() || undefined})}, "out-import-url");
+};
+document.getElementById("btn-import-paste").onclick = ()=>{
+  call("/api/import/paste", {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({
+    tablet_id: document.getElementById("paste-id").value.trim(),
+    text: document.getElementById("paste-text").value})}, "out-import");
+};
+document.getElementById("btn-import-corpus").onclick = ()=>{
+  call("/api/import/corpus", {method:"POST"}, "out-import");
+};
+</script>
+
+<script>
+/* Presentation layer only: UI-chrome strings, response badges, section highlight.
+   Runs after the functional script above and does not change any API call. */
+(function(){
+  const UI = {
+    it:{
+      ui_skip:"Vai al contenuto", hero_eyebrow:"Epigrafia computazionale · Creta, età del Bronzo",
+      hero_caveat:"Metodo: livelli (a) corroborato, (b) compatibile ma non provato, (c) non supportato o inconcludente. Nessuna traduzione inventata; frazioni, limiti ML e provenienza sono dichiarati.",
+      cta_analyze:"Analizza una tavoletta", cta_sources:"Consulta le fonti",
+      tablet_caption:"Composizione decorativa di segni dal blocco Unicode Lineare A. Non riproduce una tavoletta reale e non implica alcuna lettura.",
+      nav_title:"Indice", nav_corpus:"Corpus", nav_algorithms:"Algoritmi", nav_sources:"Fonti e contesto", nav_data:"Dati",
+      ui_note:"Nota metodologica", ui_response:"Risposta API", ui_download:"Scarica", ui_csv_units:"CSV unità",
+      t_status:"Interrogazione del servizio", t_list:"Elenco del corpus", t_detail:"Scheda della tavoletta"
+    },
+    en:{
+      ui_skip:"Skip to content", hero_eyebrow:"Computational epigraphy · Bronze Age Crete",
+      hero_caveat:"Method: levels (a) corroborated, (b) compatible but not proven, (c) unsupported or inconclusive. No invented translation; fractions, ML limits and provenance are stated.",
+      cta_analyze:"Analyze a tablet", cta_sources:"Browse the sources",
+      tablet_caption:"Decorative arrangement of signs from the Unicode Linear A block. It does not reproduce a real tablet and implies no reading.",
+      nav_title:"Contents", nav_corpus:"Corpus", nav_algorithms:"Algorithms", nav_sources:"Sources & context", nav_data:"Data",
+      ui_note:"Methodological note", ui_response:"API response", ui_download:"Download", ui_csv_units:"CSV units",
+      t_status:"Service query", t_list:"Corpus listing", t_detail:"Tablet record"
+    }
+  };
+  Object.keys(UI).forEach(l => { for (const k in UI[l]) if (!(k in I18N[l])) I18N[l][k] = UI[l][k]; });
+
+  const BADGE = {
+    it:{idle:"in attesa", loading:"in corso…", err:"errore"},
+    en:{idle:"idle", loading:"running…", err:"error"}
+  };
+  const EMPTY = {
+    it:"Nessuna richiesta ancora. Imposta i parametri e avvia l'interrogazione.",
+    en:"No request yet. Set the parameters and run the query."
+  };
+
+  function stateOf(text){
+    const t = (text || "").trim();
+    if (!t || t === I18N.it.out_prompt || t === I18N.en.out_prompt) return {s:"idle"};
+    if (t === "Caricamento…" || t === "Loading…") return {s:"loading"};
+    const m = /^HTTP (\d{3})/.exec(t);
+    if (m) return {s: Number(m[1]) < 400 ? "ok" : "err", code:m[1]};
+    return {s:"err"};
+  }
+  function paint(pre){
+    const out = pre.closest(".out"); if (!out) return;
+    const badge = out.querySelector(".badge");
+    const st = stateOf(pre.textContent);
+    out.dataset.state = st.s;
+    if (badge){
+      badge.dataset.state = st.s;
+      badge.textContent = st.code ? "HTTP " + st.code : BADGE[LANG][st.s] || "";
+    }
+  }
+  const pres = Array.from(document.querySelectorAll(".out pre"));
+  function decorate(){
+    pres.forEach(pre => { pre.setAttribute("data-empty", EMPTY[LANG]); paint(pre); });
+  }
+  const observer = new MutationObserver(records => {
+    const touched = new Set();
+    records.forEach(r => { const p = r.target.nodeType === 1 ? r.target : r.target.parentElement; if (p && p.tagName === "PRE") touched.add(p); });
+    touched.forEach(paint);
+  });
+  pres.forEach(pre => observer.observe(pre, {childList:true, characterData:true, subtree:true}));
+
+  const baseSetLang = setLang;
+  setLang = function(lang){ baseSetLang(lang); decorate(); };
+  setLang(LANG);
+
+  /* Highlight the current room in the index */
+  const links = new Map();
+  document.querySelectorAll('.toc a[href^="#sec-"]').forEach(a => links.set(a.getAttribute("href").slice(1), a));
+  if ("IntersectionObserver" in window){
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(e => {
+        if (!e.isIntersecting) return;
+        links.forEach(a => a.removeAttribute("aria-current"));
+        const a = links.get(e.target.id);
+        if (a){
+          a.setAttribute("aria-current", "true");
+          const nav = a.closest(".toc");
+          if (nav && window.matchMedia("(max-width:1079px)").matches){
+            nav.scrollLeft = a.offsetLeft - nav.clientWidth / 2 + a.offsetWidth / 2;
+          }
+        }
+      });
+    }, {rootMargin:"-35% 0px -60% 0px"});
+    document.querySelectorAll("main > section.room").forEach(s => io.observe(s));
+  }
+})();
+</script>
+<script type="application/json" id="purpose-data">{
+ "h_state": [
+  "Controlla che il sito risponda e quanti dati contiene.",
+  "Check that the site responds and how much data it holds."
+ ],
+ "h_tablets": [
+  "Trova tavolette per sito o per parola, poi aprine una.",
+  "Find tablets by site or word, then open one."
+ ],
+ "h_analyze": [
+  "Separa dati certi, calcoli e ipotesi su una tavoletta.",
+  "Separate certain data, calculations and hypotheses on one tablet."
+ ],
+ "h_kwic": [
+  "Vedi ogni occorrenza con il contesto, per capirne l'uso.",
+  "See every occurrence with context, to understand its use."
+ ],
+ "h_kober": [
+  "Trova parole simili: possono condividere parti grammaticali.",
+  "Find similar words: they may share grammatical parts."
+ ],
+ "h_linearb": [
+  "Confronta con la scrittura sorella già decifrata per verificare somiglianze e differenze.",
+  "Compare with the deciphered sister script to check similarities and differences."
+ ],
+ "h_gaps": [
+  "Usa i totali per capire se un numero mancante è ricostruibile.",
+  "Use totals to see whether a missing number can be reconstructed."
+ ],
+ "h_similarity": [
+  "Segni in contesti simili possono avere ruoli simili.",
+  "Signs in similar contexts may have similar roles."
+ ],
+ "h_network": [
+  "Mostra collegamenti tra nomi, luoghi e merci registrate.",
+  "Show connections between names, places and recorded goods."
+ ],
+ "h_entropy": [
+  "Cerca punti in cui una parola sembra spezzarsi in parti.",
+  "Look for points where a word seems to split into parts."
+ ],
+ "h_bivalence": [
+  "Distingue segni autonomi da segni dentro le parole.",
+  "Tell standalone signs from signs inside words."
+ ],
+ "h_multiface": [
+  "Legge insieme le facce, così i totali tornano meglio.",
+  "Read the faces together, so totals make more sense."
+ ],
+ "h_collocations": [
+  "Parole vicine spesso possono formare un'espressione abituale.",
+  "Words often together may form a habitual expression."
+ ],
+ "h_cooccurrences": [
+  "Segni nella stessa riga possono appartenere alla stessa voce.",
+  "Signs in one line may belong to the same entry."
+ ],
+ "h_ngrams": [
+  "Sequenze ripetute possono essere parti di parola ricorrenti.",
+  "Repeated sequences may be recurring word parts."
+ ],
+ "h_distribution": [
+  "La posizione aiuta a capire il ruolo di un segno.",
+  "Position helps understand a sign's role."
+ ],
+ "h_zipf": [
+  "Mostra quante parole compaiono una sola volta.",
+  "Show how many words appear only once."
+ ],
+ "h_anomalies": [
+  "Segnala conti da ricontrollare e testi identici.",
+  "Flag accounts to recheck and identical texts."
+ ],
+ "h_sign_type": [
+  "Dice se è sillaba, merce, quantità o parte mancante.",
+  "Say whether it is syllable, goods, quantity or missing part."
+ ],
+ "h_site_commodity": [
+  "Confronta merci e quantità registrate in ogni sito.",
+  "Compare goods and quantities recorded at each site."
+ ],
+ "h_formulas": [
+  "Espressioni ripetute possono essere formule amministrative o rituali.",
+  "Repeated expressions may be administrative or ritual formulas."
+ ],
+ "h_lacunae": [
+  "Misura quanto manca, tavoletta per tavoletta e sito per sito.",
+  "Measure how much is missing, by tablet and by site."
+ ],
+ "h_cross_source": [
+  "Controlla se le edizioni leggono la tavoletta allo stesso modo.",
+  "Check whether editions read the tablet the same way."
+ ],
+ "h_similar": [
+  "Trova parole quasi uguali a espressioni ripetute, anche incomplete.",
+  "Find words almost equal to repeated expressions, even incomplete ones."
+ ],
+ "h_context_hypotheses": [
+  "Dove un segno compare e con cosa, con numeri e atteso a caso. Non dice il significato.",
+  "Where a sign appears and with what, with numbers and chance expectation. It does not say the meaning."
+ ],
+ "h_academic_sources": [
+  "Studi verificati, con limiti dichiarati e collegamenti alle fonti.",
+  "Verified studies, with stated limits and source links."
+ ],
+ "h_historical_context": [
+  "Solo storia minoica, con date contestate dichiarate.",
+  "Minoan history only, with contested dates stated."
+ ],
+ "h_import": [
+  "Aggiungi dati da indirizzo web o testo, con provenienza.",
+  "Add data from a web address or text, with provenance."
+ ],
+ "h_export": [
+  "Scarica risultati e tavolette in formati riutilizzabili.",
+  "Download results and tablets in reusable formats."
+ ],
+ "t_status": [
+  "Controlla che il sito risponda e quanti dati contiene.",
+  "Check that the site responds and how much data it holds."
+ ],
+ "t_list": [
+  "Trova tavolette per sito o per parola, poi aprine una.",
+  "Find tablets by site or word, then open one."
+ ],
+ "t_detail": [
+  "Apri una tavoletta e guarda unità, segni e provenienza.",
+  "Open one tablet and see units, signs and provenance."
+ ]
+}</script>
+<script>
+/* Plain-language summaries + interactive example tablets. Display layer only:
+   existing ids/endpoints unchanged; new ids are summary-* and ex-* (documented). */
+(function(){
+const EXI18N={
+it:{ui_complete_data:"Dati completi per i ricercatori",ex_kicker:"Inizia da qui",ex_title:"Prova con una tavoletta di esempio",
+ex_intro:"Scegli una tavoletta di esempio e toccala: ogni segno si può esaminare, le merci e i totali si evidenziano, e puoi ruotarla e ingrandirla. L'originale non cambia mai.",
+ex_ht13:"Cosa guardare: il totale che non torna, dichiarato 261/2, somma 131, differenza -1/2.",
+ex_ht121:"Cosa guardare: merci e quantità, grano, olio e vino registrati riga per riga.",
+ex_ht122:"Cosa guardare: le facce della stessa tavoletta, insieme, e il totale generale po-to-ku-ro.",
+ex_ht62:"Cosa guardare: parti mancanti o danneggiate in quasi ogni riga, e cosa si può ancora capire.",
+ex_open:"Apri e tocca la tavoletta",ex_drag_help:"Per spostare un'unità usa la maniglia ⠿, oppure selezionala e usa Sposta a sinistra/destra o le frecce della tastiera. Trascina sull'argilla vuota per ruotare; pizzica con due dita per ingrandire.",
+ex_banner:"Prova tua: ordine modificato da te, non è la tavoletta originale. L'analisi è rifatta sul tuo ordine di prova.",ex_restore:"Ripristina l'originale",
+ex_goods:"Evidenzia le merci",ex_totals:"Evidenzia i totali",ex_gaps:"Evidenzia le parti mancanti",ex_show_all:"Mostra tutto",
+ex_move_left:"Sposta a sinistra",ex_move_right:"Sposta a destra",ex_rotate:"Ruota",ex_zoom_in:"Ingrandisci",ex_zoom_out:"Riduci",
+ex_front:"Vista frontale",ex_simple:"Vista semplice",ex_face_a:"Faccia A",ex_face_b:"Faccia B",ex_reset:"Ripristina",
+ex_leg_word:"Parola",ex_leg_goods:"Merce o persona (logogramma)",ex_leg_syll:"Sillaba (sillabogramma)",ex_leg_qty:"Quantità",ex_leg_gap:"Parte mancante (lacuna)",ex_leg_total:"Totale ku-ro / po-to-ku-ro",
+ex_none:"Nessuna tavoletta aperta: scegli un esempio qui sopra.",ex_detail_none:"Tocca un segno o un'unità sulla tavoletta: qui comparirà la spiegazione in linguaggio comune.",
+ex_kwic:"Dove altro compare?",ex_signtype:"Che tipo di segno è?",cta_examples:"Prova una tavoletta di esempio",nav_examples:"Esempi da toccare",
+smart_title:"Scrivi come ti viene: tavoletta, segno o parola",smart_intro:"Un unico campo: HT13, HT 13, HT013, *118, AB118, ku, VIN, ku-ro o un glifo. Se è ambiguo, le opzioni sono dichiarate, mai indovinate in silenzio. Le facce compagne si collegano da sole, con avviso.",
+label_smart_q:"Tavoletta, segno o parola:",label_mode:"Profilo di ricerca:",mode_default:"Valori abituali",mode_conservativo:"Conservativo: pochi candidati solidi",mode_esplorativo:"Esplorativo: più candidati da scartare a mano",btn_inspect:"Guarda",btn_dossier:"Dossier completo"},
+en:{ui_complete_data:"Complete data for researchers",ex_kicker:"Start here",ex_title:"Try an example tablet",
+ex_intro:"Choose an example tablet and touch it: every sign can be examined, goods and totals light up, and you can rotate and zoom it. The original never changes.",
+ex_ht13:"What to look at: the total that does not add up, declared 261/2, sum 131, difference -1/2.",
+ex_ht121:"What to look at: goods and quantities, grain, oil and wine recorded line by line.",
+ex_ht122:"What to look at: the faces of the same tablet, together, and the general total po-to-ku-ro.",
+ex_ht62:"What to look at: missing or damaged parts in almost every line, and what can still be understood.",
+ex_open:"Open and touch the tablet",ex_drag_help:"To move a unit use the ⠿ handle, or select it and use Move left/right or the keyboard arrows. Drag on empty clay to rotate; pinch with two fingers to zoom.",
+ex_banner:"Your test: order changed by you, this is not the original tablet. The analysis is redone on your test order.",ex_restore:"Restore the original",
+ex_goods:"Highlight goods",ex_totals:"Highlight totals",ex_gaps:"Highlight missing parts",ex_show_all:"Show everything",
+ex_move_left:"Move left",ex_move_right:"Move right",ex_rotate:"Rotate",ex_zoom_in:"Zoom in",ex_zoom_out:"Zoom out",
+ex_front:"Front view",ex_simple:"Simple view",ex_face_a:"Face A",ex_face_b:"Face B",ex_reset:"Reset",
+ex_leg_word:"Word",ex_leg_goods:"Goods or person (logogram)",ex_leg_syll:"Syllable (syllabogram)",ex_leg_qty:"Quantity",ex_leg_gap:"Missing part (gap)",ex_leg_total:"Total ku-ro / po-to-ku-ro",
+ex_none:"No tablet open: choose an example above.",ex_detail_none:"Touch a sign or unit on the tablet: the plain-language explanation will appear here.",
+ex_kwic:"Where else does it appear?",ex_signtype:"What type of sign is it?",cta_examples:"Try an example tablet",nav_examples:"Touch examples",
+smart_title:"Write it as it comes: tablet, sign or word",smart_intro:"One field: HT13, HT 13, HT013, *118, AB118, ku, VIN, ku-ro or a glyph. If it is ambiguous, the options are stated, never guessed silently. Companion faces link automatically, with a notice.",
+label_smart_q:"Tablet, sign or word:",label_mode:"Research profile:",mode_default:"Usual values",mode_conservativo:"Conservative: few solid candidates",mode_esplorativo:"Exploratory: more candidates to discard by hand",btn_inspect:"Look",btn_dossier:"Full dossier"}};
+try{const P=JSON.parse(document.getElementById("purpose-data").textContent);
+for(const k in P){EXI18N.it["purpose_"+k]=P[k][0];EXI18N.en["purpose_"+k]=P[k][1];}}catch(e){}
+Object.keys(EXI18N).forEach(l=>{for(const k in EXI18N[l]) I18N[l][k]=EXI18N[l][k];});
+if(typeof setLang==="function") setLang(LANG);
+const L=(it,en)=>LANG==="it"?it:en;
+const LABELS={totale:["Totale","Total"],campione_n:["Quante osservazioni","How many observations"],risultati:["Risultati","Results"],
+avvisi:["Avvertenze","Warnings"],avvertenze:["Avvertenze","Warnings"],algoritmo:["Strumento usato","Tool used"],
+parametri:["Scelte usate","Settings used"],evidenza:["Misura esatta e limiti","Exact measure and limits"],
+diagnostica_standard:["Copertura dei dati","Data coverage"],tavoletta:["Tavoletta","Tablet"],unita:["Unità sulla tavoletta","Units on the tablet"],
+dati_epigrafici_certi:["Dati certi, ciò che è scritto","Certain data, what is written"],
+calcoli_deterministici:["Calcoli, verifiche sui numeri","Calculations, checks on the numbers"],
+ipotesi_analitiche_modello:["Ipotesi, separate dai dati","Hypotheses, kept separate from data"],
+occorrenze:["Occorrenze trovate","Occurrences found"],query:["Hai cercato","You searched for"],nota:["Nota","Note"],
+predizione_ml:["Risposta del modello, non verità","Model answer, not truth"],detail:["Dettaglio","Detail"],
+betweenness:["Quanto è centrale nei collegamenti","How central it is in the connections"],
+unverified_fraction:["Frazione non ancora verificata","Fraction not yet verified"],
+entropia_normalizzata:["Incertezza normalizzata","Normalised uncertainty"],f1_in_sample:["Precisione sugli stessi dati","Accuracy on the same data"],
+db_path:["Percorso interno dei dati","Internal data path"],provenance:["Da dove viene il dato","Where the data comes from"],
+site:["Sito","Site"],id:["Codice","Code"],display_id:["Codice mostrato","Displayed code"]};
+const LAST={};
+function el(tag,text,cls){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e;}
+function fmt(v){if(v===null)return L("non noto","not known");if(Array.isArray(v))return v.length+" "+L("voci","entries");
+ if(typeof v==="object")return Object.keys(v).length+" "+L("campi","fields");return String(v);}
+function collectWarnings(data,out){if(!data||typeof data!=="object")return;
+ for(const k of Object.keys(data)){const v=data[k];
+  if((k==="avvisi"||k==="avvertenze"||k==="warnings")&&Array.isArray(v))v.forEach(x=>out.push(String(x)));
+  else if(v&&typeof v==="object"&&out.length<12)collectWarnings(v,out);}}
+function renderSummary(outId){const box=document.getElementById("summary-"+outId);const rec=LAST[outId];if(!box||!rec)return;
+ box.replaceChildren();box.appendChild(el("h4",L("In breve, in linguaggio comune","In short, in plain language")));
+ if(rec.status>=400){box.appendChild(el("p",L("Qualcosa non ha funzionato: controlla il codice o i valori inseriti, poi riprova. Dettaglio tecnico qui sotto.","Something did not work: check the code or values entered, then try again. Technical detail below."),"warn"));}
+ const warns=[];collectWarnings(rec.data,warns);
+ [...new Set(warns)].slice(0,8).forEach(w=>box.appendChild(el("p","⚠ "+w,"warn")));
+ if(rec.data&&Array.isArray(rec.data.risultati)&&rec.data.risultati.some(r=>r&&r.frase)){
+  const ul=el("ul");rec.data.risultati.filter(r=>r&&r.frase).forEach(r=>ul.appendChild(el("li",r.frase)));
+  box.appendChild(ul);
+ }
+ if(rec.data&&typeof rec.data==="object"&&!Array.isArray(rec.data)){
+  const dl=el("dl");Object.keys(rec.data).forEach(k=>{if(k==="avvisi"||k==="avvertenze")return;
+   const dt=el("dt",(LABELS[k]?LABELS[k][LANG==="it"?0:1]:k));dt.appendChild(el("span",k,"tech"));
+   dl.appendChild(dt);dl.appendChild(el("dd",fmt(rec.data[k])));});
+  box.appendChild(dl);
+ }else if(rec.data!=null){box.appendChild(el("p",fmt(rec.data)));}
+ box.appendChild(el("p",L("Numeri esattamente come restituiti, senza arrotondamenti. Tutti i campi sono nei dati completi qui sotto.","Numbers exactly as returned, without rounding. Every field is in the complete data below.")));
+ const p=el("p",L("Stato tecnico: HTTP ","Technical status: HTTP ")+rec.status);p.className="tech";box.appendChild(p);}
+const baseCall=call;
+call=async function(url,opts,outId){const out=document.getElementById(outId);
+ const box=document.getElementById("summary-"+outId);if(box)box.replaceChildren(el("p",L("Caricamento…","Loading…")));
+ try{const r=await fetch(url,opts);const txt=await r.text();let data=null,pretty=txt;
+  try{data=JSON.parse(txt);pretty=JSON.stringify(data,null,2);}catch(e){}
+  out.textContent="HTTP "+r.status+"\n"+pretty;LAST[outId]={status:r.status,data};renderSummary(outId);
+ }catch(e){out.textContent=(LANG==="it"?"Errore di rete: ":"Network error: ")+e;
+  LAST[outId]={status:0,data:{detail:String(e)}};renderSummary(outId);}};
+
+/* ---- Interactive example tablets ---- */
+const EX={id:null,tablet:null,units:[],order:[],analysis:null,selected:-1,sign:0,modified:false,rotX:0,rotY:0,zoom:1,simple:false,highlight:null};
+const $=id=>document.getElementById(id);
+const TYPE={parola:["Parola","Word"],logogramma:["Merce o persona (logogramma)","Goods or person (logogram)"],
+segno_isolato:["Segno da solo, sillaba o merce","Standalone sign, syllable or goods"],quantita:["Quantità","Quantity"],
+lacuna:["Parte mancante o danneggiata (lacuna)","Missing or damaged part (gap)"],divisore:["Separatore tra voci","Separator between entries"]};
+function isTotal(u){return u.translit==="ku-ro"||u.translit==="po-to-ku-ro";}
+function unitKind(u){if(isTotal(u))return"total";if(u.utype==="logogramma")return"goods";if(u.utype==="lacuna")return"gaps";return u.utype;}
+function applyTransform(){$("ex-tablet").style.transform=EX.simple?"none":
+ `rotateX(${EX.rotX}deg) rotateY(${EX.rotY}deg) scale(${EX.zoom})`;}
+function renderTablet(){const host=$("ex-tablet");host.replaceChildren();
+ if(!EX.units.length){host.appendChild(el("p",L("Scegli un esempio qui sopra.","Choose an example above.")));return;}
+ const lines={};EX.order.forEach((ui,pos)=>{const u=EX.units[ui];(lines[u.line]=lines[u.line]||[]).push([ui,pos]);});
+ Object.keys(lines).sort((a,b)=>a-b).forEach(ln=>{const row=el("div",null,"ex-line");
+  row.appendChild(el("span",L("Riga ","Line ")+ln,"ex-translit"));
+  lines[ln].forEach(([ui,pos])=>{const u=EX.units[ui];const wrap=el("div",null,"ex-unit");
+   wrap.dataset.pos=pos;wrap.tabIndex=0;wrap.setAttribute("role","group");
+   const type=(TYPE[u.utype]||[u.utype,u.utype])[LANG==="it"?0:1];
+   wrap.setAttribute("aria-label",type+": "+(u.translit||L("lettura non nota","reading not known")));
+   if(pos===EX.selected)wrap.classList.add("selected");
+   if(EX.highlight){const k=unitKind(u);wrap.classList.toggle("highlight",k===EX.highlight);
+    wrap.classList.toggle("dim",k!==EX.highlight);}
+   const signs=el("div",null,"ex-signs");const glyphs=[...(u.glyphs||"")];
+   (glyphs.length?glyphs:["?"]).forEach((g,si)=>{const b=el("button",g,"ex-sign");b.type="button";
+    b.setAttribute("aria-label",L("Segno ","Sign ")+(si+1)+", "+(u.translit||"")+ ", "+type);
+    b.onclick=ev=>{ev.stopPropagation();selectUnit(pos,si);};signs.appendChild(b);});
+   wrap.appendChild(signs);wrap.appendChild(el("span",u.translit||L("lettura non nota","reading not known"),"ex-translit"));
+   const handle=el("button","⠿","ex-handle");handle.type="button";
+   handle.setAttribute("aria-label",L("Trascina per spostare questa unità","Drag to move this unit"));
+   handle.addEventListener("pointerdown",ev=>startDrag(ev,pos));
+   wrap.appendChild(handle);
+   wrap.onclick=()=>selectUnit(pos,0);
+   wrap.onkeydown=ev=>{if(ev.key==="ArrowLeft"){ev.preventDefault();moveSelected(-1,pos);}
+    if(ev.key==="ArrowRight"){ev.preventDefault();moveSelected(1,pos);}
+    if(ev.key==="Enter"||ev.key===" "){ev.preventDefault();selectUnit(pos,0);}};
+   row.appendChild(wrap);});
+  host.appendChild(row);});
+ applyTransform();}
+const EXGOODS={VIN:["il vino","wine"],GRA:["il grano","grain"],OLE:["l'olio","oil"],
+ OLIV:["le olive","olives"],VIR:["una persona","a person"]};
+function exGoods(u){const g=EXGOODS[u.translit];return g?g[LANG==="it"?0:1]:null;}
+function exUnits(){return EX.order.map(i=>EX.units[i]);}
+function exQty(u){const m=String(u.translit||"").match(/^(-?\d+)(?:\/(\d+))?/);
+ if(!m)return null;return[Number(m[1]),Number(m[2]||1)];}
+function exQtyText(u){const q=exQty(u);if(!q)return u.translit||L("non nota","not known");
+ const whole=Math.trunc(q[0]/q[1]),rem=Math.abs(q[0]%q[1]);
+ if(!rem)return String(whole);
+ if(!whole)return q[0]+"/"+q[1]+(q[1]===2?L(" (mezzo)"," (a half)"):"");
+ return whole+L(" e "," and ")+rem+"/"+q[1]+(q[1]===2?L(" (mezzo)"," (a half)"):"")+
+  " ("+q[0]+"/"+q[1]+")";}
+function exNearby(units,pos){for(let i=pos+1;i<Math.min(units.length,pos+4);i++){
+ const u=units[i];if(u.utype==="quantita"||u.utype==="lacuna")return u;
+ if(u.utype==="parola"||u.utype==="divisore"||isTotal(u))return null;}return null;}
+function exTotals(units){const out=[];let start=0;
+ units.forEach((u,pos)=>{if(!isTotal(u))return;let declared=null,dp=-1;
+  for(let i=pos+1;i<Math.min(units.length,pos+5);i++){
+   if(units[i].utype==="quantita"){declared=units[i];dp=i;break;}
+   if(units[i].utype==="parola"&&!isTotal(units[i]))break;}
+  const entries=[];let sum=0,gaps=0;
+  for(let i=start;i<pos;i++){if(units[i].utype==="lacuna")gaps++;
+   if(units[i].utype==="quantita"){const q=exQty(units[i]);if(q){entries.push(units[i]);sum+=q[0]/q[1];}}}
+  const dq=declared?exQty(declared):null;
+  out.push({unit:u,declared,entries,sum,delta:dq?dq[0]/dq[1]-sum:null,gaps});
+  start=dp>=0?dp+1:pos+1;});return out;}
+function exTotalText(x){const head=L("Totale ","Total ")+x.unit.translit+
+ L(" alla riga "," on line ")+x.unit.line+": ";
+ if(!x.declared)return head+L("accanto non si legge una quantità dichiarata, quindi il conto non si può chiudere.",
+  "no declared quantity can be read beside it, so the account cannot be closed.");
+ let s=head+L("il totale scritto è ","the written total is ")+exQtyText(x.declared)+
+  L(". Le quantità visibili prima sono ",". The visible quantities before it are ")+
+  (x.entries.map(exQtyText).join(" + ")||"0")+" = "+
+  (Number.isInteger(x.sum)?x.sum:x.sum.toFixed(3).replace(/0+$/,"").replace(/\.$/,""))+". ";
+ if(Math.abs(x.delta)<1e-9)s+=L("Il conto torna esattamente.","The account adds up exactly.");
+ else if(x.delta>0&&x.gaps)s+=L("Manca qualcosa per arrivare al totale: potrebbe stare in una parte mancante, ma è un'ipotesi da verificare, non una certezza.",
+  "Something is missing to reach the total: it could be in a missing part, but that is a hypothesis to check, not a certainty.");
+ else s+=L("Il conto non torna con i numeri visibili e non sappiamo perché: errore di chi scriveva, parte danneggiata o altra ragione restano possibilità aperte.",
+  "The account does not add up from the visible numbers and we do not know why: a writer's error, a damaged part or another reason remain open possibilities.");
+ return s;}
+function renderLocalAnalysis(){const d=$("ex-detail");if(!d)return;
+ let box=d.querySelector(".ex-local-analysis");
+ if(!box){box=el("div",null,"ex-local-analysis");box.setAttribute("aria-live","polite");
+  const controls=d.querySelector(".ex-controls");
+  if(controls)d.insertBefore(box,controls);else d.appendChild(box);}
+ box.replaceChildren();if(!EX.units.length)return;
+ const units=exUnits(),lines=[...new Set(units.map(u=>u.line))];
+ const words=units.filter(u=>u.utype==="parola"),goods=units.filter(u=>u.utype==="logogramma");
+ const qtys=units.filter(u=>u.utype==="quantita"),gaps=units.filter(u=>u.utype==="lacuna");
+ box.appendChild(el("h4",L("Cosa dice questa tavoletta, in parole semplici",
+  "What this tablet says, in plain words")));
+ box.appendChild(el("p",L("Analisi fatta ora, qui nella pagina, dai segni che vedi. ",
+  "Analysis made now, here in the page, from the signs you see. ")+
+  (EX.tablet?(EX.tablet.display_id||EX.id):EX.id)+L(" è una tavoletta di "," is a tablet of ")+
+  lines.length+L(" righe: "," lines: ")+words.length+L(" parole, "," words, ")+
+  goods.length+L(" segni di merce o persona, "," goods or person signs, ")+
+  qtys.length+L(" quantità, "," quantities, ")+gaps.length+
+  L(" parti mancanti."," missing parts.")));
+ if(EX.modified)box.appendChild(el("p",L("Stai guardando il tuo ordine di prova: questa analisi è rifatta su quell'ordine, l'originale non è cambiato.",
+  "You are looking at your test order: this analysis is redone on that order, the original has not changed."),"warn"));
+ const list=el("ul");
+ if(words.length)list.appendChild(el("li",L("Parole che si leggono: ","Words that can be read: ")+
+  words.map(u=>u.translit+" ("+L("riga ","line ")+u.line+")").join(", ")+
+  L(". Leggere i suoni non vuol dire sapere che cosa significano.",". Reading the sounds does not mean knowing what they mean.")));
+ if(goods.length)list.appendChild(el("li",L("Merci e persone: ","Goods and people: ")+
+  goods.map(u=>{const near=exNearby(units,units.indexOf(u));
+   return (exGoods(u)||u.translit)+" ("+L("riga ","line ")+u.line+
+    (near&&near.utype==="quantita"?L(", quantità ",", quantity ")+exQtyText(near):
+     near?L(", quantità in una parte mancante",", quantity in a missing part"):
+     L(", nessuna quantità subito dopo",", no quantity right after it"))+")";}).join("; ")+"."));
+ if(qtys.length)list.appendChild(el("li",L("Quantità in ordine: ","Quantities in order: ")+
+  qtys.map(u=>exQtyText(u)+" ("+L("riga ","line ")+u.line+")").join(", ")+"."));
+ list.appendChild(el("li",gaps.length?L("Parti mancanti: ","Missing parts: ")+gaps.length+
+  L(", alle righe ",", on lines ")+[...new Set(gaps.map(u=>u.line))].join(", ")+
+  L(". Parole e somme possono essere incomplete.",". Words and sums may be incomplete.")
+  :L("Nessuna parte mancante segnata nei dati.","No missing part is marked in the data.")));
+ const totals=exTotals(units);
+ if(totals.length)totals.forEach(x=>list.appendChild(el("li",exTotalText(x))));
+ box.appendChild(list);}
+function detailText(u,si){const units=exUnits(),pos=units.indexOf(u);
+ const parts=(u.translit||"").split("-"),reading=parts[si||0]||u.translit;
+ let s="";
+ if(isTotal(u)){s=L("Questa è la parola del totale, ","This is the total word, ")+u.translit+
+   L(", alla riga ",", on line ")+u.line+L(". Tipo di segno: sillabogramma, cioè segno di suono. ",
+   ". Sign type: syllabogram, that is, a sound sign. ");
+  const x=exTotals(units).find(y=>y.unit===u);if(x)s+=exTotalText(x);}
+ else if(u.utype==="parola"||u.utype==="segno_isolato"||u.utype==="segno_singolo"){
+  s=(reading&&reading.charAt(0)==="*"?L("Questo è un suono che non conosciamo ancora: viene scritto ",
+    "This is a sound we do not know yet: it is written ")+reading+"."
+   :L("Questo è un suono: si legge «","This is a sound: it reads “")+(reading||L("non nota","not known"))+"»." )+
+   (u.utype==="parola"?L(" Fa parte della parola "," It is part of the word ")+u.translit:"")+
+   L(" alla riga "," on line ")+u.line+
+   L(". Tipo di segno: sillabogramma, cioè un segno per un suono. Leggere i suoni non è ancora tradurre la parola.",
+     ". Sign type: syllabogram, that is, a sign for a sound. Reading the sounds is not yet translating the word.");}
+ else if(u.utype==="logogramma"){const near=exNearby(units,pos);
+  s=L("Questo segno indica ","This sign stands for ")+(exGoods(u)||
+   L("una merce o una persona","goods or a person"))+L(", alla riga ",", on line ")+u.line+". "+
+   (near&&near.utype==="quantita"?L("La quantità accanto è ","The quantity beside it is ")+exQtyText(near)+".":
+    near?L("La quantità accanto sta in una parte mancante.","The quantity beside it is in a missing part."):
+    L("Accanto non c'è una quantità scritta subito dopo.","There is no quantity written right after it."))+
+   L(" Tipo di segno: logogramma, cioè un segno per una cosa, non per un suono.",
+     " Sign type: logogram, that is, a sign for a thing, not for a sound.");}
+ else if(u.utype==="quantita"){s=L("Questa è una quantità: ","This is a quantity: ")+exQtyText(u)+
+   L(", alla riga ",", on line ")+u.line+L(". Tipo di segno: numero o parte di quantità.",
+   ". Sign type: number or part of a quantity.");}
+ else if(u.utype==="lacuna"){s=L("Qui manca un pezzo della tavoletta, alla riga ",
+   "A piece of the tablet is missing here, on line ")+u.line+
+   L(". Non sappiamo che segni ci fossero: parole e somme vicine possono essere incomplete. Tipo: parte mancante o danneggiata.",
+     ". We do not know what signs were there: nearby words and sums may be incomplete. Type: missing or damaged part.");}
+ else if(u.utype==="divisore"){s=L("Questo è un separatore, alla riga ","This is a separator, on line ")+
+   u.line+L(": divide una voce dall'altra. Tipo di segno: separatore.",
+   ": it divides one entry from the next. Sign type: separator.");}
+ else{s=(TYPE[u.utype]||[u.utype,u.utype])[LANG==="it"?0:1]+". "+
+   L("Lettura: ","Reading: ")+(u.translit||L("non nota","not known"))+
+   L(". Riga ",". Line ")+u.line+".";}
+ s+=" "+L("Da dove viene il dato: ","Where the data comes from: ")+
+  ((EX.tablet&&EX.tablet.source)||L("non indicato","not stated"))+".";
+ if(EX.modified)s+=" "+L("Ordine di prova tuo: l'analisi è rifatta su questo ordine, l'originale non è cambiato.",
+  "Your test order: the analysis is redone on this order, the original has not changed.");
+ return s;}
+function selectUnit(pos,si){EX.selected=pos;EX.sign=si||0;const u=EX.units[EX.order[pos]];if(!u)return;
+ if(isTotal(u))EX.highlight="total";else if(u.utype==="logogramma")EX.highlight="goods";
+ else if(u.utype==="lacuna")EX.highlight="gaps";
+ const d=$("ex-detail");const old=d.querySelector("p");if(old)old.textContent=detailText(u,si);
+ renderTablet();renderLocalAnalysis();
+ if(u.utype==="lacuna")call("/api/advanced/gaps",{method:"POST",headers:{"Content-Type":"application/json"},
+  body:JSON.stringify({tablet_id:EX.id,use_unverified_fractions:true})},"ex-result");}
+async function loadExample(id){EX.id=id;EX.selected=-1;EX.modified=false;EX.highlight=null;
+ $("ex-banner").classList.remove("on");$("ex-tablet-title").textContent=L("Caricamento ","Loading ")+id+"…";
+ try{const r=await fetch("/api/tablets/"+encodeURIComponent(id));const data=await r.json();
+  if(!r.ok)throw new Error("HTTP "+r.status+" "+JSON.stringify(data));
+  EX.tablet=data.tavoletta;EX.units=data.unita||[];EX.order=EX.units.map((_,i)=>i);
+  $("ex-tablet-title").textContent=(EX.tablet.display_id||id)+" · "+(EX.tablet.site||"")+" — "+
+   L("tocca un segno o un'unità","touch a sign or unit");
+  renderTablet();renderLocalAnalysis();
+  const a=await fetch("/api/analyze",{method:"POST",headers:{"Content-Type":"application/json"},
+   body:JSON.stringify({tablet_id:id,mode:"tablet",legacy_aliases:false})});
+  EX.analysis=await a.json().catch(()=>null);
+  LAST["ex-result"]={status:a.status,data:EX.analysis};
+  $("ex-result").textContent="HTTP "+a.status+"\n"+JSON.stringify(EX.analysis,null,2);renderSummary("ex-result");
+ }catch(e){$("ex-tablet-title").textContent=L("Non è stato possibile aprire la tavoletta. ","The tablet could not be opened. ")+e;
+  EX.units=[];EX.order=[];renderTablet();}}
+document.querySelectorAll("[data-tablet]").forEach(b=>b.onclick=()=>loadExample(b.dataset.tablet));
+function setModified(){EX.modified=true;$("ex-banner").classList.add("on");}
+function moveSelected(dir,pos){const p=(pos==null?EX.selected:pos);if(p<0)return;const q=p+dir;
+ if(q<0||q>=EX.order.length)return;[EX.order[p],EX.order[q]]=[EX.order[q],EX.order[p]];
+ EX.selected=q;setModified();renderTablet();renderLocalAnalysis();const u=EX.units[EX.order[q]];
+ const d=$("ex-detail").querySelector("p");if(d&&u)d.textContent=detailText(u,EX.sign);}
+$("ex-move-left").onclick=()=>moveSelected(-1);$("ex-move-right").onclick=()=>moveSelected(1);
+function restore(){EX.order=EX.units.map((_,i)=>i);EX.modified=false;EX.highlight=null;EX.selected=-1;
+ $("ex-banner").classList.remove("on");renderTablet();renderLocalAnalysis();}
+$("ex-restore").onclick=restore;$("ex-reset").onclick=()=>{restore();EX.rotX=0;EX.rotY=0;EX.zoom=1;applyTransform();};
+function toggle(id,kind){$(id).onclick=()=>{EX.highlight=EX.highlight===kind?null:kind;
+ ["ex-toggle-goods","ex-toggle-totals","ex-toggle-gaps"].forEach(x=>$(x).setAttribute("aria-pressed","false"));
+ $(id).setAttribute("aria-pressed",String(EX.highlight===kind));renderTablet();};}
+toggle("ex-toggle-goods","goods");toggle("ex-toggle-totals","total");toggle("ex-toggle-gaps","gaps");
+$("ex-show-all").onclick=()=>{EX.highlight=null;renderTablet();};
+$("ex-rotate").onclick=()=>{EX.rotY=Math.max(-28,Math.min(28,EX.rotY+10));applyTransform();};
+$("ex-zoom-in").onclick=()=>{EX.zoom=Math.min(1.8,EX.zoom+0.15);applyTransform();};
+$("ex-zoom-out").onclick=()=>{EX.zoom=Math.max(0.6,EX.zoom-0.15);applyTransform();};
+$("ex-front").onclick=()=>{EX.rotX=0;EX.rotY=0;EX.zoom=1;applyTransform();};
+$("ex-simple").onclick=()=>{EX.simple=!EX.simple;$("ex-simple").setAttribute("aria-pressed",String(EX.simple));
+ $("ex-tablet-wrap").classList.toggle("ex-simple",EX.simple);applyTransform();};
+if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches){EX.simple=true;
+ $("ex-simple").setAttribute("aria-pressed","true");$("ex-tablet-wrap").classList.add("ex-simple");}
+function face(letter){if(!EX.id)return;const base=EX.id.replace(/[AB]$/,"");
+ if(base===EX.id){const d=$("ex-detail").querySelector("p");
+  if(d)d.textContent=L("Questa tavoletta non ha facce A/B nei dati: nessuna faccia inventata.","This tablet has no A/B faces in the data: no invented face.");return;}
+ loadExample(base+letter);}
+$("ex-face-a").onclick=()=>face("A");$("ex-face-b").onclick=()=>face("B");
+$("ex-kwic-btn").onclick=()=>{const u=EX.units[EX.order[EX.selected]];if(!u)return;
+ const q=(u.translit||"").split("-")[EX.sign]||u.translit||"";
+ call("/api/kwic?"+qs({sign:q,width:4,include_synthetic:false}),{},"ex-result");};
+$("ex-signtype-btn").onclick=()=>{const u=EX.units[EX.order[EX.selected]];if(!u)return;
+ call("/api/advanced/sign-type?"+qs({tablet_id:EX.id,unit_seq:u.seq,sign_index:EX.sign}),{},"ex-result");};
+function startDrag(ev,pos){ev.preventDefault();EX.selected=pos;const move=e=>{
+  const t=document.elementFromPoint(e.clientX,e.clientY);const w=t&&t.closest?t.closest(".ex-unit"):null;
+  if(!w)return;const q=Number(w.dataset.pos);if(q===EX.selected||Number.isNaN(q))return;
+  const item=EX.order.splice(EX.selected,1)[0];EX.order.splice(q,0,item);EX.selected=q;setModified();renderTablet();renderLocalAnalysis();};
+ const up=()=>{removeEventListener("pointermove",move);removeEventListener("pointerup",up);};
+ addEventListener("pointermove",move);addEventListener("pointerup",up);}
+/* rotate by dragging empty clay + pinch zoom */
+(function(){const wrap=$("ex-tablet-wrap");let drag=null;const pts=new Map();let pinch=0;
+ wrap.addEventListener("pointerdown",e=>{pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(e.target.closest(".ex-unit")||e.target.closest("button"))return;
+  drag=[e.clientX,e.clientY,EX.rotX,EX.rotY];});
+ wrap.addEventListener("pointermove",e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,[e.clientX,e.clientY]);
+  if(pts.size===2){const a=[...pts.values()];const d=Math.hypot(a[0][0]-a[1][0],a[0][1]-a[1][1]);
+   if(pinch)EX.zoom=Math.max(0.6,Math.min(1.8,EX.zoom*d/pinch));pinch=d;applyTransform();return;}
+  if(!drag)return;EX.rotY=Math.max(-28,Math.min(28,drag[3]+(e.clientX-drag[0])/8));
+  EX.rotX=Math.max(-18,Math.min(18,drag[2]-(e.clientY-drag[1])/10));applyTransform();});
+ const end=e=>{pts.delete(e.pointerId);if(pts.size<2)pinch=0;drag=null;};
+ wrap.addEventListener("pointerup",end);wrap.addEventListener("pointercancel",end);})();
+const prevSetLang=setLang;
+setLang=function(lang){prevSetLang(lang);Object.keys(LAST).forEach(renderSummary);
+ if(EX.units.length){renderTablet();renderLocalAnalysis();const u=EX.units[EX.order[EX.selected]];
+  const d=$("ex-detail").querySelector("p");if(d&&u)d.textContent=detailText(u,EX.sign);}};
+setLang(LANG);renderTablet();renderLocalAnalysis();
+})();
+</script>
+
+</body>
+</html>

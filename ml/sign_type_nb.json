@@ -1,0 +1,7647 @@
+{
+ "meta": {
+  "modello": "Naive Bayes multinomiale v4, livello A (tipo di segno), SOLO righe ambigue (sillabogramma/logogramma, 2 classi), feature feat_dist = SEQ+ADMIN+CTX + distribuzionali (co-occorrenze alg. 8, n-grammi in parola alg. 9, sito/posizione alg. 10). Filtro deterministico PRIMA del modello: lacuna (0 segni) e quantita' (frazione/numero dalla categoria del segno) non passano dal ML.",
+  "fonte": "ml/SIGN_TYPE_V4_REPORT.md; ml/sign_type_v4_results.json; ml/sign_type_v4_alpha_results.json; ml/sign_type_v4_calibration.json",
+  "script_export": "ml/export_sign_type_nb.py",
+  "alpha": 0.1,
+  "alpha_scelta": "0,1: argmax dell'accuratezza BILANCIATA media su val (5 seed aggregati): 86,73% (0,5: 86,59%; 1,0: 86,36%; 2,0: 82,21%; 5,0: 66,56%). Il criterio accuratezza avrebbe scelto 5,0 (95,70% su val) ma fa crollare il richiamo logogramma test a 36,1%: respinto.",
+  "temperatura": 4.7,
+  "temperatura_scelta": "4,7: mediana dei T scelti su val (NLL, griglia 0,20-8,00) sui 5 seed: 4,8 / 4,1 / 4,7 / 4,3 / 4,9. Preserva l'argmax.",
+  "n_righe_allenamento": 6226,
+  "n_righe_ambigue_totali": 6226,
+  "n_righe_deterministiche_escluse": 4235,
+  "corpus": "corpus reale soltanto (1.712 tavolette, provenienza corpus_lineara_xyz, 3 fixture escluse)",
+  "classi": [
+   "logogramma",
+   "sillabogramma"
+  ],
+  "classi_modello": [
+   "logogramma",
+   "sillabogramma"
+  ],
+  "accuratezza_held_out": {
+   "globale_filtro_piu_ML": {
+    "media_5_seed": 0.95,
+    "ds_5_seed": 0.0052
+   },
+   "solo_ambigue": {
+    "media_5_seed": 0.9153,
+    "ds_5_seed": 0.0093
+   },
+   "solo_ambigue_bilanciata": {
+    "media_5_seed": 0.876,
+    "ds_5_seed": 0.0337
+   },
+   "media_5_seed": 0.95,
+   "ds_5_seed": 0.0052,
+   "nota": "Stime held-out (split per tavoletta sito x contesto, 5 seed, alpha 0,1). La GLOBALE (95,00%) include il filtro deterministico: 4.235/10.461 righe (40,5%) valgono 100% per costruzione e NON sono merito del modello. NON citare la globale come accuratezza del modello e MAI citare la solo-ambigue (91,53%) come se fosse la globale. Il confronto onesto con v3 e' sulle ambigue e per classe."
+  },
+  "accuratezza_per_etichetta_held_out": {
+   "sillabogramma": {
+    "v4_solo_ambigue": 0.9184,
+    "v3_5_classi": 0.8154
+   },
+   "logogramma_richiamo": {
+    "v4_solo_ambigue": 0.8336,
+    "v3_5_classi": 0.5671
+   },
+   "lacuna": "deterministica, 100% per costruzione (non predetta dal ML)",
+   "frazione": "deterministica, 100% per costruzione (non predetta dal ML)",
+   "numero": "deterministica, 100% per costruzione (non predetta dal ML)"
+  },
+  "calibrazione_held_out_alpha_0.1": {
+   "temperatura": 4.7,
+   "ece_prima": 0.0766,
+   "ece_dopo_temperatura": 0.0416,
+   "brier_prima": 0.1603,
+   "brier_dopo_temperatura": 0.1269,
+   "nota": "ECE/Brier medi su 5 seed, solo righe ambigue. La temperatura migliora ma non risolve: ECE 0,0416 resta miscalibrazione residua, le probabilita' vanno lette come indicative. Platt (ECE 0,0235, Brier 0,0672) NON integrato: il suo argmax taglierebbe il richiamo logogramma a ~51%."
+  },
+  "verifica_alpha": {
+   "alpha_finale": 0.1,
+   "seed_42_test_ambigue_alpha_0.1": 0.9213,
+   "seed_42_test_globale_alpha_0.1": 0.9536
+  },
+  "avvertenze": [
+   "Il numero globale 95,00% include il filtro deterministico (40,5% delle righe a 100% per costruzione): non e' l'accuratezza del modello. L'accuratezza del modello e' la solo-ambigue, 91,53% +- 0,93, bilanciata 87,60% +- 3,37.",
+   "Il richiamo logogramma sale a 83,4% (da 56,7% v3) ma resta la classe difficile: n di test piccolo (162 logogrammi su 5 seed, ds 6,4 punti) e ~1 sillabogramma su 12 e' predetto logogramma.",
+   "La glossa dei logogrammi (livello B) resta NON VALUTABILE + NO-GO e non e' integrata.",
+   "Le predizioni sono etichettate come predizione ML, mai come verita'.",
+   "Il tipo e la glossa di un segno noto restano dati dalla mappa deterministica segno -> tipo/glossa (signs_db.json), 100% per costruzione; il modello serve solo quando l'identita' del segno e' mascherata/ignota.",
+   "Probabilita' calibrate con temperatura 4,7: ECE residuo 0,0416, da leggere come indicative, non come confidenze esatte."
+  ]
+ },
+ "alpha": 0.1,
+ "temperature": 4.7,
+ "classes": [
+  "logogramma",
+  "sillabogramma"
+ ],
+ "prior": {
+  "logogramma": 0.03565692258271764,
+  "sillabogramma": 0.9643430774172823
+ },
+ "nclass": {
+  "sillabogramma": 6004,
+  "logogramma": 222
+ },
+ "feat_vals": {
+  "prev_utype": [
+   "divisore",
+   "lacuna",
+   "logogramma",
+   "non_classificato",
+   "parola",
+   "quantita",
+   "segno_isolato",
+   "segno_singolo",
+   "sigla_acrofonica",
+   "tablet_start"
+  ],
+  "next_utype": [
+   "divisore",
+   "lacuna",
+   "logogramma",
+   "non_classificato",
+   "parola",
+   "quantita",
+   "segno_isolato",
+   "segno_singolo",
+   "sigla_acrofonica",
+   "tablet_end"
+  ],
+  "prev_content": [
+   "inizio",
+   "lacuna",
+   "logogramma",
+   "non_classificato",
+   "parola",
+   "quantita",
+   "segno_isolato",
+   "segno_singolo",
+   "sigla_acrofonica"
+  ],
+  "next_content": [
+   "fine",
+   "lacuna",
+   "logogramma",
+   "non_classificato",
+   "parola",
+   "quantita",
+   "segno_isolato",
+   "segno_singolo",
+   "sigla_acrofonica"
+  ],
+  "line_b": [
+   "n<=1",
+   "n<=2",
+   "n<=3",
+   "n<=4",
+   "n>4"
+  ],
+  "in_header": [
+   "0",
+   "1"
+  ],
+  "unit_len_b": [
+   "n<=1",
+   "n<=2",
+   "n<=3",
+   "n<=5",
+   "n>5"
+  ],
+  "pos_in_unit_b": [
+   "n<=0",
+   "n<=1",
+   "n<=2",
+   "n>2"
+  ],
+  "is_first": [
+   "False",
+   "True"
+  ],
+  "is_last": [
+   "False",
+   "True"
+  ],
+  "site": [
+   "AN",
+   "AP",
+   "AR",
+   "ARG",
+   "ARKH",
+   "ARM",
+   "CR",
+   "DRA",
+   "FO",
+   "GO",
+   "HS",
+   "HT",
+   "HTW",
+   "IN",
+   "IO",
+   "KA",
+   "KAM",
+   "KAN",
+   "KE",
+   "KH",
+   "KKH",
+   "KN",
+   "KO",
+   "KY",
+   "LA",
+   "LACH",
+   "MA",
+   "MARG",
+   "MI",
+   "MIL",
+   "MO",
+   "MY",
+   "NE",
+   "PA",
+   "PE",
+   "PH",
+   "PK",
+   "PL",
+   "PO",
+   "POR",
+   "PR",
+   "PS",
+   "PSI",
+   "PYR",
+   "SAM",
+   "SE",
+   "SI",
+   "SK",
+   "SKO",
+   "SY",
+   "TEL",
+   "TH",
+   "THE",
+   "TI",
+   "TL",
+   "TRA",
+   "TRO",
+   "TRY",
+   "TY",
+   "VRY",
+   "ZA",
+   "ZO"
+  ],
+  "qty_next_b": [
+   "qty_1_5",
+   "qty_21_100",
+   "qty_6_20",
+   "qty_frac_only",
+   "qty_gt100",
+   "qty_next_none",
+   "qty_zero_unvalued"
+  ],
+  "has_kuro": [
+   "False",
+   "True"
+  ],
+  "kuro_total_b": [
+   "kuro_absent",
+   "qty_1_5",
+   "qty_21_100",
+   "qty_6_20",
+   "qty_gt100",
+   "qty_none"
+  ],
+  "n_logo_other_b": [
+   "n<=0",
+   "n<=1",
+   "n<=2",
+   "n<=3",
+   "n>3"
+  ],
+  "n_units_b": [
+   "n<=10",
+   "n<=20",
+   "n<=3",
+   "n<=5",
+   "n>20"
+  ],
+  "face": [
+   "A",
+   "B",
+   "other"
+  ],
+  "context": [
+   "ALTRO",
+   "OGGETTO_Z",
+   "PAGINA_MERCE",
+   "PAGINA_PAROLA",
+   "PAGINA_TOTALE",
+   "ROUNDEL_W"
+  ],
+  "lunga": [
+   "False",
+   "True"
+  ],
+  "n_words_b": [
+   "n<=0",
+   "n<=1",
+   "n<=2",
+   "n<=5",
+   "n>5"
+  ],
+  "cooc_line_n_b": [
+   "n<=0",
+   "n<=1",
+   "n<=2",
+   "n<=3",
+   "n<=5",
+   "n>5"
+  ],
+  "cooc_line_top": [
+   "A100-102",
+   "A301",
+   "A302",
+   "A303",
+   "A305",
+   "A306",
+   "A307",
+   "A309B",
+   "A318",
+   "A320",
+   "A326",
+   "A357",
+   "A501",
+   "A505",
+   "A516",
+   "A547",
+   "A552",
+   "A569",
+   "A574",
+   "A582",
+   "A622",
+   "A624",
+   "A626",
+   "A629",
+   "A640",
+   "A651",
+   "A652",
+   "A653",
+   "A664",
+   "A701",
+   "A702",
+   "A703",
+   "A704",
+   "A705",
+   "A706",
+   "A707",
+   "A708",
+   "A709",
+   "A709-2",
+   "A709-3",
+   "A709-4",
+   "A710",
+   "A711",
+   "A712",
+   "A717",
+   "A732",
+   "AB001",
+   "AB002",
+   "AB003",
+   "AB004",
+   "AB006",
+   "AB007",
+   "AB008",
+   "AB009",
+   "AB010",
+   "AB013",
+   "AB016",
+   "AB017",
+   "AB021M",
+   "AB022",
+   "AB026",
+   "AB027",
+   "AB028",
+   "AB029",
+   "AB030",
+   "AB031",
+   "AB037",
+   "AB038",
+   "AB039",
+   "AB041",
+   "AB044",
+   "AB046",
+   "AB047",
+   "AB050",
+   "AB051",
+   "AB053",
+   "AB054",
+   "AB057",
+   "AB058",
+   "AB059",
+   "AB060",
+   "AB061",
+   "AB065",
+   "AB066",
+   "AB067",
+   "AB069",
+   "AB073",
+   "AB074",
+   "AB076",
+   "AB077",
+   "AB079",
+   "AB080",
+   "AB081",
+   "AB085",
+   "AB120",
+   "AB123",
+   "AB131A",
+   "AB180",
+   "AB188",
+   "AEGEAN-1",
+   "AEGEAN-10",
+   "AEGEAN-100",
+   "AEGEAN-1000",
+   "AEGEAN-2",
+   "AEGEAN-20",
+   "AEGEAN-200",
+   "AEGEAN-3",
+   "AEGEAN-30",
+   "AEGEAN-300",
+   "AEGEAN-3000",
+   "AEGEAN-4",
+   "AEGEAN-40",
+   "AEGEAN-400",
+   "AEGEAN-5",
+   "AEGEAN-50",
+   "AEGEAN-6",
+   "AEGEAN-60",
+   "AEGEAN-7",
+   "AEGEAN-70",
+   "AEGEAN-8",
+   "AEGEAN-9",
+   "AEGEAN-90",
+   "none"
+  ],
+  "cooc_tab_top": [
+   "A100-102",
+   "A301",
+   "A303",
+   "A320",
+   "A357",
+   "A501",
+   "A565",
+   "A582",
+   "A615",
+   "A624",
+   "A640",
+   "A651",
+   "A661",
+   "A662",
+   "A664",
+   "A703",
+   "A704",
+   "A707",
+   "A708",
+   "A709-2",
+   "A709-4",
+   "A710",
+   "A712",
+   "A732",
+   "AB001",
+   "AB002",
+   "AB003",
+   "AB004",
+   "AB006",
+   "AB007",
+   "AB008",
+   "AB009",
+   "AB017",
+   "AB021F",
+   "AB022",
+   "AB022F",
+   "AB024",
+   "AB026",
+   "AB027",
+   "AB028",
+   "AB030",
+   "AB031",
+   "AB037",
+   "AB038",
+   "AB041",
+   "AB050",
+   "AB051",
+   "AB054",
+   "AB057",
+   "AB059",
+   "AB060",
+   "AB061",
+   "AB065",
+   "AB067",
+   "AB073",
+   "AB077",
+   "AB080",
+   "AB081",
+   "AB085",
+   "AB120",
+   "AB131A",
+   "AB180",
+   "AB188",
+   "AEGEAN-1",
+   "AEGEAN-10",
+   "AEGEAN-2",
+   "AEGEAN-20",
+   "AEGEAN-200",
+   "AEGEAN-3",
+   "AEGEAN-4",
+   "AEGEAN-40",
+   "AEGEAN-5",
+   "AEGEAN-6",
+   "AEGEAN-60",
+   "AEGEAN-7",
+   "AEGEAN-8",
+   "none"
+  ],
+  "cooc_tab_n_b": [
+   "n<=10",
+   "n<=20",
+   "n<=3",
+   "n<=5",
+   "n>20"
+  ],
+  "ng_prev": [
+   "A028B",
+   "A301",
+   "A305",
+   "A306",
+   "A307",
+   "A309A",
+   "A309B",
+   "A309C",
+   "A310",
+   "A312",
+   "A314",
+   "A317",
+   "A318",
+   "A322",
+   "A323",
+   "A324",
+   "A325",
+   "A327",
+   "A328",
+   "A333",
+   "A339",
+   "A342",
+   "A348",
+   "A349",
+   "A352",
+   "A355",
+   "A358",
+   "A363",
+   "A402-VAS",
+   "A415-VAS",
+   "A416-VAS",
+   "A529",
+   "A531",
+   "A532",
+   "A539",
+   "A554",
+   "A559",
+   "A638",
+   "A802",
+   "A805",
+   "AB001",
+   "AB002",
+   "AB003",
+   "AB004",
+   "AB005",
+   "AB006",
+   "AB007",
+   "AB008",
+   "AB009",
+   "AB010",
+   "AB011",
+   "AB013",
+   "AB016",
+   "AB017",
+   "AB021",
+   "AB021F",
+   "AB022F",
+   "AB023",
+   "AB024",
+   "AB026",
+   "AB027",
+   "AB028",
+   "AB029",
+   "AB030",
+   "AB031",
+   "AB034",
+   "AB037",
+   "AB038",
+   "AB039",
+   "AB040",
+   "AB041",
+   "AB044",
+   "AB045",
+   "AB046",
+   "AB047",
+   "AB048",
+   "AB049",
+   "AB050",
+   "AB051",
+   "AB053",
+   "AB054",
+   "AB055",
+   "AB056",
+   "AB057",
+   "AB058",
+   "AB059",
+   "AB060",
+   "AB061",
+   "AB065",
+   "AB066",
+   "AB067",
+   "AB069",
+   "AB070",
+   "AB073",
+   "AB076",
+   "AB077",
+   "AB078",
+   "AB079",
+   "AB080",
+   "AB081",
+   "AB085",
+   "AB086",
+   "AB118",
+   "AB123",
+   "AB164",
+   "AB180",
+   "AB188",
+   "single",
+   "unit_start"
+  ],
+  "ng_next": [
+   "A028B",
+   "A301",
+   "A303",
+   "A304",
+   "A305",
+   "A306",
+   "A307",
+   "A308",
+   "A310",
+   "A312",
+   "A314",
+   "A317",
+   "A319",
+   "A321",
+   "A323",
+   "A325",
+   "A328",
+   "A329",
+   "A331",
+   "A342",
+   "A344",
+   "A345",
+   "A349",
+   "A350",
+   "A351",
+   "A353",
+   "A354",
+   "A361",
+   "A362",
+   "A363",
+   "A516",
+   "A541",
+   "A568",
+   "A569",
+   "A574",
+   "A578",
+   "A582",
+   "A588",
+   "A602",
+   "A622",
+   "A626",
+   "A802",
+   "A805",
+   "AB001",
+   "AB002",
+   "AB003",
+   "AB004",
+   "AB005",
+   "AB006",
+   "AB007",
+   "AB008",
+   "AB009",
+   "AB010",
+   "AB011",
+   "AB013",
+   "AB016",
+   "AB017",
+   "AB021F",
+   "AB022F",
+   "AB022M",
+   "AB023",
+   "AB024",
+   "AB026",
+   "AB027",
+   "AB028",
+   "AB029",
+   "AB030",
+   "AB031",
+   "AB034",
+   "AB037",
+   "AB038",
+   "AB039",
+   "AB040",
+   "AB041",
+   "AB044",
+   "AB045",
+   "AB046",
+   "AB047",
+   "AB048",
+   "AB049",
+   "AB050",
+   "AB051",
+   "AB053",
+   "AB054",
+   "AB055",
+   "AB056",
+   "AB057",
+   "AB058",
+   "AB059",
+   "AB060",
+   "AB061",
+   "AB065",
+   "AB066",
+   "AB067",
+   "AB069",
+   "AB070",
+   "AB073",
+   "AB076",
+   "AB077",
+   "AB078",
+   "AB079",
+   "AB080",
+   "AB081",
+   "AB082",
+   "AB085",
+   "AB086",
+   "AB118",
+   "AB123",
+   "AB164",
+   "AB180",
+   "AB188",
+   "single",
+   "unit_end"
+  ],
+  "ng_pair": [
+   "A028B|AB080",
+   "A028B|unit_end",
+   "A301|AB037",
+   "A301|AB038",
+   "A301|AB044",
+   "A301|AB045",
+   "A301|AB057",
+   "A301|AB059",
+   "A301|AB060",
+   "A301|AB077",
+   "A301|unit_end",
+   "A305|AB006",
+   "A305|unit_end",
+   "A306|AB046",
+   "A306|AB051",
+   "A306|AB057",
+   "A306|AB066",
+   "A306|AB077",
+   "A306|unit_end",
+   "A307|AB027",
+   "A309A|AB050",
+   "A309A|AB054",
+   "A309A|AB065",
+   "A309A|AB067",
+   "A309B|AB050",
+   "A309B|AB065",
+   "A309C|AB065",
+   "A309C|AB077",
+   "A310|unit_end",
+   "A312|AB004",
+   "A312|unit_end",
+   "A314|AB080",
+   "A314|unit_end",
+   "A317|A353",
+   "A318|unit_end",
+   "A322|unit_end",
+   "A323|unit_end",
+   "A324|AB060",
+   "A325|unit_end",
+   "A327|unit_end",
+   "A328|unit_end",
+   "A333|AB006",
+   "A333|AB023",
+   "A333|AB058",
+   "A339|unit_end",
+   "A342|unit_end",
+   "A348|unit_end",
+   "A349|AB028",
+   "A352|unit_end",
+   "A355|A354",
+   "A358|unit_end",
+   "A363|AB080",
+   "A402-VAS|AB056",
+   "A402-VAS|AB059",
+   "A415-VAS|AB050",
+   "A416-VAS|AB002",
+   "A529|unit_end",
+   "A531|unit_end",
+   "A532|unit_end",
+   "A539|unit_end",
+   "A554|unit_end",
+   "A559|unit_end",
+   "A638|unit_end",
+   "A802|unit_end",
+   "A805|unit_end",
+   "AB001|A301",
+   "AB001|A329",
+   "AB001|AB001",
+   "AB001|AB003",
+   "AB001|AB004",
+   "AB001|AB006",
+   "AB001|AB009",
+   "AB001|AB024",
+   "AB001|AB027",
+   "AB001|AB028",
+   "AB001|AB029",
+   "AB001|AB037",
+   "AB001|AB039",
+   "AB001|AB041",
+   "AB001|AB049",
+   "AB001|AB053",
+   "AB001|AB055",
+   "AB001|AB060",
+   "AB001|AB069",
+   "AB001|AB073",
+   "AB001|AB076",
+   "AB001|AB080",
+   "AB001|AB081",
+   "AB001|AB118",
+   "AB001|unit_end",
+   "AB002|AB059",
+   "AB002|AB060",
+   "AB002|unit_end",
+   "AB003|AB001",
+   "AB003|AB003",
+   "AB003|AB005",
+   "AB003|AB024",
+   "AB003|AB026",
+   "AB003|AB027",
+   "AB003|AB028",
+   "AB003|AB030",
+   "AB003|AB045",
+   "AB003|AB053",
+   "AB003|AB055",
+   "AB003|AB057",
+   "AB003|AB058",
+   "AB003|AB059",
+   "AB003|AB067",
+   "AB003|AB069",
+   "AB003|AB078",
+   "AB003|unit_end",
+   "AB004|A307",
+   "AB004|AB001",
+   "AB004|AB023",
+   "AB004|AB027",
+   "AB004|AB029",
+   "AB004|AB037",
+   "AB004|AB044",
+   "AB004|AB045",
+   "AB004|AB051",
+   "AB004|AB057",
+   "AB004|unit_end",
+   "AB005|AB002",
+   "AB005|AB005",
+   "AB005|AB007",
+   "AB005|AB027",
+   "AB005|AB057",
+   "AB005|unit_end",
+   "AB006|A301",
+   "AB006|AB001",
+   "AB006|AB003",
+   "AB006|AB004",
+   "AB006|AB006",
+   "AB006|AB024",
+   "AB006|AB027",
+   "AB006|AB028",
+   "AB006|AB037",
+   "AB006|AB041",
+   "AB006|AB046",
+   "AB006|AB056",
+   "AB006|AB057",
+   "AB006|AB058",
+   "AB006|AB077",
+   "AB006|AB080",
+   "AB006|AB081",
+   "AB006|unit_end",
+   "AB007|AB002",
+   "AB007|AB004",
+   "AB007|AB006",
+   "AB007|AB007",
+   "AB007|AB009",
+   "AB007|AB010",
+   "AB007|AB016",
+   "AB007|AB017",
+   "AB007|AB026",
+   "AB007|AB028",
+   "AB007|AB039",
+   "AB007|AB044",
+   "AB007|AB057",
+   "AB007|AB058",
+   "AB007|AB060",
+   "AB007|AB067",
+   "AB007|AB069",
+   "AB007|AB070",
+   "AB007|AB077",
+   "AB007|unit_end",
+   "AB008|A349",
+   "AB008|A350",
+   "AB008|AB001",
+   "AB008|AB002",
+   "AB008|AB003",
+   "AB008|AB004",
+   "AB008|AB006",
+   "AB008|AB007",
+   "AB008|AB008",
+   "AB008|AB010",
+   "AB008|AB017",
+   "AB008|AB021F",
+   "AB008|AB023",
+   "AB008|AB024",
+   "AB008|AB026",
+   "AB008|AB027",
+   "AB008|AB028",
+   "AB008|AB030",
+   "AB008|AB031",
+   "AB008|AB037",
+   "AB008|AB039",
+   "AB008|AB041",
+   "AB008|AB045",
+   "AB008|AB050",
+   "AB008|AB051",
+   "AB008|AB053",
+   "AB008|AB054",
+   "AB008|AB055",
+   "AB008|AB057",
+   "AB008|AB058",
+   "AB008|AB059",
+   "AB008|AB060",
+   "AB008|AB065",
+   "AB008|AB067",
+   "AB008|AB069",
+   "AB008|AB070",
+   "AB008|AB073",
+   "AB008|AB076",
+   "AB008|AB077",
+   "AB008|AB081",
+   "AB008|AB118",
+   "AB008|AB123",
+   "AB008|unit_end",
+   "AB009|AB004",
+   "AB009|AB006",
+   "AB009|AB017",
+   "AB009|AB021F",
+   "AB009|AB028",
+   "AB009|AB037",
+   "AB009|AB053",
+   "AB009|AB056",
+   "AB009|AB059",
+   "AB009|AB067",
+   "AB009|AB069",
+   "AB009|AB085",
+   "AB009|unit_end",
+   "AB010|AB002",
+   "AB010|AB006",
+   "AB010|AB008",
+   "AB010|AB017",
+   "AB010|AB021F",
+   "AB010|AB026",
+   "AB010|AB027",
+   "AB010|AB028",
+   "AB010|AB030",
+   "AB010|AB037",
+   "AB010|AB040",
+   "AB010|AB041",
+   "AB010|AB053",
+   "AB010|AB055",
+   "AB010|AB059",
+   "AB010|AB073",
+   "AB010|AB077",
+   "AB010|AB080",
+   "AB010|unit_end",
+   "AB011|AB017",
+   "AB011|AB056",
+   "AB011|AB081",
+   "AB011|unit_end",
+   "AB013|AB007",
+   "AB013|AB028",
+   "AB013|AB057",
+   "AB013|unit_end",
+   "AB016|AB001",
+   "AB016|AB005",
+   "AB016|AB009",
+   "AB016|AB026",
+   "AB016|AB027",
+   "AB016|AB028",
+   "AB016|AB031",
+   "AB016|AB037",
+   "AB016|AB047",
+   "AB016|AB054",
+   "AB016|AB060",
+   "AB016|AB065",
+   "AB016|AB067",
+   "AB016|AB080",
+   "AB016|unit_end",
+   "AB017|A310",
+   "AB017|AB004",
+   "AB017|AB028",
+   "AB017|AB079",
+   "AB017|unit_end",
+   "AB021F|AB006",
+   "AB021F|AB024",
+   "AB021F|AB051",
+   "AB021F|AB069",
+   "AB021F|AB073",
+   "AB021F|unit_end",
+   "AB021|unit_end",
+   "AB022F|unit_end",
+   "AB023|AB057",
+   "AB023|unit_end",
+   "AB024|AB006",
+   "AB024|AB007",
+   "AB024|AB037",
+   "AB024|unit_end",
+   "AB026|AB004",
+   "AB026|AB006",
+   "AB026|AB009",
+   "AB026|AB024",
+   "AB026|AB037",
+   "AB026|AB053",
+   "AB026|AB059",
+   "AB026|AB060",
+   "AB026|AB065",
+   "AB026|AB070",
+   "AB026|unit_end",
+   "AB027|AB004",
+   "AB027|AB006",
+   "AB027|AB009",
+   "AB027|AB027",
+   "AB027|AB028",
+   "AB027|AB041",
+   "AB027|AB044",
+   "AB027|AB057",
+   "AB027|AB073",
+   "AB027|unit_end",
+   "AB028|AB001",
+   "AB028|AB003",
+   "AB028|AB004",
+   "AB028|AB006",
+   "AB028|AB007",
+   "AB028|AB008",
+   "AB028|AB010",
+   "AB028|AB017",
+   "AB028|AB024",
+   "AB028|AB026",
+   "AB028|AB027",
+   "AB028|AB028",
+   "AB028|AB030",
+   "AB028|AB031",
+   "AB028|AB037",
+   "AB028|AB039",
+   "AB028|AB040",
+   "AB028|AB045",
+   "AB028|AB053",
+   "AB028|AB054",
+   "AB028|AB056",
+   "AB028|AB057",
+   "AB028|AB059",
+   "AB028|AB060",
+   "AB028|AB065",
+   "AB028|AB073",
+   "AB028|AB080",
+   "AB028|AB118",
+   "AB028|unit_end",
+   "AB029|AB051",
+   "AB029|AB057",
+   "AB029|unit_end",
+   "AB030|A363",
+   "AB030|AB006",
+   "AB030|AB009",
+   "AB030|AB030",
+   "AB030|AB055",
+   "AB030|AB073",
+   "AB030|unit_end",
+   "AB031|A325",
+   "AB031|A802",
+   "AB031|AB001",
+   "AB031|AB002",
+   "AB031|AB007",
+   "AB031|AB008",
+   "AB031|AB013",
+   "AB031|AB024",
+   "AB031|AB037",
+   "AB031|AB044",
+   "AB031|AB053",
+   "AB031|AB057",
+   "AB031|AB060",
+   "AB031|AB065",
+   "AB031|AB073",
+   "AB031|AB077",
+   "AB031|AB078",
+   "AB031|AB080",
+   "AB031|AB081",
+   "AB031|unit_end",
+   "AB034|AB004",
+   "AB034|AB039",
+   "AB034|AB053",
+   "AB034|AB073",
+   "AB034|unit_end",
+   "AB037|A319",
+   "AB037|AB004",
+   "AB037|AB008",
+   "AB037|AB009",
+   "AB037|AB026",
+   "AB037|AB028",
+   "AB037|AB030",
+   "AB037|AB031",
+   "AB037|AB051",
+   "AB037|AB054",
+   "AB037|AB057",
+   "AB037|AB059",
+   "AB037|AB076",
+   "AB037|AB080",
+   "AB037|AB081",
+   "AB037|unit_end",
+   "AB038|AB026",
+   "AB038|AB041",
+   "AB038|AB053",
+   "AB038|AB078",
+   "AB038|unit_end",
+   "AB039|AB003",
+   "AB039|AB004",
+   "AB039|AB006",
+   "AB039|AB007",
+   "AB039|AB008",
+   "AB039|AB024",
+   "AB039|AB038",
+   "AB039|AB044",
+   "AB039|AB053",
+   "AB039|AB054",
+   "AB039|AB057",
+   "AB039|AB059",
+   "AB039|AB060",
+   "AB039|AB073",
+   "AB039|AB077",
+   "AB039|AB079",
+   "AB039|AB080",
+   "AB039|unit_end",
+   "AB040|AB002",
+   "AB040|AB006",
+   "AB040|AB027",
+   "AB040|AB031",
+   "AB040|AB051",
+   "AB040|AB057",
+   "AB040|AB058",
+   "AB040|unit_end",
+   "AB041|A301",
+   "AB041|AB002",
+   "AB041|AB004",
+   "AB041|AB005",
+   "AB041|AB006",
+   "AB041|AB009",
+   "AB041|AB011",
+   "AB041|AB024",
+   "AB041|AB027",
+   "AB041|AB034",
+   "AB041|AB038",
+   "AB041|AB041",
+   "AB041|AB055",
+   "AB041|AB057",
+   "AB041|AB059",
+   "AB041|AB060",
+   "AB041|AB067",
+   "AB041|AB069",
+   "AB041|AB073",
+   "AB041|AB076",
+   "AB041|AB077",
+   "AB041|AB080",
+   "AB041|unit_end",
+   "AB044|AB004",
+   "AB044|AB009",
+   "AB044|AB026",
+   "AB044|AB027",
+   "AB044|AB057",
+   "AB044|AB073",
+   "AB044|unit_end",
+   "AB045|A323",
+   "AB045|AB004",
+   "AB045|AB030",
+   "AB045|AB037",
+   "AB045|AB044",
+   "AB045|AB055",
+   "AB045|AB081",
+   "AB045|AB118",
+   "AB045|unit_end",
+   "AB046|AB006",
+   "AB046|unit_end",
+   "AB047|AB006",
+   "AB047|AB060",
+   "AB047|unit_end",
+   "AB048|unit_end",
+   "AB049|unit_end",
+   "AB050|AB077",
+   "AB050|AB081",
+   "AB050|unit_end",
+   "AB051|AB004",
+   "AB051|AB005",
+   "AB051|AB006",
+   "AB051|AB007",
+   "AB051|AB008",
+   "AB051|AB017",
+   "AB051|AB024",
+   "AB051|AB027",
+   "AB051|AB028",
+   "AB051|AB030",
+   "AB051|AB037",
+   "AB051|AB040",
+   "AB051|AB041",
+   "AB051|AB054",
+   "AB051|AB059",
+   "AB051|AB073",
+   "AB051|AB080",
+   "AB051|AB081",
+   "AB051|unit_end",
+   "AB053|AB004",
+   "AB053|AB007",
+   "AB053|AB008",
+   "AB053|AB010",
+   "AB053|AB016",
+   "AB053|AB028",
+   "AB053|AB037",
+   "AB053|AB041",
+   "AB053|AB045",
+   "AB053|AB046",
+   "AB053|AB059",
+   "AB053|AB065",
+   "AB053|AB080",
+   "AB053|unit_end",
+   "AB054|AB005",
+   "AB054|AB030",
+   "AB054|AB037",
+   "AB054|AB039",
+   "AB054|AB045",
+   "AB054|AB073",
+   "AB054|AB080",
+   "AB054|unit_end",
+   "AB055|A331",
+   "AB055|AB003",
+   "AB055|AB013",
+   "AB055|AB027",
+   "AB055|AB037",
+   "AB055|AB057",
+   "AB055|AB067",
+   "AB055|unit_end",
+   "AB056|AB006",
+   "AB056|AB031",
+   "AB056|AB040",
+   "AB056|AB047",
+   "AB056|AB057",
+   "AB056|AB060",
+   "AB056|AB069",
+   "AB056|unit_end",
+   "AB057|A321",
+   "AB057|AB001",
+   "AB057|AB003",
+   "AB057|AB007",
+   "AB057|AB010",
+   "AB057|AB013",
+   "AB057|AB016",
+   "AB057|AB023",
+   "AB057|AB028",
+   "AB057|AB031",
+   "AB057|AB037",
+   "AB057|AB038",
+   "AB057|AB039",
+   "AB057|AB041",
+   "AB057|AB048",
+   "AB057|AB053",
+   "AB057|AB056",
+   "AB057|AB057",
+   "AB057|AB058",
+   "AB057|AB059",
+   "AB057|AB060",
+   "AB057|AB067",
+   "AB057|AB069",
+   "AB057|AB073",
+   "AB057|AB080",
+   "AB057|unit_end",
+   "AB058|AB008",
+   "AB058|AB009",
+   "AB058|AB027",
+   "AB058|AB028",
+   "AB058|AB037",
+   "AB058|AB053",
+   "AB058|AB054",
+   "AB058|AB059",
+   "AB058|AB060",
+   "AB058|AB069",
+   "AB058|AB118",
+   "AB058|AB188",
+   "AB058|unit_end",
+   "AB059|A301",
+   "AB059|AB004",
+   "AB059|AB006",
+   "AB059|AB009",
+   "AB059|AB011",
+   "AB059|AB017",
+   "AB059|AB023",
+   "AB059|AB027",
+   "AB059|AB028",
+   "AB059|AB030",
+   "AB059|AB037",
+   "AB059|AB039",
+   "AB059|AB041",
+   "AB059|AB046",
+   "AB059|AB051",
+   "AB059|AB055",
+   "AB059|AB058",
+   "AB059|AB059",
+   "AB059|AB060",
+   "AB059|AB076",
+   "AB059|AB077",
+   "AB059|AB079",
+   "AB059|AB080",
+   "AB059|AB123",
+   "AB059|unit_end",
+   "AB060|AB001",
+   "AB060|AB006",
+   "AB060|AB007",
+   "AB060|AB009",
+   "AB060|AB010",
+   "AB060|AB013",
+   "AB060|AB027",
+   "AB060|AB030",
+   "AB060|AB037",
+   "AB060|AB041",
+   "AB060|AB045",
+   "AB060|AB059",
+   "AB060|AB060",
+   "AB060|AB069",
+   "AB060|AB073",
+   "AB060|AB081",
+   "AB060|unit_end",
+   "AB061|AB007",
+   "AB061|AB016",
+   "AB061|AB030",
+   "AB061|AB057",
+   "AB061|AB067",
+   "AB061|AB073",
+   "AB061|unit_end",
+   "AB065|A028B",
+   "AB065|AB006",
+   "AB065|AB045",
+   "AB065|AB073",
+   "AB065|AB118",
+   "AB065|unit_end",
+   "AB066|AB004",
+   "AB066|AB027",
+   "AB066|unit_end",
+   "AB067|AB002",
+   "AB067|AB003",
+   "AB067|AB004",
+   "AB067|AB006",
+   "AB067|AB008",
+   "AB067|AB009",
+   "AB067|AB017",
+   "AB067|AB024",
+   "AB067|AB026",
+   "AB067|AB027",
+   "AB067|AB028",
+   "AB067|AB030",
+   "AB067|AB038",
+   "AB067|AB041",
+   "AB067|AB055",
+   "AB067|AB057",
+   "AB067|AB059",
+   "AB067|AB060",
+   "AB067|AB066",
+   "AB067|AB067",
+   "AB067|AB076",
+   "AB067|AB077",
+   "AB067|AB078",
+   "AB067|AB080",
+   "AB067|unit_end",
+   "AB069|AB003",
+   "AB069|AB004",
+   "AB069|AB007",
+   "AB069|AB009",
+   "AB069|AB024",
+   "AB069|AB027",
+   "AB069|AB028",
+   "AB069|AB029",
+   "AB069|AB031",
+   "AB069|AB037",
+   "AB069|AB041",
+   "AB069|AB053",
+   "AB069|AB055",
+   "AB069|AB058",
+   "AB069|AB059",
+   "AB069|AB080",
+   "AB069|unit_end",
+   "AB070|AB013",
+   "AB070|AB024",
+   "AB070|AB028",
+   "AB070|AB051",
+   "AB070|AB079",
+   "AB070|unit_end",
+   "AB073|AB004",
+   "AB073|AB006",
+   "AB073|AB009",
+   "AB073|AB010",
+   "AB073|AB017",
+   "AB073|AB026",
+   "AB073|AB027",
+   "AB073|AB030",
+   "AB073|AB031",
+   "AB073|AB037",
+   "AB073|AB038",
+   "AB073|AB041",
+   "AB073|AB059",
+   "AB073|AB060",
+   "AB073|AB061",
+   "AB073|AB073",
+   "AB073|AB078",
+   "AB073|AB080",
+   "AB073|unit_end",
+   "AB076|AB024",
+   "AB076|AB027",
+   "AB076|unit_end",
+   "AB077|A310",
+   "AB077|AB002",
+   "AB077|AB003",
+   "AB077|AB004",
+   "AB077|AB006",
+   "AB077|AB008",
+   "AB077|AB009",
+   "AB077|AB017",
+   "AB077|AB024",
+   "AB077|AB026",
+   "AB077|AB027",
+   "AB077|AB030",
+   "AB077|AB037",
+   "AB077|AB041",
+   "AB077|AB045",
+   "AB077|AB051",
+   "AB077|AB056",
+   "AB077|AB057",
+   "AB077|AB059",
+   "AB077|AB067",
+   "AB077|AB077",
+   "AB077|AB078",
+   "AB077|AB079",
+   "AB077|AB080",
+   "AB077|unit_end",
+   "AB078|AB004",
+   "AB078|AB008",
+   "AB078|AB010",
+   "AB078|AB024",
+   "AB078|AB027",
+   "AB078|AB050",
+   "AB078|AB057",
+   "AB078|AB059",
+   "AB078|AB060",
+   "AB078|AB073",
+   "AB078|AB079",
+   "AB078|unit_end",
+   "AB079|AB007",
+   "AB079|AB009",
+   "AB079|AB029",
+   "AB079|AB030",
+   "AB079|AB031",
+   "AB079|AB041",
+   "AB079|AB060",
+   "AB079|unit_end",
+   "AB080|AB001",
+   "AB080|AB006",
+   "AB080|AB008",
+   "AB080|AB009",
+   "AB080|AB013",
+   "AB080|AB017",
+   "AB080|AB024",
+   "AB080|AB027",
+   "AB080|AB028",
+   "AB080|AB037",
+   "AB080|AB040",
+   "AB080|AB041",
+   "AB080|AB045",
+   "AB080|AB051",
+   "AB080|AB053",
+   "AB080|AB066",
+   "AB080|AB073",
+   "AB080|AB085",
+   "AB080|unit_end",
+   "AB081|A361",
+   "AB081|AB001",
+   "AB081|AB002",
+   "AB081|AB003",
+   "AB081|AB004",
+   "AB081|AB006",
+   "AB081|AB010",
+   "AB081|AB023",
+   "AB081|AB024",
+   "AB081|AB030",
+   "AB081|AB037",
+   "AB081|AB053",
+   "AB081|AB054",
+   "AB081|AB055",
+   "AB081|AB056",
+   "AB081|AB057",
+   "AB081|AB058",
+   "AB081|AB059",
+   "AB081|AB060",
+   "AB081|AB065",
+   "AB081|AB070",
+   "AB081|AB079",
+   "AB081|AB080",
+   "AB081|AB081",
+   "AB081|unit_end",
+   "AB085|AB004",
+   "AB085|AB027",
+   "AB085|AB045",
+   "AB085|unit_end",
+   "AB086|AB030",
+   "AB086|AB118",
+   "AB086|unit_end",
+   "AB118|AB006",
+   "AB118|AB027",
+   "AB118|unit_end",
+   "AB123|unit_end",
+   "AB164|AB001",
+   "AB164|unit_end",
+   "AB180|unit_end",
+   "AB188|AB009",
+   "AB188|unit_end",
+   "single|single",
+   "unit_start|A301",
+   "unit_start|A303",
+   "unit_start|A304",
+   "unit_start|A305",
+   "unit_start|A306",
+   "unit_start|A308",
+   "unit_start|A310",
+   "unit_start|A312",
+   "unit_start|A314",
+   "unit_start|A317",
+   "unit_start|A321",
+   "unit_start|A323",
+   "unit_start|A325",
+   "unit_start|A328",
+   "unit_start|A331",
+   "unit_start|A342",
+   "unit_start|A344",
+   "unit_start|A345",
+   "unit_start|A351",
+   "unit_start|A362",
+   "unit_start|A516",
+   "unit_start|A541",
+   "unit_start|A568",
+   "unit_start|A569",
+   "unit_start|A574",
+   "unit_start|A578",
+   "unit_start|A582",
+   "unit_start|A588",
+   "unit_start|A602",
+   "unit_start|A622",
+   "unit_start|A626",
+   "unit_start|A805",
+   "unit_start|AB001",
+   "unit_start|AB002",
+   "unit_start|AB003",
+   "unit_start|AB004",
+   "unit_start|AB005",
+   "unit_start|AB006",
+   "unit_start|AB007",
+   "unit_start|AB008",
+   "unit_start|AB009",
+   "unit_start|AB010",
+   "unit_start|AB011",
+   "unit_start|AB013",
+   "unit_start|AB016",
+   "unit_start|AB017",
+   "unit_start|AB021F",
+   "unit_start|AB022F",
+   "unit_start|AB022M",
+   "unit_start|AB023",
+   "unit_start|AB024",
+   "unit_start|AB026",
+   "unit_start|AB027",
+   "unit_start|AB028",
+   "unit_start|AB029",
+   "unit_start|AB030",
+   "unit_start|AB031",
+   "unit_start|AB034",
+   "unit_start|AB037",
+   "unit_start|AB038",
+   "unit_start|AB039",
+   "unit_start|AB040",
+   "unit_start|AB041",
+   "unit_start|AB044",
+   "unit_start|AB045",
+   "unit_start|AB046",
+   "unit_start|AB047",
+   "unit_start|AB049",
+   "unit_start|AB050",
+   "unit_start|AB051",
+   "unit_start|AB053",
+   "unit_start|AB054",
+   "unit_start|AB055",
+   "unit_start|AB056",
+   "unit_start|AB057",
+   "unit_start|AB058",
+   "unit_start|AB059",
+   "unit_start|AB060",
+   "unit_start|AB061",
+   "unit_start|AB065",
+   "unit_start|AB066",
+   "unit_start|AB067",
+   "unit_start|AB069",
+   "unit_start|AB070",
+   "unit_start|AB073",
+   "unit_start|AB076",
+   "unit_start|AB077",
+   "unit_start|AB078",
+   "unit_start|AB079",
+   "unit_start|AB080",
+   "unit_start|AB081",
+   "unit_start|AB082",
+   "unit_start|AB086",
+   "unit_start|AB118",
+   "unit_start|AB123",
+   "unit_start|AB164",
+   "unit_start|AB180",
+   "unit_start|AB188"
+  ],
+  "dist_pos_tab_b": [
+   "q1",
+   "q2",
+   "q3",
+   "q4"
+  ],
+  "dist_line_rel_b": [
+   "q1",
+   "q2",
+   "q3",
+   "q4"
+  ],
+  "dist_site_logo_rate_b": [
+   "rate<=0.01",
+   "rate<=0.03",
+   "rate<=0.05",
+   "rate<=0.10",
+   "rate>0.10"
+  ]
+ },
+ "counts": {
+  "prev_utype\u001fdivisore": {
+   "logogramma": 36,
+   "sillabogramma": 719
+  },
+  "prev_utype\u001flacuna": {
+   "logogramma": 40,
+   "sillabogramma": 1130
+  },
+  "prev_utype\u001flogogramma": {
+   "logogramma": 4,
+   "sillabogramma": 35
+  },
+  "prev_utype\u001fnon_classificato": {
+   "logogramma": 1,
+   "sillabogramma": 76
+  },
+  "prev_utype\u001fparola": {
+   "logogramma": 44,
+   "sillabogramma": 231
+  },
+  "prev_utype\u001fquantita": {
+   "logogramma": 58,
+   "sillabogramma": 1770
+  },
+  "prev_utype\u001fsegno_isolato": {
+   "logogramma": 0,
+   "sillabogramma": 16
+  },
+  "prev_utype\u001fsegno_singolo": {
+   "logogramma": 15,
+   "sillabogramma": 67
+  },
+  "prev_utype\u001fsigla_acrofonica": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "prev_utype\u001ftablet_start": {
+   "logogramma": 24,
+   "sillabogramma": 1956
+  },
+  "next_utype\u001fdivisore": {
+   "logogramma": 10,
+   "sillabogramma": 913
+  },
+  "next_utype\u001flacuna": {
+   "logogramma": 44,
+   "sillabogramma": 1023
+  },
+  "next_utype\u001flogogramma": {
+   "logogramma": 4,
+   "sillabogramma": 147
+  },
+  "next_utype\u001fnon_classificato": {
+   "logogramma": 0,
+   "sillabogramma": 15
+  },
+  "next_utype\u001fparola": {
+   "logogramma": 9,
+   "sillabogramma": 148
+  },
+  "next_utype\u001fquantita": {
+   "logogramma": 129,
+   "sillabogramma": 2030
+  },
+  "next_utype\u001fsegno_isolato": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "next_utype\u001fsegno_singolo": {
+   "logogramma": 0,
+   "sillabogramma": 299
+  },
+  "next_utype\u001fsigla_acrofonica": {
+   "logogramma": 12,
+   "sillabogramma": 0
+  },
+  "next_utype\u001ftablet_end": {
+   "logogramma": 14,
+   "sillabogramma": 1418
+  },
+  "prev_content\u001finizio": {
+   "logogramma": 25,
+   "sillabogramma": 1980
+  },
+  "prev_content\u001flacuna": {
+   "logogramma": 41,
+   "sillabogramma": 1153
+  },
+  "prev_content\u001flogogramma": {
+   "logogramma": 5,
+   "sillabogramma": 45
+  },
+  "prev_content\u001fnon_classificato": {
+   "logogramma": 1,
+   "sillabogramma": 76
+  },
+  "prev_content\u001fparola": {
+   "logogramma": 60,
+   "sillabogramma": 743
+  },
+  "prev_content\u001fquantita": {
+   "logogramma": 58,
+   "sillabogramma": 1778
+  },
+  "prev_content\u001fsegno_isolato": {
+   "logogramma": 15,
+   "sillabogramma": 91
+  },
+  "prev_content\u001fsegno_singolo": {
+   "logogramma": 17,
+   "sillabogramma": 133
+  },
+  "prev_content\u001fsigla_acrofonica": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "next_content\u001ffine": {
+   "logogramma": 14,
+   "sillabogramma": 1475
+  },
+  "next_content\u001flacuna": {
+   "logogramma": 45,
+   "sillabogramma": 1039
+  },
+  "next_content\u001flogogramma": {
+   "logogramma": 5,
+   "sillabogramma": 205
+  },
+  "next_content\u001fnon_classificato": {
+   "logogramma": 0,
+   "sillabogramma": 15
+  },
+  "next_content\u001fparola": {
+   "logogramma": 11,
+   "sillabogramma": 658
+  },
+  "next_content\u001fquantita": {
+   "logogramma": 130,
+   "sillabogramma": 2049
+  },
+  "next_content\u001fsegno_isolato": {
+   "logogramma": 3,
+   "sillabogramma": 93
+  },
+  "next_content\u001fsegno_singolo": {
+   "logogramma": 2,
+   "sillabogramma": 470
+  },
+  "next_content\u001fsigla_acrofonica": {
+   "logogramma": 12,
+   "sillabogramma": 0
+  },
+  "line_b\u001fn<=1": {
+   "logogramma": 74,
+   "sillabogramma": 2772
+  },
+  "line_b\u001fn<=2": {
+   "logogramma": 34,
+   "sillabogramma": 696
+  },
+  "line_b\u001fn<=3": {
+   "logogramma": 20,
+   "sillabogramma": 552
+  },
+  "line_b\u001fn<=4": {
+   "logogramma": 18,
+   "sillabogramma": 417
+  },
+  "line_b\u001fn>4": {
+   "logogramma": 76,
+   "sillabogramma": 1567
+  },
+  "in_header\u001f0": {
+   "logogramma": 122,
+   "sillabogramma": 2479
+  },
+  "in_header\u001f1": {
+   "logogramma": 100,
+   "sillabogramma": 3525
+  },
+  "unit_len_b\u001fn<=1": {
+   "logogramma": 222,
+   "sillabogramma": 2127
+  },
+  "unit_len_b\u001fn<=2": {
+   "logogramma": 0,
+   "sillabogramma": 1184
+  },
+  "unit_len_b\u001fn<=3": {
+   "logogramma": 0,
+   "sillabogramma": 1314
+  },
+  "unit_len_b\u001fn<=5": {
+   "logogramma": 0,
+   "sillabogramma": 1075
+  },
+  "unit_len_b\u001fn>5": {
+   "logogramma": 0,
+   "sillabogramma": 304
+  },
+  "pos_in_unit_b\u001fn<=0": {
+   "logogramma": 222,
+   "sillabogramma": 3453
+  },
+  "pos_in_unit_b\u001fn<=1": {
+   "logogramma": 0,
+   "sillabogramma": 1326
+  },
+  "pos_in_unit_b\u001fn<=2": {
+   "logogramma": 0,
+   "sillabogramma": 734
+  },
+  "pos_in_unit_b\u001fn>2": {
+   "logogramma": 0,
+   "sillabogramma": 491
+  },
+  "is_first\u001fFalse": {
+   "logogramma": 198,
+   "sillabogramma": 4048
+  },
+  "is_first\u001fTrue": {
+   "logogramma": 24,
+   "sillabogramma": 1956
+  },
+  "is_last\u001fFalse": {
+   "logogramma": 208,
+   "sillabogramma": 4586
+  },
+  "is_last\u001fTrue": {
+   "logogramma": 14,
+   "sillabogramma": 1418
+  },
+  "site\u001fAN": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "site\u001fAP": {
+   "logogramma": 0,
+   "sillabogramma": 30
+  },
+  "site\u001fAR": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "site\u001fARG": {
+   "logogramma": 1,
+   "sillabogramma": 2
+  },
+  "site\u001fARKH": {
+   "logogramma": 9,
+   "sillabogramma": 114
+  },
+  "site\u001fARM": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "site\u001fCR": {
+   "logogramma": 1,
+   "sillabogramma": 27
+  },
+  "site\u001fDRA": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "site\u001fFO": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "site\u001fGO": {
+   "logogramma": 0,
+   "sillabogramma": 19
+  },
+  "site\u001fHS": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fHT": {
+   "logogramma": 132,
+   "sillabogramma": 3252
+  },
+  "site\u001fHTW": {
+   "logogramma": 1,
+   "sillabogramma": 1
+  },
+  "site\u001fIN": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fIO": {
+   "logogramma": 0,
+   "sillabogramma": 148
+  },
+  "site\u001fKA": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fKAM": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fKAN": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fKE": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "site\u001fKH": {
+   "logogramma": 26,
+   "sillabogramma": 591
+  },
+  "site\u001fKKH": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "site\u001fKN": {
+   "logogramma": 9,
+   "sillabogramma": 258
+  },
+  "site\u001fKO": {
+   "logogramma": 0,
+   "sillabogramma": 43
+  },
+  "site\u001fKY": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "site\u001fLA": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "site\u001fLACH": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "site\u001fMA": {
+   "logogramma": 0,
+   "sillabogramma": 75
+  },
+  "site\u001fMARG": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "site\u001fMI": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "site\u001fMIL": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "site\u001fMO": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "site\u001fMY": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fNE": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fPA": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "site\u001fPE": {
+   "logogramma": 6,
+   "sillabogramma": 64
+  },
+  "site\u001fPH": {
+   "logogramma": 8,
+   "sillabogramma": 229
+  },
+  "site\u001fPK": {
+   "logogramma": 3,
+   "sillabogramma": 225
+  },
+  "site\u001fPL": {
+   "logogramma": 0,
+   "sillabogramma": 22
+  },
+  "site\u001fPO": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "site\u001fPOR": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "site\u001fPR": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "site\u001fPS": {
+   "logogramma": 0,
+   "sillabogramma": 15
+  },
+  "site\u001fPSI": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "site\u001fPYR": {
+   "logogramma": 1,
+   "sillabogramma": 12
+  },
+  "site\u001fSAM": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "site\u001fSE": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fSI": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "site\u001fSK": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "site\u001fSKO": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "site\u001fSY": {
+   "logogramma": 2,
+   "sillabogramma": 86
+  },
+  "site\u001fTEL": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "site\u001fTH": {
+   "logogramma": 2,
+   "sillabogramma": 8
+  },
+  "site\u001fTHE": {
+   "logogramma": 0,
+   "sillabogramma": 38
+  },
+  "site\u001fTI": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fTL": {
+   "logogramma": 0,
+   "sillabogramma": 26
+  },
+  "site\u001fTRA": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "site\u001fTRO": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "site\u001fTRY": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "site\u001fTY": {
+   "logogramma": 3,
+   "sillabogramma": 85
+  },
+  "site\u001fVRY": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "site\u001fZA": {
+   "logogramma": 18,
+   "sillabogramma": 470
+  },
+  "site\u001fZO": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "qty_next_b\u001fqty_1_5": {
+   "logogramma": 37,
+   "sillabogramma": 1045
+  },
+  "qty_next_b\u001fqty_21_100": {
+   "logogramma": 32,
+   "sillabogramma": 211
+  },
+  "qty_next_b\u001fqty_6_20": {
+   "logogramma": 35,
+   "sillabogramma": 427
+  },
+  "qty_next_b\u001fqty_frac_only": {
+   "logogramma": 9,
+   "sillabogramma": 153
+  },
+  "qty_next_b\u001fqty_gt100": {
+   "logogramma": 10,
+   "sillabogramma": 77
+  },
+  "qty_next_b\u001fqty_next_none": {
+   "logogramma": 93,
+   "sillabogramma": 3974
+  },
+  "qty_next_b\u001fqty_zero_unvalued": {
+   "logogramma": 6,
+   "sillabogramma": 117
+  },
+  "has_kuro\u001fFalse": {
+   "logogramma": 193,
+   "sillabogramma": 5380
+  },
+  "has_kuro\u001fTrue": {
+   "logogramma": 29,
+   "sillabogramma": 624
+  },
+  "kuro_total_b\u001fkuro_absent": {
+   "logogramma": 193,
+   "sillabogramma": 5380
+  },
+  "kuro_total_b\u001fqty_1_5": {
+   "logogramma": 0,
+   "sillabogramma": 23
+  },
+  "kuro_total_b\u001fqty_21_100": {
+   "logogramma": 4,
+   "sillabogramma": 199
+  },
+  "kuro_total_b\u001fqty_6_20": {
+   "logogramma": 3,
+   "sillabogramma": 144
+  },
+  "kuro_total_b\u001fqty_gt100": {
+   "logogramma": 8,
+   "sillabogramma": 130
+  },
+  "kuro_total_b\u001fqty_none": {
+   "logogramma": 14,
+   "sillabogramma": 128
+  },
+  "n_logo_other_b\u001fn<=0": {
+   "logogramma": 87,
+   "sillabogramma": 4714
+  },
+  "n_logo_other_b\u001fn<=1": {
+   "logogramma": 56,
+   "sillabogramma": 673
+  },
+  "n_logo_other_b\u001fn<=2": {
+   "logogramma": 42,
+   "sillabogramma": 282
+  },
+  "n_logo_other_b\u001fn<=3": {
+   "logogramma": 8,
+   "sillabogramma": 227
+  },
+  "n_logo_other_b\u001fn>3": {
+   "logogramma": 29,
+   "sillabogramma": 108
+  },
+  "n_units_b\u001fn<=10": {
+   "logogramma": 23,
+   "sillabogramma": 721
+  },
+  "n_units_b\u001fn<=20": {
+   "logogramma": 70,
+   "sillabogramma": 1485
+  },
+  "n_units_b\u001fn<=3": {
+   "logogramma": 23,
+   "sillabogramma": 1618
+  },
+  "n_units_b\u001fn<=5": {
+   "logogramma": 11,
+   "sillabogramma": 215
+  },
+  "n_units_b\u001fn>20": {
+   "logogramma": 95,
+   "sillabogramma": 1965
+  },
+  "face\u001fA": {
+   "logogramma": 69,
+   "sillabogramma": 1303
+  },
+  "face\u001fB": {
+   "logogramma": 40,
+   "sillabogramma": 702
+  },
+  "face\u001fother": {
+   "logogramma": 113,
+   "sillabogramma": 3999
+  },
+  "context\u001fALTRO": {
+   "logogramma": 0,
+   "sillabogramma": 205
+  },
+  "context\u001fOGGETTO_Z": {
+   "logogramma": 18,
+   "sillabogramma": 1088
+  },
+  "context\u001fPAGINA_MERCE": {
+   "logogramma": 164,
+   "sillabogramma": 929
+  },
+  "context\u001fPAGINA_PAROLA": {
+   "logogramma": 0,
+   "sillabogramma": 1959
+  },
+  "context\u001fPAGINA_TOTALE": {
+   "logogramma": 30,
+   "sillabogramma": 630
+  },
+  "context\u001fROUNDEL_W": {
+   "logogramma": 10,
+   "sillabogramma": 1193
+  },
+  "lunga\u001fFalse": {
+   "logogramma": 165,
+   "sillabogramma": 3798
+  },
+  "lunga\u001fTrue": {
+   "logogramma": 57,
+   "sillabogramma": 2206
+  },
+  "n_words_b\u001fn<=0": {
+   "logogramma": 56,
+   "sillabogramma": 1281
+  },
+  "n_words_b\u001fn<=1": {
+   "logogramma": 36,
+   "sillabogramma": 1017
+  },
+  "n_words_b\u001fn<=2": {
+   "logogramma": 43,
+   "sillabogramma": 683
+  },
+  "n_words_b\u001fn<=5": {
+   "logogramma": 46,
+   "sillabogramma": 1256
+  },
+  "n_words_b\u001fn>5": {
+   "logogramma": 41,
+   "sillabogramma": 1767
+  },
+  "cooc_line_n_b\u001fn<=0": {
+   "logogramma": 30,
+   "sillabogramma": 2272
+  },
+  "cooc_line_n_b\u001fn<=1": {
+   "logogramma": 55,
+   "sillabogramma": 1712
+  },
+  "cooc_line_n_b\u001fn<=2": {
+   "logogramma": 43,
+   "sillabogramma": 934
+  },
+  "cooc_line_n_b\u001fn<=3": {
+   "logogramma": 34,
+   "sillabogramma": 383
+  },
+  "cooc_line_n_b\u001fn<=5": {
+   "logogramma": 41,
+   "sillabogramma": 396
+  },
+  "cooc_line_n_b\u001fn>5": {
+   "logogramma": 19,
+   "sillabogramma": 307
+  },
+  "cooc_line_top\u001fA100-102": {
+   "logogramma": 0,
+   "sillabogramma": 21
+  },
+  "cooc_line_top\u001fA301": {
+   "logogramma": 0,
+   "sillabogramma": 58
+  },
+  "cooc_line_top\u001fA302": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "cooc_line_top\u001fA303": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "cooc_line_top\u001fA305": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA306": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA307": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA309B": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA318": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA320": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA326": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA357": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA501": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA505": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA516": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fA547": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA552": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA569": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_line_top\u001fA574": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA582": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA622": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA624": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "cooc_line_top\u001fA626": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fA629": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA640": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA651": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA652": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fA653": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA664": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA701": {
+   "logogramma": 3,
+   "sillabogramma": 8
+  },
+  "cooc_line_top\u001fA702": {
+   "logogramma": 1,
+   "sillabogramma": 18
+  },
+  "cooc_line_top\u001fA703": {
+   "logogramma": 1,
+   "sillabogramma": 17
+  },
+  "cooc_line_top\u001fA704": {
+   "logogramma": 1,
+   "sillabogramma": 66
+  },
+  "cooc_line_top\u001fA705": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "cooc_line_top\u001fA706": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "cooc_line_top\u001fA707": {
+   "logogramma": 7,
+   "sillabogramma": 161
+  },
+  "cooc_line_top\u001fA708": {
+   "logogramma": 1,
+   "sillabogramma": 33
+  },
+  "cooc_line_top\u001fA709": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA709-2": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "cooc_line_top\u001fA709-3": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA709-4": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA710": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_line_top\u001fA711": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fA712": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fA717": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_line_top\u001fA732": {
+   "logogramma": 1,
+   "sillabogramma": 18
+  },
+  "cooc_line_top\u001fAB001": {
+   "logogramma": 1,
+   "sillabogramma": 24
+  },
+  "cooc_line_top\u001fAB002": {
+   "logogramma": 3,
+   "sillabogramma": 12
+  },
+  "cooc_line_top\u001fAB003": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_line_top\u001fAB004": {
+   "logogramma": 8,
+   "sillabogramma": 70
+  },
+  "cooc_line_top\u001fAB006": {
+   "logogramma": 1,
+   "sillabogramma": 24
+  },
+  "cooc_line_top\u001fAB007": {
+   "logogramma": 1,
+   "sillabogramma": 17
+  },
+  "cooc_line_top\u001fAB008": {
+   "logogramma": 7,
+   "sillabogramma": 64
+  },
+  "cooc_line_top\u001fAB009": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "cooc_line_top\u001fAB010": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAB013": {
+   "logogramma": 1,
+   "sillabogramma": 0
+  },
+  "cooc_line_top\u001fAB016": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_line_top\u001fAB017": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "cooc_line_top\u001fAB021M": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "cooc_line_top\u001fAB022": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAB027": {
+   "logogramma": 1,
+   "sillabogramma": 23
+  },
+  "cooc_line_top\u001fAB028": {
+   "logogramma": 7,
+   "sillabogramma": 121
+  },
+  "cooc_line_top\u001fAB029": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fAB030": {
+   "logogramma": 1,
+   "sillabogramma": 35
+  },
+  "cooc_line_top\u001fAB031": {
+   "logogramma": 8,
+   "sillabogramma": 36
+  },
+  "cooc_line_top\u001fAB037": {
+   "logogramma": 2,
+   "sillabogramma": 15
+  },
+  "cooc_line_top\u001fAB038": {
+   "logogramma": 1,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fAB039": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_line_top\u001fAB041": {
+   "logogramma": 6,
+   "sillabogramma": 133
+  },
+  "cooc_line_top\u001fAB044": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAB046": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAB047": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_line_top\u001fAB050": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fAB051": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_line_top\u001fAB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAB054": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAB057": {
+   "logogramma": 5,
+   "sillabogramma": 52
+  },
+  "cooc_line_top\u001fAB058": {
+   "logogramma": 1,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fAB059": {
+   "logogramma": 3,
+   "sillabogramma": 26
+  },
+  "cooc_line_top\u001fAB060": {
+   "logogramma": 1,
+   "sillabogramma": 19
+  },
+  "cooc_line_top\u001fAB061": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAB065": {
+   "logogramma": 1,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fAB066": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "cooc_line_top\u001fAB067": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "cooc_line_top\u001fAB069": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAB073": {
+   "logogramma": 1,
+   "sillabogramma": 14
+  },
+  "cooc_line_top\u001fAB074": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_line_top\u001fAB076": {
+   "logogramma": 1,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAB077": {
+   "logogramma": 8,
+   "sillabogramma": 145
+  },
+  "cooc_line_top\u001fAB079": {
+   "logogramma": 1,
+   "sillabogramma": 0
+  },
+  "cooc_line_top\u001fAB080": {
+   "logogramma": 1,
+   "sillabogramma": 6
+  },
+  "cooc_line_top\u001fAB081": {
+   "logogramma": 10,
+   "sillabogramma": 70
+  },
+  "cooc_line_top\u001fAB085": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_line_top\u001fAB120": {
+   "logogramma": 0,
+   "sillabogramma": 42
+  },
+  "cooc_line_top\u001fAB123": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAB131A": {
+   "logogramma": 0,
+   "sillabogramma": 16
+  },
+  "cooc_line_top\u001fAB180": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAB188": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_line_top\u001fAEGEAN-1": {
+   "logogramma": 34,
+   "sillabogramma": 686
+  },
+  "cooc_line_top\u001fAEGEAN-10": {
+   "logogramma": 20,
+   "sillabogramma": 248
+  },
+  "cooc_line_top\u001fAEGEAN-100": {
+   "logogramma": 1,
+   "sillabogramma": 20
+  },
+  "cooc_line_top\u001fAEGEAN-1000": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAEGEAN-2": {
+   "logogramma": 11,
+   "sillabogramma": 313
+  },
+  "cooc_line_top\u001fAEGEAN-20": {
+   "logogramma": 0,
+   "sillabogramma": 82
+  },
+  "cooc_line_top\u001fAEGEAN-200": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_line_top\u001fAEGEAN-3": {
+   "logogramma": 10,
+   "sillabogramma": 161
+  },
+  "cooc_line_top\u001fAEGEAN-30": {
+   "logogramma": 0,
+   "sillabogramma": 25
+  },
+  "cooc_line_top\u001fAEGEAN-300": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAEGEAN-3000": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_line_top\u001fAEGEAN-4": {
+   "logogramma": 9,
+   "sillabogramma": 134
+  },
+  "cooc_line_top\u001fAEGEAN-40": {
+   "logogramma": 0,
+   "sillabogramma": 16
+  },
+  "cooc_line_top\u001fAEGEAN-400": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fAEGEAN-5": {
+   "logogramma": 3,
+   "sillabogramma": 166
+  },
+  "cooc_line_top\u001fAEGEAN-50": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "cooc_line_top\u001fAEGEAN-6": {
+   "logogramma": 2,
+   "sillabogramma": 98
+  },
+  "cooc_line_top\u001fAEGEAN-60": {
+   "logogramma": 1,
+   "sillabogramma": 18
+  },
+  "cooc_line_top\u001fAEGEAN-7": {
+   "logogramma": 2,
+   "sillabogramma": 51
+  },
+  "cooc_line_top\u001fAEGEAN-70": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_line_top\u001fAEGEAN-8": {
+   "logogramma": 1,
+   "sillabogramma": 34
+  },
+  "cooc_line_top\u001fAEGEAN-9": {
+   "logogramma": 1,
+   "sillabogramma": 5
+  },
+  "cooc_line_top\u001fAEGEAN-90": {
+   "logogramma": 1,
+   "sillabogramma": 1
+  },
+  "cooc_line_top\u001fnone": {
+   "logogramma": 30,
+   "sillabogramma": 2272
+  },
+  "cooc_tab_top\u001fA100-102": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fA301": {
+   "logogramma": 0,
+   "sillabogramma": 72
+  },
+  "cooc_tab_top\u001fA303": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "cooc_tab_top\u001fA320": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_tab_top\u001fA357": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA501": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fA565": {
+   "logogramma": 1,
+   "sillabogramma": 0
+  },
+  "cooc_tab_top\u001fA582": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA615": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fA624": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_tab_top\u001fA640": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fA651": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA661": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA662": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA664": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fA703": {
+   "logogramma": 1,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA704": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "cooc_tab_top\u001fA707": {
+   "logogramma": 0,
+   "sillabogramma": 35
+  },
+  "cooc_tab_top\u001fA708": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fA709-2": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fA709-4": {
+   "logogramma": 1,
+   "sillabogramma": 0
+  },
+  "cooc_tab_top\u001fA710": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fA712": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_tab_top\u001fA732": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fAB001": {
+   "logogramma": 2,
+   "sillabogramma": 20
+  },
+  "cooc_tab_top\u001fAB002": {
+   "logogramma": 3,
+   "sillabogramma": 27
+  },
+  "cooc_tab_top\u001fAB003": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "cooc_tab_top\u001fAB004": {
+   "logogramma": 2,
+   "sillabogramma": 32
+  },
+  "cooc_tab_top\u001fAB006": {
+   "logogramma": 0,
+   "sillabogramma": 29
+  },
+  "cooc_tab_top\u001fAB007": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "cooc_tab_top\u001fAB008": {
+   "logogramma": 9,
+   "sillabogramma": 189
+  },
+  "cooc_tab_top\u001fAB009": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "cooc_tab_top\u001fAB017": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "cooc_tab_top\u001fAB021F": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fAB022": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fAB022F": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fAB024": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fAB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fAB027": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "cooc_tab_top\u001fAB028": {
+   "logogramma": 1,
+   "sillabogramma": 124
+  },
+  "cooc_tab_top\u001fAB030": {
+   "logogramma": 1,
+   "sillabogramma": 28
+  },
+  "cooc_tab_top\u001fAB031": {
+   "logogramma": 2,
+   "sillabogramma": 5
+  },
+  "cooc_tab_top\u001fAB037": {
+   "logogramma": 0,
+   "sillabogramma": 26
+  },
+  "cooc_tab_top\u001fAB038": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fAB041": {
+   "logogramma": 4,
+   "sillabogramma": 198
+  },
+  "cooc_tab_top\u001fAB050": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fAB051": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_tab_top\u001fAB054": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fAB057": {
+   "logogramma": 2,
+   "sillabogramma": 65
+  },
+  "cooc_tab_top\u001fAB059": {
+   "logogramma": 1,
+   "sillabogramma": 34
+  },
+  "cooc_tab_top\u001fAB060": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "cooc_tab_top\u001fAB061": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fAB065": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_tab_top\u001fAB067": {
+   "logogramma": 0,
+   "sillabogramma": 24
+  },
+  "cooc_tab_top\u001fAB073": {
+   "logogramma": 1,
+   "sillabogramma": 16
+  },
+  "cooc_tab_top\u001fAB077": {
+   "logogramma": 12,
+   "sillabogramma": 435
+  },
+  "cooc_tab_top\u001fAB080": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "cooc_tab_top\u001fAB081": {
+   "logogramma": 37,
+   "sillabogramma": 568
+  },
+  "cooc_tab_top\u001fAB085": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "cooc_tab_top\u001fAB120": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fAB131A": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "cooc_tab_top\u001fAB180": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "cooc_tab_top\u001fAB188": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "cooc_tab_top\u001fAEGEAN-1": {
+   "logogramma": 106,
+   "sillabogramma": 1993
+  },
+  "cooc_tab_top\u001fAEGEAN-10": {
+   "logogramma": 5,
+   "sillabogramma": 83
+  },
+  "cooc_tab_top\u001fAEGEAN-2": {
+   "logogramma": 13,
+   "sillabogramma": 248
+  },
+  "cooc_tab_top\u001fAEGEAN-20": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "cooc_tab_top\u001fAEGEAN-200": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fAEGEAN-3": {
+   "logogramma": 0,
+   "sillabogramma": 31
+  },
+  "cooc_tab_top\u001fAEGEAN-4": {
+   "logogramma": 2,
+   "sillabogramma": 14
+  },
+  "cooc_tab_top\u001fAEGEAN-40": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "cooc_tab_top\u001fAEGEAN-5": {
+   "logogramma": 1,
+   "sillabogramma": 25
+  },
+  "cooc_tab_top\u001fAEGEAN-6": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "cooc_tab_top\u001fAEGEAN-60": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fAEGEAN-7": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "cooc_tab_top\u001fAEGEAN-8": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "cooc_tab_top\u001fnone": {
+   "logogramma": 15,
+   "sillabogramma": 1464
+  },
+  "cooc_tab_n_b\u001fn<=10": {
+   "logogramma": 38,
+   "sillabogramma": 671
+  },
+  "cooc_tab_n_b\u001fn<=20": {
+   "logogramma": 72,
+   "sillabogramma": 1599
+  },
+  "cooc_tab_n_b\u001fn<=3": {
+   "logogramma": 38,
+   "sillabogramma": 2019
+  },
+  "cooc_tab_n_b\u001fn<=5": {
+   "logogramma": 9,
+   "sillabogramma": 336
+  },
+  "cooc_tab_n_b\u001fn>20": {
+   "logogramma": 65,
+   "sillabogramma": 1379
+  },
+  "ng_prev\u001fA028B": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fA301": {
+   "logogramma": 0,
+   "sillabogramma": 28
+  },
+  "ng_prev\u001fA305": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_prev\u001fA306": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_prev\u001fA307": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA309A": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fA309B": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_prev\u001fA309C": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_prev\u001fA310": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_prev\u001fA312": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_prev\u001fA314": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fA317": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA318": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA322": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA323": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fA324": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_prev\u001fA325": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fA327": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA328": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA333": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_prev\u001fA339": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA342": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA348": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA349": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA352": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_prev\u001fA355": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA358": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA363": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA402-VAS": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_prev\u001fA415-VAS": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA416-VAS": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA529": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_prev\u001fA531": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA532": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA539": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA554": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA559": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA638": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA802": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fA805": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fAB001": {
+   "logogramma": 0,
+   "sillabogramma": 106
+  },
+  "ng_prev\u001fAB002": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_prev\u001fAB003": {
+   "logogramma": 0,
+   "sillabogramma": 62
+  },
+  "ng_prev\u001fAB004": {
+   "logogramma": 0,
+   "sillabogramma": 41
+  },
+  "ng_prev\u001fAB005": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "ng_prev\u001fAB006": {
+   "logogramma": 0,
+   "sillabogramma": 90
+  },
+  "ng_prev\u001fAB007": {
+   "logogramma": 0,
+   "sillabogramma": 64
+  },
+  "ng_prev\u001fAB008": {
+   "logogramma": 0,
+   "sillabogramma": 167
+  },
+  "ng_prev\u001fAB009": {
+   "logogramma": 0,
+   "sillabogramma": 27
+  },
+  "ng_prev\u001fAB010": {
+   "logogramma": 0,
+   "sillabogramma": 51
+  },
+  "ng_prev\u001fAB011": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_prev\u001fAB013": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_prev\u001fAB016": {
+   "logogramma": 0,
+   "sillabogramma": 37
+  },
+  "ng_prev\u001fAB017": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_prev\u001fAB021": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fAB021F": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_prev\u001fAB022F": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fAB023": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_prev\u001fAB024": {
+   "logogramma": 0,
+   "sillabogramma": 15
+  },
+  "ng_prev\u001fAB026": {
+   "logogramma": 0,
+   "sillabogramma": 47
+  },
+  "ng_prev\u001fAB027": {
+   "logogramma": 0,
+   "sillabogramma": 51
+  },
+  "ng_prev\u001fAB028": {
+   "logogramma": 0,
+   "sillabogramma": 128
+  },
+  "ng_prev\u001fAB029": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_prev\u001fAB030": {
+   "logogramma": 0,
+   "sillabogramma": 36
+  },
+  "ng_prev\u001fAB031": {
+   "logogramma": 0,
+   "sillabogramma": 111
+  },
+  "ng_prev\u001fAB034": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_prev\u001fAB037": {
+   "logogramma": 0,
+   "sillabogramma": 50
+  },
+  "ng_prev\u001fAB038": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_prev\u001fAB039": {
+   "logogramma": 0,
+   "sillabogramma": 39
+  },
+  "ng_prev\u001fAB040": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_prev\u001fAB041": {
+   "logogramma": 0,
+   "sillabogramma": 81
+  },
+  "ng_prev\u001fAB044": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_prev\u001fAB045": {
+   "logogramma": 0,
+   "sillabogramma": 21
+  },
+  "ng_prev\u001fAB046": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_prev\u001fAB047": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_prev\u001fAB048": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fAB049": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fAB050": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_prev\u001fAB051": {
+   "logogramma": 0,
+   "sillabogramma": 48
+  },
+  "ng_prev\u001fAB053": {
+   "logogramma": 0,
+   "sillabogramma": 57
+  },
+  "ng_prev\u001fAB054": {
+   "logogramma": 0,
+   "sillabogramma": 32
+  },
+  "ng_prev\u001fAB055": {
+   "logogramma": 0,
+   "sillabogramma": 35
+  },
+  "ng_prev\u001fAB056": {
+   "logogramma": 0,
+   "sillabogramma": 29
+  },
+  "ng_prev\u001fAB057": {
+   "logogramma": 0,
+   "sillabogramma": 92
+  },
+  "ng_prev\u001fAB058": {
+   "logogramma": 0,
+   "sillabogramma": 31
+  },
+  "ng_prev\u001fAB059": {
+   "logogramma": 0,
+   "sillabogramma": 98
+  },
+  "ng_prev\u001fAB060": {
+   "logogramma": 0,
+   "sillabogramma": 57
+  },
+  "ng_prev\u001fAB061": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_prev\u001fAB065": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "ng_prev\u001fAB066": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_prev\u001fAB067": {
+   "logogramma": 0,
+   "sillabogramma": 85
+  },
+  "ng_prev\u001fAB069": {
+   "logogramma": 0,
+   "sillabogramma": 37
+  },
+  "ng_prev\u001fAB070": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_prev\u001fAB073": {
+   "logogramma": 0,
+   "sillabogramma": 57
+  },
+  "ng_prev\u001fAB076": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_prev\u001fAB077": {
+   "logogramma": 0,
+   "sillabogramma": 77
+  },
+  "ng_prev\u001fAB078": {
+   "logogramma": 0,
+   "sillabogramma": 29
+  },
+  "ng_prev\u001fAB079": {
+   "logogramma": 0,
+   "sillabogramma": 21
+  },
+  "ng_prev\u001fAB080": {
+   "logogramma": 0,
+   "sillabogramma": 76
+  },
+  "ng_prev\u001fAB081": {
+   "logogramma": 0,
+   "sillabogramma": 123
+  },
+  "ng_prev\u001fAB085": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_prev\u001fAB086": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_prev\u001fAB118": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_prev\u001fAB123": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_prev\u001fAB164": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_prev\u001fAB180": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_prev\u001fAB188": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_prev\u001fsingle": {
+   "logogramma": 222,
+   "sillabogramma": 2127
+  },
+  "ng_prev\u001funit_start": {
+   "logogramma": 0,
+   "sillabogramma": 1326
+  },
+  "ng_next\u001fA028B": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA301": {
+   "logogramma": 0,
+   "sillabogramma": 28
+  },
+  "ng_next\u001fA303": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fA304": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fA305": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_next\u001fA306": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_next\u001fA307": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA308": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fA310": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_next\u001fA312": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA314": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fA317": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA319": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA321": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fA323": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fA325": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_next\u001fA328": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA329": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA331": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fA342": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA344": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA345": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA349": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA350": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA351": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA353": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA354": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA361": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA362": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA363": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA516": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA541": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA568": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA569": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA574": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_next\u001fA578": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA582": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA588": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA602": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA622": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA626": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA802": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fA805": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB001": {
+   "logogramma": 0,
+   "sillabogramma": 69
+  },
+  "ng_next\u001fAB002": {
+   "logogramma": 0,
+   "sillabogramma": 86
+  },
+  "ng_next\u001fAB003": {
+   "logogramma": 0,
+   "sillabogramma": 48
+  },
+  "ng_next\u001fAB004": {
+   "logogramma": 0,
+   "sillabogramma": 74
+  },
+  "ng_next\u001fAB005": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "ng_next\u001fAB006": {
+   "logogramma": 0,
+   "sillabogramma": 133
+  },
+  "ng_next\u001fAB007": {
+   "logogramma": 0,
+   "sillabogramma": 62
+  },
+  "ng_next\u001fAB008": {
+   "logogramma": 0,
+   "sillabogramma": 22
+  },
+  "ng_next\u001fAB009": {
+   "logogramma": 0,
+   "sillabogramma": 50
+  },
+  "ng_next\u001fAB010": {
+   "logogramma": 0,
+   "sillabogramma": 24
+  },
+  "ng_next\u001fAB011": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fAB013": {
+   "logogramma": 0,
+   "sillabogramma": 34
+  },
+  "ng_next\u001fAB016": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_next\u001fAB017": {
+   "logogramma": 0,
+   "sillabogramma": 32
+  },
+  "ng_next\u001fAB021F": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_next\u001fAB022F": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB022M": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB023": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_next\u001fAB024": {
+   "logogramma": 0,
+   "sillabogramma": 44
+  },
+  "ng_next\u001fAB026": {
+   "logogramma": 0,
+   "sillabogramma": 68
+  },
+  "ng_next\u001fAB027": {
+   "logogramma": 0,
+   "sillabogramma": 93
+  },
+  "ng_next\u001fAB028": {
+   "logogramma": 0,
+   "sillabogramma": 68
+  },
+  "ng_next\u001fAB029": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_next\u001fAB030": {
+   "logogramma": 0,
+   "sillabogramma": 53
+  },
+  "ng_next\u001fAB031": {
+   "logogramma": 0,
+   "sillabogramma": 74
+  },
+  "ng_next\u001fAB034": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_next\u001fAB037": {
+   "logogramma": 0,
+   "sillabogramma": 83
+  },
+  "ng_next\u001fAB038": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_next\u001fAB039": {
+   "logogramma": 0,
+   "sillabogramma": 35
+  },
+  "ng_next\u001fAB040": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_next\u001fAB041": {
+   "logogramma": 0,
+   "sillabogramma": 73
+  },
+  "ng_next\u001fAB044": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "ng_next\u001fAB045": {
+   "logogramma": 0,
+   "sillabogramma": 26
+  },
+  "ng_next\u001fAB046": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_next\u001fAB047": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fAB048": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB049": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fAB050": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_next\u001fAB051": {
+   "logogramma": 0,
+   "sillabogramma": 50
+  },
+  "ng_next\u001fAB053": {
+   "logogramma": 0,
+   "sillabogramma": 64
+  },
+  "ng_next\u001fAB054": {
+   "logogramma": 0,
+   "sillabogramma": 31
+  },
+  "ng_next\u001fAB055": {
+   "logogramma": 0,
+   "sillabogramma": 48
+  },
+  "ng_next\u001fAB056": {
+   "logogramma": 0,
+   "sillabogramma": 29
+  },
+  "ng_next\u001fAB057": {
+   "logogramma": 0,
+   "sillabogramma": 90
+  },
+  "ng_next\u001fAB058": {
+   "logogramma": 0,
+   "sillabogramma": 37
+  },
+  "ng_next\u001fAB059": {
+   "logogramma": 0,
+   "sillabogramma": 100
+  },
+  "ng_next\u001fAB060": {
+   "logogramma": 0,
+   "sillabogramma": 92
+  },
+  "ng_next\u001fAB061": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_next\u001fAB065": {
+   "logogramma": 0,
+   "sillabogramma": 28
+  },
+  "ng_next\u001fAB066": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_next\u001fAB067": {
+   "logogramma": 0,
+   "sillabogramma": 62
+  },
+  "ng_next\u001fAB069": {
+   "logogramma": 0,
+   "sillabogramma": 43
+  },
+  "ng_next\u001fAB070": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_next\u001fAB073": {
+   "logogramma": 0,
+   "sillabogramma": 67
+  },
+  "ng_next\u001fAB076": {
+   "logogramma": 0,
+   "sillabogramma": 46
+  },
+  "ng_next\u001fAB077": {
+   "logogramma": 0,
+   "sillabogramma": 69
+  },
+  "ng_next\u001fAB078": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "ng_next\u001fAB079": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "ng_next\u001fAB080": {
+   "logogramma": 0,
+   "sillabogramma": 74
+  },
+  "ng_next\u001fAB081": {
+   "logogramma": 0,
+   "sillabogramma": 47
+  },
+  "ng_next\u001fAB082": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB085": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fAB086": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fAB118": {
+   "logogramma": 0,
+   "sillabogramma": 21
+  },
+  "ng_next\u001fAB123": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_next\u001fAB164": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB180": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_next\u001fAB188": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_next\u001fsingle": {
+   "logogramma": 222,
+   "sillabogramma": 2127
+  },
+  "ng_next\u001funit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1326
+  },
+  "ng_pair\u001fA028B|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fA028B|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_pair\u001fA301|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA301|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001fA305|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA305|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fA306|AB046": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fA306|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA306|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA306|AB066": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA306|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA306|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fA307|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309A|AB050": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309A|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309A|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309A|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309B|AB050": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309B|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309C|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA309C|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA310|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fA312|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA312|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fA314|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA314|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fA317|A353": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA318|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA322|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA323|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fA324|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fA325|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fA327|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA328|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA333|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA333|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA333|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA339|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA342|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA348|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA349|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA352|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fA355|A354": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA358|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA363|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA402-VAS|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fA402-VAS|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA415-VAS|AB050": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA416-VAS|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA529|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fA531|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA532|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA539|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA554|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA559|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA638|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA802|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fA805|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB001|A301": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|A329": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB001|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB001|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB001|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB001|AB029": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB001|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB001|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB001|AB049": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB001|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB001|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB001|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB001|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 61
+  },
+  "ng_pair\u001fAB002|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB002|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB002|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_pair\u001fAB003|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB003|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB003|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB003|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB003|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB003|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB003|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB003|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB003|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB003|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 26
+  },
+  "ng_pair\u001fAB004|A307": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB004|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB004|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB004|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB004|AB029": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB004|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB004|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB004|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB004|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB004|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB004|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 27
+  },
+  "ng_pair\u001fAB005|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB005|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB005|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB005|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB005|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB005|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB006|A301": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB006|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB006|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001fAB006|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB006|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB006|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB046": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB006|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB006|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 56
+  },
+  "ng_pair\u001fAB007|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB007|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB007|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB007|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB007|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB007|AB016": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB007|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB007|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB070": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB007|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB007|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 27
+  },
+  "ng_pair\u001fAB008|A349": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|A350": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB008|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB008|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB021F": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB008|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_pair\u001fAB008|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB008|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB050": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB008|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB008|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB008|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB008|AB070": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB008|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB008|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|AB123": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB008|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 53
+  },
+  "ng_pair\u001fAB009|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB009|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB021F": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB009|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB009|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB009|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|AB085": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB009|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "ng_pair\u001fAB010|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB010|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB010|AB021F": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB010|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB010|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB040": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB010|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB010|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_pair\u001fAB010|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB010|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "ng_pair\u001fAB011|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB011|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB011|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB011|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB013|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB013|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB013|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB013|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_pair\u001fAB016|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB016|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB016|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB016|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB047": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB016|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB016|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB016|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 15
+  },
+  "ng_pair\u001fAB017|A310": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB017|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB017|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB017|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB017|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_pair\u001fAB021F|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB021F|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB021F|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB021F|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB021F|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB021F|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB021|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB022F|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB023|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB023|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB024|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB024|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB024|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB024|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "ng_pair\u001fAB026|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB026|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB026|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB026|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB026|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB026|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB026|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB026|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB026|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB026|AB070": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB026|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 31
+  },
+  "ng_pair\u001fAB027|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB027|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB027|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB027|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB027|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB027|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB027|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB027|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB027|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB027|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 31
+  },
+  "ng_pair\u001fAB028|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB028|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB028|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB028|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB028|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB028|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB028|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB040": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB028|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "ng_pair\u001fAB028|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB028|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB028|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB028|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB028|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB028|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB028|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 63
+  },
+  "ng_pair\u001fAB029|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB029|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB029|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB030|A363": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB030|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB030|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB030|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB030|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB030|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB030|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 29
+  },
+  "ng_pair\u001fAB031|A325": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|A802": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB031|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 11
+  },
+  "ng_pair\u001fAB031|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB031|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB031|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB031|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_pair\u001fAB031|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB031|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB031|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 62
+  },
+  "ng_pair\u001fAB034|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB034|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB034|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB034|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB034|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB037|A319": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB037|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB037|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB037|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB037|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB037|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB037|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB037|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 23
+  },
+  "ng_pair\u001fAB038|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB038|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB038|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB038|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB038|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB039|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB039|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB039|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB039|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB039|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB039|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_pair\u001fAB040|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB040|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB041|A301": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB041|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB041|AB011": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB041|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB041|AB034": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB041|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB041|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB041|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB041|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB041|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 44
+  },
+  "ng_pair\u001fAB044|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB044|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB044|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB044|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB044|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB044|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB044|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB045|A323": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB045|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB045|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_pair\u001fAB046|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB046|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB047|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB047|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB047|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB048|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB049|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB050|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB050|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB050|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB051|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB051|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB051|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB051|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB051|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB040": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB051|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB051|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB051|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 15
+  },
+  "ng_pair\u001fAB053|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB016": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB053|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB053|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB046": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB053|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB053|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB053|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 33
+  },
+  "ng_pair\u001fAB054|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB054|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB054|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB054|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB054|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB054|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB054|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB054|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 22
+  },
+  "ng_pair\u001fAB055|A331": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB055|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB055|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB055|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB055|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB055|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB055|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB055|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 23
+  },
+  "ng_pair\u001fAB056|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB056|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB056|AB040": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB056|AB047": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB056|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB056|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB056|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB056|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "ng_pair\u001fAB057|A321": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB057|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB057|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB016": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB057|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_pair\u001fAB057|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB048": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB057|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB057|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB057|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB057|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB057|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB057|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 47
+  },
+  "ng_pair\u001fAB058|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB058|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|AB188": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB058|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "ng_pair\u001fAB059|A301": {
+   "logogramma": 0,
+   "sillabogramma": 13
+  },
+  "ng_pair\u001fAB059|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB059|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB059|AB011": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB059|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB059|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB059|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB059|AB046": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB059|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB059|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB059|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB059|AB123": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB059|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 43
+  },
+  "ng_pair\u001fAB060|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB060|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB060|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB060|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB060|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB060|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB060|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 36
+  },
+  "ng_pair\u001fAB061|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB061|AB016": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB061|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB061|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB061|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB061|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB061|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB065|A028B": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB065|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB065|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB065|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB065|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB065|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_pair\u001fAB066|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB066|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB066|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB067|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB067|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB067|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB067|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB067|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB067|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001fAB067|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB066": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB067|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB067|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB067|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 42
+  },
+  "ng_pair\u001fAB069|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB069|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB029": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB069|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB069|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB069|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 17
+  },
+  "ng_pair\u001fAB070|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB070|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB070|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB070|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB070|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB070|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB073|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB073|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB073|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB073|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB073|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB073|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB073|AB061": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB073|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB073|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 28
+  },
+  "ng_pair\u001fAB076|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB076|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB076|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_pair\u001fAB077|A310": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB077|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB077|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001fAB077|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB077|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB077|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 35
+  },
+  "ng_pair\u001fAB078|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB078|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB050": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB078|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB078|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB078|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_pair\u001fAB079|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB079|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB079|AB029": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB079|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB079|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB079|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB079|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB079|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 12
+  },
+  "ng_pair\u001fAB080|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB080|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB080|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB080|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB080|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB080|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB080|AB040": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB080|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001fAB080|AB066": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB080|AB085": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB080|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 42
+  },
+  "ng_pair\u001fAB081|A361": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB081|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB081|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001fAB081|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB081|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB081|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB081|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_pair\u001fAB081|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB081|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB081|AB070": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB081|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 72
+  },
+  "ng_pair\u001fAB085|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB085|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB085|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB085|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB086|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB086|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB086|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fAB118|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB118|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB118|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001fAB123|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001fAB164|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB164|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB180|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB188|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001fAB188|unit_end": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001fsingle|single": {
+   "logogramma": 222,
+   "sillabogramma": 2127
+  },
+  "ng_pair\u001funit_start|A301": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001funit_start|A303": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|A304": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|A305": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001funit_start|A306": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|A308": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|A310": {
+   "logogramma": 0,
+   "sillabogramma": 7
+  },
+  "ng_pair\u001funit_start|A312": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A314": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|A317": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A321": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|A323": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A325": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|A328": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A331": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A342": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A344": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A345": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A351": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A362": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A516": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A541": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A568": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A569": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A574": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|A578": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A582": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A588": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A602": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A622": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A626": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|A805": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|AB001": {
+   "logogramma": 0,
+   "sillabogramma": 42
+  },
+  "ng_pair\u001funit_start|AB002": {
+   "logogramma": 0,
+   "sillabogramma": 70
+  },
+  "ng_pair\u001funit_start|AB003": {
+   "logogramma": 0,
+   "sillabogramma": 32
+  },
+  "ng_pair\u001funit_start|AB004": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "ng_pair\u001funit_start|AB005": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001funit_start|AB006": {
+   "logogramma": 0,
+   "sillabogramma": 56
+  },
+  "ng_pair\u001funit_start|AB007": {
+   "logogramma": 0,
+   "sillabogramma": 45
+  },
+  "ng_pair\u001funit_start|AB008": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|AB009": {
+   "logogramma": 0,
+   "sillabogramma": 17
+  },
+  "ng_pair\u001funit_start|AB010": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001funit_start|AB011": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|AB013": {
+   "logogramma": 0,
+   "sillabogramma": 16
+  },
+  "ng_pair\u001funit_start|AB016": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001funit_start|AB017": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001funit_start|AB021F": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001funit_start|AB022F": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|AB022M": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|AB023": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|AB024": {
+   "logogramma": 0,
+   "sillabogramma": 8
+  },
+  "ng_pair\u001funit_start|AB026": {
+   "logogramma": 0,
+   "sillabogramma": 46
+  },
+  "ng_pair\u001funit_start|AB027": {
+   "logogramma": 0,
+   "sillabogramma": 45
+  },
+  "ng_pair\u001funit_start|AB028": {
+   "logogramma": 0,
+   "sillabogramma": 21
+  },
+  "ng_pair\u001funit_start|AB029": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|AB030": {
+   "logogramma": 0,
+   "sillabogramma": 26
+  },
+  "ng_pair\u001funit_start|AB031": {
+   "logogramma": 0,
+   "sillabogramma": 48
+  },
+  "ng_pair\u001funit_start|AB034": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|AB037": {
+   "logogramma": 0,
+   "sillabogramma": 39
+  },
+  "ng_pair\u001funit_start|AB038": {
+   "logogramma": 0,
+   "sillabogramma": 6
+  },
+  "ng_pair\u001funit_start|AB039": {
+   "logogramma": 0,
+   "sillabogramma": 24
+  },
+  "ng_pair\u001funit_start|AB040": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|AB041": {
+   "logogramma": 0,
+   "sillabogramma": 40
+  },
+  "ng_pair\u001funit_start|AB044": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|AB045": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_pair\u001funit_start|AB046": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|AB047": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|AB049": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|AB050": {
+   "logogramma": 0,
+   "sillabogramma": 5
+  },
+  "ng_pair\u001funit_start|AB051": {
+   "logogramma": 0,
+   "sillabogramma": 38
+  },
+  "ng_pair\u001funit_start|AB053": {
+   "logogramma": 0,
+   "sillabogramma": 38
+  },
+  "ng_pair\u001funit_start|AB054": {
+   "logogramma": 0,
+   "sillabogramma": 9
+  },
+  "ng_pair\u001funit_start|AB055": {
+   "logogramma": 0,
+   "sillabogramma": 24
+  },
+  "ng_pair\u001funit_start|AB056": {
+   "logogramma": 0,
+   "sillabogramma": 18
+  },
+  "ng_pair\u001funit_start|AB057": {
+   "logogramma": 0,
+   "sillabogramma": 35
+  },
+  "ng_pair\u001funit_start|AB058": {
+   "logogramma": 0,
+   "sillabogramma": 20
+  },
+  "ng_pair\u001funit_start|AB059": {
+   "logogramma": 0,
+   "sillabogramma": 56
+  },
+  "ng_pair\u001funit_start|AB060": {
+   "logogramma": 0,
+   "sillabogramma": 35
+  },
+  "ng_pair\u001funit_start|AB061": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|AB065": {
+   "logogramma": 0,
+   "sillabogramma": 14
+  },
+  "ng_pair\u001funit_start|AB066": {
+   "logogramma": 0,
+   "sillabogramma": 4
+  },
+  "ng_pair\u001funit_start|AB067": {
+   "logogramma": 0,
+   "sillabogramma": 39
+  },
+  "ng_pair\u001funit_start|AB069": {
+   "logogramma": 0,
+   "sillabogramma": 26
+  },
+  "ng_pair\u001funit_start|AB070": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|AB073": {
+   "logogramma": 0,
+   "sillabogramma": 36
+  },
+  "ng_pair\u001funit_start|AB076": {
+   "logogramma": 0,
+   "sillabogramma": 39
+  },
+  "ng_pair\u001funit_start|AB077": {
+   "logogramma": 0,
+   "sillabogramma": 39
+  },
+  "ng_pair\u001funit_start|AB078": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_pair\u001funit_start|AB079": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_pair\u001funit_start|AB080": {
+   "logogramma": 0,
+   "sillabogramma": 32
+  },
+  "ng_pair\u001funit_start|AB081": {
+   "logogramma": 0,
+   "sillabogramma": 28
+  },
+  "ng_pair\u001funit_start|AB082": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|AB086": {
+   "logogramma": 0,
+   "sillabogramma": 2
+  },
+  "ng_pair\u001funit_start|AB118": {
+   "logogramma": 0,
+   "sillabogramma": 10
+  },
+  "ng_pair\u001funit_start|AB123": {
+   "logogramma": 0,
+   "sillabogramma": 3
+  },
+  "ng_pair\u001funit_start|AB164": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|AB180": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "ng_pair\u001funit_start|AB188": {
+   "logogramma": 0,
+   "sillabogramma": 1
+  },
+  "dist_pos_tab_b\u001fq1": {
+   "logogramma": 52,
+   "sillabogramma": 1154
+  },
+  "dist_pos_tab_b\u001fq2": {
+   "logogramma": 62,
+   "sillabogramma": 1338
+  },
+  "dist_pos_tab_b\u001fq3": {
+   "logogramma": 52,
+   "sillabogramma": 1138
+  },
+  "dist_pos_tab_b\u001fq4": {
+   "logogramma": 56,
+   "sillabogramma": 2374
+  },
+  "dist_line_rel_b\u001fq1": {
+   "logogramma": 46,
+   "sillabogramma": 830
+  },
+  "dist_line_rel_b\u001fq2": {
+   "logogramma": 63,
+   "sillabogramma": 1233
+  },
+  "dist_line_rel_b\u001fq3": {
+   "logogramma": 37,
+   "sillabogramma": 916
+  },
+  "dist_line_rel_b\u001fq4": {
+   "logogramma": 76,
+   "sillabogramma": 3025
+  },
+  "dist_site_logo_rate_b\u001frate<=0.01": {
+   "logogramma": 0,
+   "sillabogramma": 580
+  },
+  "dist_site_logo_rate_b\u001frate<=0.03": {
+   "logogramma": 58,
+   "sillabogramma": 1600
+  },
+  "dist_site_logo_rate_b\u001frate<=0.05": {
+   "logogramma": 152,
+   "sillabogramma": 3710
+  },
+  "dist_site_logo_rate_b\u001frate<=0.10": {
+   "logogramma": 11,
+   "sillabogramma": 112
+  },
+  "dist_site_logo_rate_b\u001frate>0.10": {
+   "logogramma": 1,
+   "sillabogramma": 2
+  }
+ }
+}

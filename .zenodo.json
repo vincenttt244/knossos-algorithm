@@ -1,0 +1,24 @@
+{
+  "creators": [
+    {
+      "name": "Vincenzo"
+    }
+  ],
+  "description": "Research platform for Linear A: explore the tablets of Bronze Age Crete, check administrative totals, compare signs, words, goods and editions, and test hypotheses on 1,712 real tablets (7,984 units, 11,025 tokens, 62 sites). 21 tools numbered 1-22 (no. 14 removed, never reused), including similar expressions even when damaged as candidates to check by hand, context hypotheses for symbols at level (b), and a careful small-site sign view with the raw figure always beside it. Command and notebooks are the main use; an optional local web interface offers interactive example tablets. Certain data, deterministic calculations and hypotheses are always kept separate and labelled. Small print: Linear A remains undeciphered and no invented translation is offered; warnings, provenance and three-level evaluation (corroborated, compatible but not proven, not supported) stay visible. Code MIT, documentation CC BY 4.0. Corpus transcriptions are not licensed by this project: GORILA (Godart and Olivier) via G. Douros / lineara.xyz by Robert Hogan, used only to retrieve the inscriptions and to be cited separately. SigLA, DAMOS, Younger and kaphtor data files are not redistributed. cross_corpus_2026-12-10/alignment.json contains only aggregated comparison outcomes and divergence lists derived from those sources, no third-party tablet texts.",
+  "keywords": [
+    "Linear A",
+    "Lineare A",
+    "epigraphy",
+    "Digital Humanities",
+    "computational epigraphy",
+    "Minoan Crete",
+    "Bronze Age",
+    "undeciphered script",
+    "research software"
+  ],
+  "license": "MIT",
+  "notes": "Creator full name, ORCID and affiliation to be completed by the author before the first archived release; they are intentionally not invented here. Public repository, homepage and DOI are not published yet; no URL or DOI is claimed. Documentation is CC BY 4.0 (see LICENSING.md); the corpus is not licensed by this project. Attribution to keep in every reuse: Robert Hogan, lineara.xyz, GORILA transcriptions by Godart and Olivier via G. Douros.",
+  "title": "Knossos Algorithm — Linear A",
+  "upload_type": "software",
+  "version": "0.1.0a1"
+}
