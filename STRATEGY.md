@@ -1,5 +1,5 @@
 # Knossos Algorithm — Strategia
-## Aggiornato: 2026-12-14 — Stato corrente e piano verso 94,0/100
+## Aggiornato: 2026-12-18 — Stato corrente e piano verso 94,0/100
 
 Stato corrente verificato: software di ricerca avanzato in beta solida,
 audit iniziale **84/100 complessivo** e **86/100 nucleo tecnico**;
@@ -14,10 +14,11 @@ interfaccia HTML solo luogo di test;
 `./check.sh` 522 controlli, 0 FAIL, 2 ambigui dichiarati. **Vercel è escluso proprio**:
 vecchia idea abbandonata, non via di lancio e non da condividere su
 GitHub. Cuore del progetto: comando `knossos`, notebook EN/IT e
-libreria Python. Copia pubblica snella locale, 62 file,
-ML selezionato solo prove chiave e report aggiornati; archivio completo
-separato, nessuna cancellazione decisa. Niente pubblicato senza
-decisione di Vincenzo.
+libreria Python. La repository GitHub pubblica contiene la copia
+snella; la versione `0.1.0` è pubblicata su PyPI. Zenodo non è ancora
+pubblicato. Ogni ulteriore pubblicazione resta soggetta alla decisione
+di Vincenzo. ML selezionato solo prove chiave e report aggiornati;
+archivio completo separato, nessuna cancellazione decisa.
 
 Le sezioni storiche seguenti restano come traccia delle decisioni,
 ma numeri e piani superati vanno letti alla luce di questo stato.
@@ -72,8 +73,10 @@ linguistica inventata, nessuna decifrazione affermata.
 - Licenze MIT / CC BY 4.0, CITATION.cff, menzione a Hogan,
   RESEARCH.md, prompt v0 pronto.
 
-**Non ancora fatto:**
-- Repo GitHub snella, Zenodo e PyPI: non ancora pubblicati.
+**Stato della pubblicazione:**
+- Completato: repository GitHub pubblica e pacchetto PyPI
+  `knossos-algorithm 0.1.0`.
+- Da fare: pubblicazione su Zenodo e assegnazione del DOI.
 - Vercel escluso proprio; HTML solo luogo di test.
 - Revisione esterna e collazione GORILA (di Vincenzo).
 - Domande di ricerca in RESEARCH.md non confermate da Vincenzo.
@@ -104,18 +107,13 @@ limiti dichiarati, nessuna decifrazione affermata.
   la letteratura prevede, non fallimenti di metodo.
 - Regola: nessun numero cambia senza prima/dopo verificato.
 
-### Fase B — Lanciare (prossima)
-1. Preparare il repo GitHub: README di lancio separato da
-   README_FIX.md, verifica .gitignore (corpus.db escluso),
-   checklist RESEARCH.md §8, licenze e citazione già pronte.
-   Niente pubblicato finché Vincenzo non decide.
-2. Preparare copia pubblica snella circa 62 file: ML selezionato,
-   report aggiornati, Vercel escluso, rimandi corretti; riverificare
-   controlli, pacchetto e notebook sulla copia.
-3. Prove reali fuori dal locale: `knossos init` da rete, browser,
-   CI Windows/macOS/Linux preparata in .github/workflows/check.yml (Windows/macOS non verificati finche non gira un runner reale), TestPyPI.
-4. Lancio pubblico solo dopo verifiche e decisioni di Vincenzo su
-   account, metadati, nome repository e versione.
+### Fase B — Lancio (repository GitHub e PyPI completati)
+- Completato: repository GitHub pubblica con copia snella e rilascio
+  PyPI `knossos-algorithm 0.1.0`.
+- Da fare: deposito Zenodo e revisione esterna con collazione GORILA,
+  entrambi in attesa delle decisioni e del lavoro di Vincenzo.
+- Ogni ulteriore pubblicazione o rilascio richiede l'autorizzazione
+  di Vincenzo.
 
 ### Fase C — Dopo il lancio
 - Monitorare uso ed errori, senza cambiare i numeri senza
@@ -168,11 +166,13 @@ limiti dichiarati, nessuna decifrazione affermata.
    rimozione da UI e API. I risultati negativi restano documentati
    nei report ML, non esposti come funzionalità.
 
-## 5. Decisioni che servono da Vincenzo
+## 5. Decisioni e attività aperte di Vincenzo
 
-- Approvare lista repo snella, account e metadati di pubblicazione.
+- Decidere deposito Zenodo, account e metadati; il DOI non è ancora
+  stato assegnato.
+- Eseguire la revisione esterna e la collazione GORILA delle quattro
+  discrepanze non spiegate (HT11A, HT46A, ZA15B, HT102).
 - Confermare o riscrivere le domande di ricerca in RESEARCH.md.
-- Data o condizione per il lancio pubblico.
 
 
 ## Distinzione 2026-12-12
