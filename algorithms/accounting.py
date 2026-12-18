@@ -217,6 +217,8 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
         n = len(known)
         rec["addendi"] = [_fs(x["value"]) for x in known]
         rec["somma_addendi"] = _fs(S)
+        rec["sum_known_S"] = _fs(S)
+        rec["n_segment_entries"] = len(seg)
         if deficits:
             rec["deficit_ki_ro_nel_segmento"] = [_fs(x["value"]) for x in deficits if x["value"] is not None]
         if unval:
@@ -241,8 +243,10 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
             S = S + kiro_sum
             rec["somma_addendi"] = _fs(S)
             rec["deficit_ki_ro_sommato"] = _fs(kiro_sum)
+        rec["sum_known_S"] = _fs(S)
         D = T - S
-        metrica = {"formula": "Δ = T − Σ vᵢ", "T": _fs(T), "somma": _fs(S), "delta": _fs(D)}
+        metrica = {"formula": "Δ = T − Σ vᵢ", "T": _fs(T), "somma": _fs(S),
+                   "sum_known_S": _fs(S), "n_segment_entries": len(seg), "delta": _fs(D)}
         rec["delta"] = _fs(D)
         if trunc:
             avvisi.append(f"r{e['line']}: lacune adiacenti a numerali in {trunc}: i valori visibili potrebbero essere troncati.")
@@ -251,7 +255,7 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
                 rec["stato"] = "esatto"
                 interp = ("somma delle voci + deficit ki-ro = totale dello scriba" if kiro_sum
                           else "somma dei valori visibili = totale dello scriba")
-            elif prev_before is not None and T - (S + prev_before) == 0:
+            elif len(items) + len(deficits) + len(missing) > 0 and prev_before is not None and T - (S + prev_before) == 0:
                 # Totale cumulativo: il ku-ro successivo totalizza anche il
                 # totale ku-ro precedente (es. HT127B r.10: 156 + 136 = 292;
                 # Younger 2023, citato nelle note kaphtor per HT127b). Non e'
