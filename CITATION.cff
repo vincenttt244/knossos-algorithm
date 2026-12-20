@@ -1,0 +1,26 @@
+
+cff-version: 1.2.0
+message: >-
+  If you use this software in your research, please cite it using
+  the metadata provided here.
+title: "Knossos Algorithm"
+authors:
+  - name: "Vincenzo"
+version: 0.1.0
+license: MIT
+repository-code: "https://github.com/vincenttt244/knossos-algorithm"
+abstract: >-
+  Research platform for the computational study of Linear A inscriptions
+  from Bronze Age Crete. It provides descriptive and deterministic tools
+  to explore tablets, signs, words, commodities, accounting totals and
+  editions, and to investigate contextual hypotheses. Certain data,
+  deterministic calculations and hypotheses are explicitly distinguished.
+keywords:
+  - Linear A
+  - Minoan
+  - Crete
+  - Aegean Bronze Age
+  - Computational epigraphy
+  - Digital humanities
+  - Research software
+  - Archaeological data
