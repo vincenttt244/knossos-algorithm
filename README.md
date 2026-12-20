@@ -350,7 +350,7 @@ interattivi, in inglese e in italiano.**
 - Homepage: non ancora pubblicata.
 - DOI Zenodo: non ancora pubblicato; nessun DOI è dichiarato.
 
-**Non è un sito statico.** Knossos Algorithm è software di ricerca
+**SITO WEB ANCORA IN SVILUPPO.** Knossos Algorithm è, per ora, un software di ricerca
 locale avanzato: prima comando, notebook e libreria Python.
 L'analisi gira sul computer del ricercatore, le tavolette interattive
 sono generate dal programma, provenienza del corpus e confronti tra
