@@ -16,9 +16,7 @@ and Italian.**
 
 - Version: `0.1.0` (first official release)
 - Author: Vincenzo
-- Repository: https://github.com/vincenttt244/knossos-algorithm
 - Website / deployment: not published yet.
-- GitHub description: *Knossos Algorithm is an open-source research platform for the computational study of Linear A inscriptions. It provides deterministic tools to explore tablets, signs, words, goods, totals and editions, keeping certain data, calculations and hypotheses explicitly separate.*
 - GitHub topics: `linear-a`, `minoan`, `crete`, `epigraphy`,
   `digital-humanities`, `computational-epigraphy`, `bronze-age`,
   `undeciphered-script`, `fastapi`, `research-software`
