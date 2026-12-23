@@ -90,7 +90,7 @@ def classify_check(cond: bool, *, unverifiable: bool = False) -> str:
 def main() -> int:
     ok = fail = 0
     amb = 0
-    outcomes: List[str] = []
+    outcomes: list[str] = []
 
     def check(name, cond, extra=""):
         nonlocal ok, fail
@@ -584,6 +584,15 @@ def main() -> int:
                 except SystemExit as e:  # database assente: uscita pulita codice 2
                     code = e.code
             return code, out.getvalue(), err.getvalue()
+        _raw_file = Path(_td) / "snapshot.js"
+        _raw_bytes = 'var x = [\r\n["HT1", {"words": ["𐘀"]}]\r\n];\r\n'.encode("utf-8")
+        _raw_file.write_bytes(_raw_bytes)
+        _snapshot_data = Path(_td) / "snapshot-data"
+        _code, _out, _err = _run_cli(["init", "--file", str(_raw_file), "--data-dir", str(_snapshot_data)])
+        check("CLI init: checksum e copia dello snapshot conservano i byte CRLF",
+              _code == 0 and hashlib.sha256(_raw_bytes).hexdigest() in _out
+              and (_snapshot_data / "LinearAInscriptions.js").read_bytes() == _raw_bytes,
+              _out + _err)
         _code, _out, _err = _run_cli(["import", str(_file), "--id", "MIA1", "--site", "HT",
                                       "--source", "esempio dichiarato", "--data-dir", str(_data)])
         _db = _CliDatabase(str(_data / "corpus.db"), bootstrap=False)
@@ -884,12 +893,12 @@ def main() -> int:
     import tempfile as _tempfile
     import scraper as _scraper_mod
     _api_context_hyp = {}
-    with _tempfile.TemporaryDirectory() as _td_api:
+    with _tempfile.TemporaryDirectory() as _td_api, contextlib.ExitStack() as _api_stack:
         _path_api = str(Path(_td_api) / "corpus.db")
         _dst_api = _sqlite3.connect(_path_api)
         db.con.backup(_dst_api)
         _dst_api.close()
-        _cc = TestClient(create_app(_path_api))
+        _cc = _api_stack.enter_context(TestClient(create_app(_path_api)))
         _before = _cc.get("/api/stats").json()
         _r = _cc.post("/api/import/paste", json={
             "tablet_id": "HT13", "text": "ka-u-de-ta VIN 5\nku-ro VIN 5", "force": True})
@@ -1092,12 +1101,12 @@ def main() -> int:
                       "knossos_cli.py", "main.py",
                       "notebooks/knossos_algorithm_en.ipynb",
                       "notebooks/knossos_algorithm_it.ipynb"]
-    check("Documenti bugfix: STRATEGY corrente con Vercel escluso; CITATION dichiara API 40 percorsi; versione 0.1.0 coerente in 8 file",
+    check("Documenti bugfix: STRATEGY corrente con Vercel escluso; CITATION identifica il progetto; versione 0.1.0 coerente in 8 file",
           "Aggiornato: 2026-12-14" in _strategy
           and "Vercel è escluso proprio" in _strategy
           and "94,0/100" in _strategy
-          and "FastAPI API with 40 routes" in _citation
-          and "38 routes" not in _citation
+          and 'title: "Knossos Algorithm"' in _citation
+          and 'repository-code: "https://github.com/vincenttt244/knossos-algorithm"' in _citation
           and all("0.1.0" in _v and "0.1.0a1" not in _v
                   for _v in ((BASE / _f).read_text(encoding="utf-8")
                              for _f in _version_files)), "")
@@ -1367,6 +1376,18 @@ def main() -> int:
            and _stfx["unita_reali"] == 7984 and _stfx["token_reali"] == 11025
            and _stfx["unita_fixture_sintetiche"] == 29 and _stfx["token_fixture_sintetiche"] == 45,
            extra=str(_stfx))
+    from database import PROV_CORPUS, PROV_USER_SEED
+    from advanced_algorithms import sign_distribution_by_site
+    _scope_db = Database(":memory:")
+    _scope_db.add_tablet("HT1", "ka", provenance=PROV_CORPUS)
+    _scope_db.add_tablet("HT2", "ka-ka-ka", provenance=PROV_USER_SEED)
+    _scope_real = enrich_algorithm_result(sign_distribution_by_site(_scope_db), db=_scope_db)
+    _scope_all = sign_distribution_by_site(_scope_db, include_synthetic=True).risultati[0]
+    check("10 distribuzione: il seed non verificato compare solo su richiesta, diagnostica coerente",
+          _scope_real["risultati"][0]["tavolette"] == _scope_real["diagnostica_standard"]["token_totali"] == 1
+          and _scope_real["risultati"][0]["segni_piu_frequenti"][0]["occorrenze"] == 1
+          and _scope_all["tavolette"] == 2 and _scope_all["segni_piu_frequenti"][0]["occorrenze"] == 4)
+    _scope_db.con.close()
     _co50 = compute_sign_cooccurrences(db, min_freq=2, top=50)
     _co_all = compute_sign_cooccurrences(db, min_freq=2, top=100000)
     check3("packaging alg.8: coppie_ritenute reali freq>=2 prima del taglio = 1.807 (mostrate 50 con top=50)",

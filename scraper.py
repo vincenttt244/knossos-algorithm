@@ -301,6 +301,10 @@ def _selftest() -> int:
           len(recs4) == 1 and "\U0001076b" in recs4[0]["words"], str(w4))
     check("_sanitize_json_text ripara virgole finali ed escape \\\\u{...} senza toccare i valori",
           _sanitize_json_text('{"a": [1, 2,], "b": "\\u{1076b}"}') == '{"a": [1, 2], "b": "\U0001076b"}')
+    repaired, _ = parse_lineara_js(r'["TEST1",{"note":"a, } and \\u{1076b}","words":["\u{1076b}"],}]')
+    check("la riparazione rispetta virgole e backslash letterali nelle stringhe",
+          repaired and repaired[0]["note"] == r"a, } and \u{1076b}"
+          and repaired[0]["words"] == ["\U0001076b"])
     check("_extract_json_object trova la fine dell'oggetto rispettando le stringhe",
           _extract_json_object('{"a": "}x", "b": 1} resto', 0)[0] == '{"a": "}x", "b": 1}')
     print("== fallback HTML ==")

@@ -618,7 +618,7 @@ function nearbyQty(units,pos){
  return null;
 }
 function localTotals(units){
- const totals=[];let start=0;
+ const totals=[],subtotals=[];let start=0;
  units.forEach((u,pos)=>{
    if(!isTotal(u))return;
    let declared=null,declaredPos=-1;
@@ -626,7 +626,9 @@ function localTotals(units){
      if(units[i].utype==="quantita"){declared=units[i];declaredPos=i;break;}
      if(units[i].utype==="parola"&&!isTotal(units[i]))break;
    }
-   const entries=[];let sum=[0n,1n],unvalued=false,gapsBefore=0;
+   const grand=u.translit==="po-to-ku-ro",basisMissing=grand&&!subtotals.length;
+   const entries=grand?subtotals.slice():[];let sum=[0n,1n],unvalued=false,gapsBefore=0;
+   for(const entry of entries){const q=parseQty(entry);sum=addRat(sum,q.value);unvalued||=q.unvalued;}
    for(let i=start;i<pos;i++){
      if(units[i].utype==="lacuna")gapsBefore++;
      if(units[i].utype!=="quantita")continue;
@@ -634,9 +636,10 @@ function localTotals(units){
      entries.push(units[i]);sum=addRat(sum,q.value);unvalued=unvalued||q.unvalued;
    }
    const dq=declared?parseQty(declared):null;
-   totals.push({unit:u,pos:pos,declared:declared,entries:entries,sum:sum,
-     delta:dq?subRat(dq.value,sum):null,gapsBefore:gapsBefore,
-     unvalued:unvalued||!!(dq&&dq.unvalued)});
+   if(dq&&!grand)subtotals.push(declared);
+   unvalued||=!!(dq&&dq.unvalued);
+   totals.push({unit:u,pos,declared,entries,sum,gapsBefore,grand,basisMissing,
+     delta:dq&&!basisMissing&&!unvalued?subRat(dq.value,sum):null});
    start=declaredPos>=0?declaredPos+1:pos+1;
  });
  return totals;
@@ -645,10 +648,15 @@ function totalSentence(x){
  const head=t("Totale ","Total ")+x.unit.translit+t(" alla riga "," on line ")+x.unit.line+": ";
  if(!x.declared)return head+t("accanto non si legge una quantita' dichiarata, quindi il conto non si puo' chiudere.",
    "no declared quantity can be read beside it, so the account cannot be closed.");
+ if(x.basisMissing)return head+t("nessun subtotale leggibile su questa faccia; il confronto non si può fare.",
+   "no readable subtotal on this face; a comparison is not possible.");
  const entries=x.entries.map(qtyText).join(" + ")||"0";
  let s=head+t("il totale scritto e' ","the written total is ")+qtyText(x.declared)+
-   t(". Le quantita' visibili prima sono ",". The visible quantities before it are ")+
+   (x.grand?t(". Subtotali e voci residue su questa faccia: ",". Subtotals and remaining entries on this face: "):
+    t(". Le quantita' visibili prima sono ",". The visible quantities before it are "))+
    entries+" = "+ratText(x.sum)+". ";
+ if(x.delta===null)return s+t("Il confronto è incompleto.","The comparison is incomplete.");
+ if(x.grand)return s+t("Differenza su questa faccia: ","Difference on this face: ")+ratText(x.delta)+".";
  if(x.delta[0]===0n)s+=t("Il conto torna esattamente.","The account adds up exactly.");
  else if(x.delta[0]>0n&&x.gapsBefore>0)s+=t("Mancano ","There is ")+ratText(x.delta)+
    t(" per arrivare al totale: potrebbe stare in una parte mancante, ma e' un'ipotesi da verificare, non una certezza.",
@@ -656,8 +664,6 @@ function totalSentence(x){
  else s+=t("La differenza e' ","The difference is ")+ratText(x.delta)+
    t(": il conto non torna con i numeri visibili. Non sappiamo perche': errore di chi scriveva, parte danneggiata o altra ragione restano possibilita' aperte.",
      ": the account does not add up from the visible numbers. We do not know why: a writer's error, a damaged part or another reason remain open possibilities.");
- if(x.unvalued)s+=t(" Alcune piccole frazioni non hanno ancora un valore sicuro, quindi la somma e' parziale.",
-   " Some small fractions do not yet have a secure value, so the sum is partial.");
  return s;
 }
 function analysis(){
@@ -969,7 +975,7 @@ function contextHypotheses(){
 function hypotheses(){
  const box=$("k3d-hypotheses");box.replaceChildren();const f=face();let any=false;
  localTotals(orderedUnits()).forEach(x=>{
-   if(!x.declared||x.delta[0]===0n)return;any=true;
+   if(!x.delta||x.grand||x.delta[0]===0n)return;any=true;
    box.appendChild(el("p",(x.delta[0]>0n&&x.gapsBefore>0?L.reconstruction:L.discrepancy)+
      ": "+totalSentence(x)+t(" Solidita': ipotesi compatibile ma non provata, livello (b).",
        " Strength: compatible but not proven hypothesis, level (b).")));

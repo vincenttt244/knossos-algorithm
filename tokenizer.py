@@ -324,15 +324,20 @@ def translit_to_glyphs(text: str, db: Optional[SignDB] = None) -> Tuple[str, Lis
                     warns.append(f"frazione ASCII '{v}' senza glifo noto")
                     out.append(UNMAPPED)
             else:
-                n = int(v)
-                if n <= 0:
+                digits = v.lstrip("0")
+                if not digits:
                     warns.append("numero <= 0 ignorato")
                     continue
-                place = 10 ** (len(v) - 1)
-                for ch in str(n):
+                if len(digits) > len(str(max(db.int_glyph, default=0))):
+                    raise ValueError("Numero fuori dall'intervallo dei glifi numerici / Number outside supported numeral range")
+                place = 10 ** (len(digits) - 1)
+                for ch in digits:
                     d = int(ch)
                     if d:
-                        out.append(db.int_glyph[d * place])
+                        glyph = db.int_glyph.get(d * place)
+                        if glyph is None:
+                            raise ValueError("Numero fuori dall'intervallo dei glifi numerici / Number outside supported numeral range")
+                        out.append(glyph)
                     place //= 10
         elif k == "sid":
             sid = _sid_normalize(v)
@@ -608,6 +613,13 @@ def _selftest() -> int:
 
     print("== tokenizer: tokenizzazione ==")
     tk = Tokenizer()
+    check("zeri iniziali: 005 conserva il valore 5", tk.parse("ku-ro 005").units[-1].translit == "5")
+    try:
+        tk.parse("ku-ro 100000")
+    except ValueError as exc:
+        check("numerale fuori intervallo: errore leggibile", "outside supported numeral range" in str(exc))
+    else:
+        check("numerale fuori intervallo: errore leggibile", False)
     ins = tk.parse("ku-ro 12")
     check("'ku-ro 12' -> parola + quantita' 12",
           [u.utype for u in ins.units] == [UnitType.WORD, UnitType.QUANTITY] and ins.units[1].quantity()[0] == 12)

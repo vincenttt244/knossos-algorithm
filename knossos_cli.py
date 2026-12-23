@@ -109,7 +109,7 @@ def _open_db(args, *, require: bool = True):
 
 # --------------------------------------------------------------------- init
 def cmd_init(args) -> int:
-    from corpus_parser import DATA_SOURCES, http_get, parse_lineara_js
+    from corpus_parser import DATA_SOURCES, http_get_bytes, parse_lineara_js
     from database import Database
     from scraper import import_records
 
@@ -119,13 +119,15 @@ def cmd_init(args) -> int:
 
     if db_file.is_file() and not args.force:
         db = Database(str(db_file), bootstrap=False)
-        counts = _corpus_counts(db)
+        try:
+            counts = _corpus_counts(db)
+        finally:
+            db.con.close()
         if counts["tavolette"] > 0:
             print(f"Database gia' presente in {db_file} (usa --force per reimportare).")
             _print_counts(counts)
             print(PROVENANCE_LINE)
             return 0
-        db.con.close()
 
     if args.file:
         src = Path(args.file).expanduser()
@@ -133,7 +135,8 @@ def cmd_init(args) -> int:
             print(f"File non trovato: {src}", file=sys.stderr)
             return 2
         try:
-            body = src.read_text(encoding="utf-8")
+            raw = src.read_bytes()
+            body = raw.decode("utf-8")
         except (OSError, UnicodeDecodeError) as e:
             print(f"File non leggibile come testo UTF-8: {src} ({e}). "
                   "Database esistente non modificato.", file=sys.stderr)
@@ -144,9 +147,10 @@ def cmd_init(args) -> int:
         for source in DATA_SOURCES[:2]:  # solo le due sorgenti verificate
             try:
                 print(f"Scarico il corpus da {source['url']} ...")
-                candidate = http_get(source["url"], timeout=60)
+                candidate_raw = http_get_bytes(source["url"], timeout=60)
+                candidate = candidate_raw.decode("utf-8")
                 if '"words"' in candidate or "parsedInscription" in candidate:
-                    body, origin = candidate, source["url"]
+                    raw, body, origin = candidate_raw, candidate, source["url"]
                     break
                 errors.append(f"{source['url']}: contenuto inatteso")
             except Exception as e:  # rete assente/timeout/HTTP: dichiarato, mai silenzioso
@@ -157,7 +161,7 @@ def cmd_init(args) -> int:
                   "  knossos init --file LinearAInscriptions.js", file=sys.stderr)
             return 1
 
-    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
+    digest = hashlib.sha256(raw).hexdigest()
     # Parse e costruzione in DB temporaneo PRIMA di toccare quello esistente:
     # una sorgente invalida o un import fallito non distruggono il corpus locale.
     try:
@@ -186,7 +190,7 @@ def cmd_init(args) -> int:
                   file=sys.stderr)
             return 1
         # Copia sorgente per riproducibilita', poi sostituzione atomica del DB.
-        (data_dir / "LinearAInscriptions.js").write_text(body, encoding="utf-8")
+        (data_dir / "LinearAInscriptions.js").write_bytes(raw)
         os.replace(tmp_db, db_file)
     except Exception as e:
         print(f"Import non riuscito ({type(e).__name__}: {e}). "
@@ -468,6 +472,7 @@ def cmd_import(args) -> int:
     db = _open_db(args)
     existing = db.get_tablet(tablet_id)
     if existing and not args.force:
+        db.con.close()
         print(f"Non importata: nel database locale esiste gia' {tablet_id} "
               f"(provenienza: {existing.get('provenance')}).\n"
               "Per non mescolare i dati, scegli un altro codice con --id, "
@@ -483,8 +488,14 @@ def cmd_import(args) -> int:
     canon, mode, notes = normalize_pasted(text)
     if not re.search(r"(^|\s)\.\d+", text):
         notes = [n for n in notes if "Numeri di riga" not in n]
-    preview = db.tk.parse(canon, mode)
+    try:
+        preview = db.tk.parse(canon, mode)
+    except ValueError as e:
+        db.con.close()
+        print(f"File non importato: {e}", file=sys.stderr)
+        return 2
     if not preview.units:
+        db.con.close()
         print("File non importato: non ho riconosciuto nessuna unita' della tavoletta. "
               "Controlla traslitterazione o glifi, una riga per riga della tavoletta.",
               file=sys.stderr)

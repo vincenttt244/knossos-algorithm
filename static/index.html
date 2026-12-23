@@ -615,7 +615,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);ba
       <div class="tool-body">
         <div class="controls">
           <div class="field"><label for="q-site" data-i18n="label_site">Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:</label><input id="q-site" size="8"></div>
-          <div class="field grow"><label for="q-text" data-i18n="label_search">Cerca una parola o un segno, per esempio ku-ro:</label><input id="q-text" size="12"></div>
+          <div class="field grow"><label for="q-text" data-i18n="label_search">Filtra per codice di tavoletta, per esempio HT13:</label><input id="q-text" size="12"></div>
           <label class="check"><input id="q-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
           <button id="btn-tablets" class="btn" type="button" data-i18n="btn_list">Cerca le tavolette</button>
         </div>
@@ -1176,7 +1176,7 @@ subtitle:"Esplora 1.712 tavolette in Lineare A della Creta dell'età del Bronzo:
 status_title:"Versione attuale, in linguaggio comune.",
 status_text:"Interfaccia attuale in linguaggio comune, con tavolette di esempio interattive, per esplorare e verificare ipotesi sulle 1.712 tavolette del corpus da lineara.xyz, importabile dalla sezione Aggiungi dati. Dati epigrafici certi, calcoli deterministici e ipotesi sono separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata. Le regole R4/R5/R6 dell'analyzer originale non sono disponibili. Il database dei segni è verificato (vedi README_FIX.md). il seed iniziale contiene 2 tavolette reali, 9 tavolette seed utente NON verificate e 3 fixture sintetiche. Gli strumenti sono 21: i 7 originari più 5 nuovi deterministici (co-occorrenze, n-grammi, distribuzione, Zipf, anomalie), più il tipo di segno ML (livello A, integrazione v3/v4), più 4 analisi di ricerca deterministiche (15–18: rete siti-merci, formule ripetute, lacune, confronto tra fonti), più le fonti accademiche salvate nella piattaforma (19), più il contesto storico generale (20: 26 voci, solo storia, niente sistema di scrittura), più le espressioni simili anche danneggiate (21: candidati da verificare, con controllo casuale), più le ipotesi sul contesto dei simboli (22: 74 ipotesi forti livello (b) su 5.684 confronti, dove un segno compare, mai il significato). La distribuzione dei segni (10) mostra anche una vista prudente per i siti piccoli, dato grezzo sempre affiancato. I candidati logogramma D6' (ex algoritmo 14) sono stati rimossi da UI e API il 2026-12-10: precisione held-out 26,8% ± 6,7, circa 3 falsi allarmi su 4 — un prototipo a bassa precisione non è una funzionalità del sito (ml/FALSE_POSITIVES_CLARIFICATION.md).",
 h_state:"Il sito funziona?", btn_health:"Controlla se il sito risponde", btn_stats:"Mostra i numeri del corpus", out_prompt:"Tocca un pulsante: qui comparirà prima il riepilogo chiaro, poi i dati completi.",
-h_tablets:"Cerca tra le tavolette", label_site:"Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Cerca una parola o un segno, per esempio ku-ro:", label_synth:"includi le 3 tavolette di prova inventate", btn_list:"Cerca le tavolette",
+h_tablets:"Cerca tra le tavolette", label_site:"Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Filtra per codice di tavoletta, per esempio HT13:", label_synth:"includi le 3 tavolette di prova inventate", btn_list:"Cerca le tavolette",
 label_tablet_id:"Codice della tavoletta, per esempio HT13:", btn_detail:"Apri la tavoletta",
 h_analyze:"Analizza una tavoletta", label_mode:"Che cosa vuoi analizzare:", label_legacy:"accetta anche i vecchi codici dei segni", btn_analyze:"Analizza",
 label_paste_text:"Oppure incolla una trascrizione, per esempio ku-ro 10:", btn_analyze_text:"Analizza testo",
@@ -1224,7 +1224,7 @@ subtitle:"Explore 1,712 Linear A tablets from Bronze Age Crete: count, compare a
 status_title:"Current version, in plain language.",
 status_text:"Current plain-language interface, with interactive example tablets, to explore and test hypotheses on the 1,712 tablets of the corpus from lineara.xyz, importable from the Add data section. Certain epigraphic data, deterministic calculations and hypotheses are kept separate and labelled (a)/(b)/(c); no invented translation. Rules R4/R5/R6 from the original analyzer are not available. The sign database is verified (see README_FIX.md). the initial seed contains 2 real tablets, 9 unverified user-seed tablets and 3 synthetic fixtures. There are 21 tools: the original 7 plus 5 new deterministic ones (co-occurrences, n-grams, distribution, Zipf, anomalies), plus the ML sign type (level A, v3/v4 integration), plus 4 deterministic research analyses (15–18: site-commodity network, repeated formulas, gaps, cross-source comparison), plus the academic sources saved in the platform (19), plus the general historical context (20: 26 entries, history only, no writing system), plus similar expressions even when damaged (21: candidates to check, with a random control), plus context hypotheses for symbols (22: 74 strong level (b) hypotheses over 5,684 comparisons, where a sign appears, never its meaning). Sign distribution (10) also shows a careful view for small sites, raw figure always beside it. The D6' logogram candidates (former algorithm 14) were removed from the UI and the API on 2026-12-10: held-out precision 26.8% ± 6.7, about 3 false alarms in 4 — a low-precision prototype is not a site feature (ml/FALSE_POSITIVES_CLARIFICATION.md).",
 h_state:"Is the site working?", btn_health:"Check that the site responds", btn_stats:"Show the corpus numbers", out_prompt:"Tap a button: a clear summary will appear here first, then the complete data.",
-h_tablets:"Search the tablets", label_site:"Site, for example HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Search a word or sign, for example ku-ro:", label_synth:"include the 3 invented test tablets", btn_list:"Search the tablets",
+h_tablets:"Search the tablets", label_site:"Site, for example HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Filter by tablet code, for example HT13:", label_synth:"include the 3 invented test tablets", btn_list:"Search the tablets",
 label_tablet_id:"Tablet code, for example HT13:", btn_detail:"Open the tablet",
 h_analyze:"Analyse a tablet", label_mode:"What do you want to analyse:", label_legacy:"also accept old sign codes", btn_analyze:"Analyze",
 label_paste_text:"Or paste a transcription, for example ku-ro 10:", btn_analyze_text:"Analyze text",
@@ -1843,25 +1843,36 @@ function exQtyText(u){const q=exQty(u);if(!q)return u.translit||L("non nota","no
 function exNearby(units,pos){for(let i=pos+1;i<Math.min(units.length,pos+4);i++){
  const u=units[i];if(u.utype==="quantita"||u.utype==="lacuna")return u;
  if(u.utype==="parola"||u.utype==="divisore"||isTotal(u))return null;}return null;}
-function exTotals(units){const out=[];let start=0;
+function exTotals(units){const out=[],subtotals=[];let start=0;
  units.forEach((u,pos)=>{if(!isTotal(u))return;let declared=null,dp=-1;
   for(let i=pos+1;i<Math.min(units.length,pos+5);i++){
    if(units[i].utype==="quantita"){declared=units[i];dp=i;break;}
    if(units[i].utype==="parola"&&!isTotal(units[i]))break;}
-  const entries=[];let sum=0,gaps=0;
+  const grand=u.translit==="po-to-ku-ro",basisMissing=grand&&!subtotals.length;
+  const entries=grand?subtotals.slice():[];let sum=0,gaps=0;
+  let partial=false;
+  for(const entry of entries){const q=exQty(entry);sum+=q[0]/q[1];
+   partial||=/non valorizzate|unvalued/.test(entry.translit);}
   for(let i=start;i<pos;i++){if(units[i].utype==="lacuna")gaps++;
-   if(units[i].utype==="quantita"){const q=exQty(units[i]);if(q){entries.push(units[i]);sum+=q[0]/q[1];}}}
+   if(units[i].utype==="quantita"){const q=exQty(units[i]);if(q){entries.push(units[i]);sum+=q[0]/q[1];partial||=/non valorizzate|unvalued/.test(units[i].translit);}}}
   const dq=declared?exQty(declared):null;
-  out.push({unit:u,declared,entries,sum,delta:dq?dq[0]/dq[1]-sum:null,gaps});
+  if(dq&&!grand)subtotals.push(declared);
+  const incomplete=partial||!dq||/non valorizzate|unvalued/.test(declared.translit);
+  out.push({unit:u,declared,entries,sum,delta:basisMissing||incomplete?null:dq[0]/dq[1]-sum,gaps,grand,basisMissing});
   start=dp>=0?dp+1:pos+1;});return out;}
 function exTotalText(x){const head=L("Totale ","Total ")+x.unit.translit+
  L(" alla riga "," on line ")+x.unit.line+": ";
  if(!x.declared)return head+L("accanto non si legge una quantità dichiarata, quindi il conto non si può chiudere.",
   "no declared quantity can be read beside it, so the account cannot be closed.");
+ if(x.basisMissing)return head+L("nessun subtotale leggibile su questa faccia; il confronto non si può fare.",
+  "no readable subtotal on this face; a comparison is not possible.");
  let s=head+L("il totale scritto è ","the written total is ")+exQtyText(x.declared)+
-  L(". Le quantità visibili prima sono ",". The visible quantities before it are ")+
+  (x.grand?L(". Subtotali e voci residue su questa faccia: ",". Subtotals and remaining entries on this face: "):
+   L(". Le quantità visibili prima sono ",". The visible quantities before it are "))+
   (x.entries.map(exQtyText).join(" + ")||"0")+" = "+
   (Number.isInteger(x.sum)?x.sum:x.sum.toFixed(3).replace(/0+$/,"").replace(/\.$/,""))+". ";
+ if(x.delta===null)return s+L("Il confronto è incompleto.","The comparison is incomplete.");
+ if(x.grand)return s+L("Differenza su questa faccia: ","Difference on this face: ")+x.delta.toLocaleString(LANG)+".";
  if(Math.abs(x.delta)<1e-9)s+=L("Il conto torna esattamente.","The account adds up exactly.");
  else if(x.delta>0&&x.gaps)s+=L("Manca qualcosa per arrivare al totale: potrebbe stare in una parte mancante, ma è un'ipotesi da verificare, non una certezza.",
   "Something is missing to reach the total: it could be in a missing part, but that is a hypothesis to check, not a certainty.");

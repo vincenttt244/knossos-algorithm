@@ -41,7 +41,7 @@ GLYPH_RE = re.compile(r"[\U00010100-\U0001013F\U00010600-\U0001077F]")
 GLYPH_RUN_RE = re.compile(r"[\U00010100-\U0001013F\U00010600-\U0001077F][\U00010100-\U0001013F\U00010600-\U0001077F\s\[\]+.?…]*")
 _ENTRY_RE = re.compile(r'\[\s*"((?:[^"\\]|\\.)+)"\s*,\s*\{')
 
-def http_get(url: str, timeout: int = 60) -> str:
+def _http_get(url: str, timeout: int, *, raw: bool):
     """httpx se disponibile, altrimenti urllib. Solleva eccezione con messaggio chiaro.
 
     Nota 2026-12-09: in ambienti con proxy autenticato via variabili d'ambiente,
@@ -54,7 +54,7 @@ def http_get(url: str, timeout: int = 60) -> str:
         import httpx  # type: ignore
         r = httpx.get(url, headers=headers, timeout=timeout, follow_redirects=True)
         r.raise_for_status()
-        return r.text
+        return r.content if raw else r.text
     except ImportError:
         pass
     except Exception as e:
@@ -64,7 +64,17 @@ def http_get(url: str, timeout: int = 60) -> str:
         pass  # ricade su urllib (vedi nota sopra)
     req = urllib.request.Request(url, headers=headers)
     with urllib.request.urlopen(req, timeout=timeout) as resp:
-        return resp.read().decode("utf-8", errors="replace")
+        content = resp.read()
+        return content if raw else content.decode("utf-8", errors="replace")
+
+
+def http_get_bytes(url: str, timeout: int = 60) -> bytes:
+    """Legge i byte da conservare nella copia di archivio."""
+    return _http_get(url, timeout, raw=True)
+
+
+def http_get(url: str, timeout: int = 60) -> str:
+    return _http_get(url, timeout, raw=False)
 
 def _extract_json_object(text: str, start: int):
     """Estrae l'oggetto JSON che inizia a `start` (carattere '{'), rispettando
@@ -98,9 +108,22 @@ def _sanitize_json_text(s: str) -> str:
       segno perduto/illeggibile, documentato nel docstring del modulo);
     - virgole finali prima di `]` o `}` (JSON non le ammette).
     Usato SOLO come fallback quando il parsing stretto fallisce."""
-    s = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)), s)
-    s = re.sub(r",\s*([}\]])", r"\1", s)
-    return s
+    def repair(m):
+        token = m.group()
+        if not token.startswith('"'):
+            return ""
+
+        def repair_escape(esc):
+            if not esc[1]:
+                return esc.group()
+            cp = int(esc[1], 16)
+            return json.dumps(chr(cp), ensure_ascii=0xD800 <= cp <= 0xDFFF)[1:-1]
+
+        return re.sub(r"\\u\{([0-9A-Fa-f]+)\}|\\.", repair_escape, token, flags=re.S)
+
+    # Match complete string tokens first; remove structural trailing commas only outside them.
+    return re.sub(r'"(?:[^"\\]|\\.)*"|,\s*(?=[}\]])', repair, s, flags=re.S)
+
 
 
 def parse_lineara_js(js_text: str) -> Tuple[List[dict], List[str]]:
@@ -123,8 +146,8 @@ def parse_lineara_js(js_text: str) -> Tuple[List[dict], List[str]]:
                 continue
             try:
                 obj = json.loads(_sanitize_json_text(obj_text))
-            except json.JSONDecodeError as e2:
-                warns.append(f"{m.group(1)}: JSON non valido ({e.msg} @ {e.pos}; dopo sanitizzazione: {e2.msg})")
+            except ValueError as e2:
+                warns.append(f"{m.group(1)}: JSON non valido ({e.msg} @ {e.pos}; dopo sanitizzazione: {e2})")
                 continue
             warns.append(f"{m.group(1)}: JSON riparato (virgole finali / escape non standard nel file sorgente)")
         pos = end

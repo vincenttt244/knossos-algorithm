@@ -101,7 +101,8 @@ class AlgorithmResult:
 # Restituisce sempre una NUOVA copia: il risultato originale non e' mutato.
 
 
-def diagnostics_from_db(db, *, include_synthetic: bool = False) -> dict:
+def diagnostics_from_db(db, *, include_synthetic: bool = False,
+                        exclude_unverified_seed: bool = False) -> dict:
     """Copertura sul corpus: token validi / lacunosi / non classificati.
     'Valido' = token con ttype diverso da lacuna e non_classificato.
 
@@ -147,13 +148,13 @@ def diagnostics_from_db(db, *, include_synthetic: bool = False) -> dict:
         logger.debug("diagnostics_from_db: conteggi non leggibili (%s: %s)", type(e).__name__, e)
         zero = {"unita": 0, "token": 0, "lac_tok": 0, "unk_tok": 0, "lac_unit": 0}
         con_fixture = senza_fixture = reali = zero
-    primario = con_fixture if include_synthetic else senza_fixture
+    primario = con_fixture if include_synthetic else (reali if exclude_unverified_seed else senza_fixture)
     n_tok, n_unit = primario["token"], primario["unita"]
     n_lac_tok, n_unk_tok = primario["lac_tok"], primario["unk_tok"]
     n_valid = max(0, n_tok - n_lac_tok - n_unk_tok)
     return {"denominatore_tavolette_reali": int(st.get("tavolette_reali", 0)),
             "ambito_denominatore": ("con_fixture_sintetiche" if include_synthetic
-                                    else "senza_fixture_sintetiche"),
+                                    else ("corpus_reale" if exclude_unverified_seed else "senza_fixture_sintetiche")),
             "unita_totali": n_unit, "token_totali": n_tok,
             "unita_reali": reali["unita"], "token_reali": reali["token"],
             "unita_senza_fixture": senza_fixture["unita"],
@@ -186,7 +187,9 @@ def enrich_algorithm_result(result, *, db=None, denominatore: Optional[int] = No
     # risultato lo dichiara nei parametri): senza, diagnostica e algoritmo
     # descriverebbero ambiti diversi (fixture incluse/escluse).
     include_synthetic = bool(params.get("include_synthetic", False)) if isinstance(params, dict) else False
-    diag = diagnostics_from_db(db, include_synthetic=include_synthetic) if db is not None else {
+    exclude_unverified_seed = isinstance(params, dict) and params.get("exclude_unverified_seed") is True
+    diag = diagnostics_from_db(db, include_synthetic=include_synthetic,
+                               exclude_unverified_seed=exclude_unverified_seed) if db is not None else {
         "denominatore_tavolette_reali": denominatore,
         "ambito_denominatore": ("con_fixture_sintetiche" if include_synthetic
                                 else "senza_fixture_sintetiche"),
@@ -237,7 +240,7 @@ def _db_cache(db, name: str) -> dict:
     return db.__dict__.setdefault("_cache", {}).setdefault(name, {})
 
 
-def _load(db: Database, include_synthetic: bool):
+def _load(db: Database, include_synthetic: bool, *, exclude_unverified_seed: bool = False):
     """Carica (tavolette, unita', token) dal DB. Con cache in memoria sull'istanza
     del DB (Database._cache, per nome "_load"): la prima chiamata costa ~0,13 s
     sul corpus completo, le successive con lo stesso contenuto costano ~0 ms.
@@ -251,12 +254,15 @@ def _load(db: Database, include_synthetic: bool):
     `provenance` (additivo): serve a _ml_stats per derivare i suoi dizionari
     da qui invece di rieseguire le query (punto 1)."""
     cache = _db_cache(db, "_load")
-    key = (include_synthetic, getattr(db, "revision", 0))
+    key = (include_synthetic, exclude_unverified_seed, getattr(db, "revision", 0))
     hit = cache.get(key)
     if hit is not None:
         return hit
     where, args = ("", []) if include_synthetic else (
         "WHERE b.provenance NOT IN (?, ?)", [PROV_SYNTHETIC, PROV_PASTED])
+    if exclude_unverified_seed and not include_synthetic:
+        where += " AND b.provenance != ?"
+        args.append(PROV_USER_SEED)
     tabs = {r["id"]: dict(r) for r in db.con.execute(
         f"SELECT b.id,b.site,b.display_id,b.provenance FROM tablets b {where} ORDER BY b.id", args)}
     units: Dict[str, List[dict]] = defaultdict(list)

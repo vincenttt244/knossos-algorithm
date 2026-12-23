@@ -540,7 +540,7 @@ def sign_distribution_by_site(db: Database, *, include_synthetic: bool = False,
     segni piu' frequenti del corpus, conteggi per bucket (unico/inizio/mezzo/
     fine, v. _pos_bucket) dentro le parole. Solo conteggi, nessuna inferenza.
     """
-    tabs, units, toks = _load(db, include_synthetic)
+    tabs, units, _ = _load(db, include_synthetic, exclude_unverified_seed=True)
     per_site: Dict[str, dict] = {}
     pos_counts: Dict[str, Counter] = defaultdict(Counter)
     global_counts: Counter = Counter()
@@ -597,7 +597,8 @@ def sign_distribution_by_site(db: Database, *, include_synthetic: bool = False,
                           "unico": c.get("unico", 0), "inizio": c.get("inizio", 0),
                           "mezzo": c.get("mezzo", 0), "fine": c.get("fine", 0)})
     return AlgorithmResult("sign_distribution_by_site",
-                           {"include_synthetic": include_synthetic, "top_signs": top_signs},
+                           {"include_synthetic": include_synthetic, "top_signs": top_signs,
+                            "exclude_unverified_seed": not include_synthetic},
                            ev({"formula": "conteggi per sito e per posizione in parola",
                                "siti": len(per_site), "segni_distinti_totali": len(global_counts)},
                               sum(global_counts.values()),

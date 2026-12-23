@@ -610,7 +610,7 @@ PHASES = ("check", "base", "advanced", "all")
 
 def build_run_manifest(phase: str, *, db_path: str = ":memory:", seed_user: bool = False,
                        filters: Optional[Dict[str, Any]] = None, results: Optional[Dict[str, Any]] = None,
-                       anomalies: Optional[List[Any]] = None) -> dict:
+                       anomalies: Optional[list[Any]] = None) -> dict:
     """Manifest riproducibile di una esecuzione: parametri espliciti
     (fase, DB, seed, filtri, hash del dataset), risultati e anomalie.
     Lo SHA-256 e' quello dello snapshot gia' documentato, mai inventato;
@@ -640,7 +640,7 @@ def run_phase(phase: str, *, db_path: str = ":memory:", seed_user: bool = False,
         raise ValueError(f"fase non valida: {phase!r}. Fasi: {', '.join(PHASES)}")
     filters = dict(filters) if filters else {}
     results: Dict[str, Any] = {}
-    anomalies: List[Any] = []
+    anomalies: list[Any] = []
     if phase in ("check", "all"):
         import check_all as _ca
         buf = io.StringIO()
@@ -684,12 +684,22 @@ def run_phase(phase: str, *, db_path: str = ":memory:", seed_user: bool = False,
 
 # --------------------------------------------------------------------- app
 def create_app(db_path: str = DB_PATH):
+    from contextlib import asynccontextmanager
+
     from fastapi import Body, FastAPI, HTTPException, Query            # import locale: i test non lo richiedono
     from fastapi.responses import FileResponse, JSONResponse, Response
     from fastapi.staticfiles import StaticFiles
 
     S = State(db_path)
-    app = FastAPI(title="Piattaforma epigrafica Lineare A", version="0.1.0",
+
+    @asynccontextmanager
+    async def lifespan(_app):
+        try:
+            yield
+        finally:
+            S.db.con.close()
+
+    app = FastAPI(lifespan=lifespan, title="Piattaforma epigrafica Lineare A", version="0.1.0",
                   description="Esplora e verifica ipotesi su 1.712 tavolette in Lineare A: motore deterministico a regole (nessun LLM). Dati, calcoli e ipotesi separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata.")
 
     def guard(fn, *a, **kw):
