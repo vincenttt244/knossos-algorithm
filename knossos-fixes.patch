@@ -1,0 +1,634 @@
+diff --git a/algorithms/common.py b/algorithms/common.py
+index 6c6f0a3..a0a8eb2 100644
+--- a/algorithms/common.py
++++ b/algorithms/common.py
+@@ -101,7 +101,8 @@ class AlgorithmResult:
+ # Restituisce sempre una NUOVA copia: il risultato originale non e' mutato.
+ 
+ 
+-def diagnostics_from_db(db, *, include_synthetic: bool = False) -> dict:
++def diagnostics_from_db(db, *, include_synthetic: bool = False,
++                        exclude_unverified_seed: bool = False) -> dict:
+     """Copertura sul corpus: token validi / lacunosi / non classificati.
+     'Valido' = token con ttype diverso da lacuna e non_classificato.
+ 
+@@ -147,13 +148,13 @@ def diagnostics_from_db(db, *, include_synthetic: bool = False) -> dict:
+         logger.debug("diagnostics_from_db: conteggi non leggibili (%s: %s)", type(e).__name__, e)
+         zero = {"unita": 0, "token": 0, "lac_tok": 0, "unk_tok": 0, "lac_unit": 0}
+         con_fixture = senza_fixture = reali = zero
+-    primario = con_fixture if include_synthetic else senza_fixture
++    primario = con_fixture if include_synthetic else (reali if exclude_unverified_seed else senza_fixture)
+     n_tok, n_unit = primario["token"], primario["unita"]
+     n_lac_tok, n_unk_tok = primario["lac_tok"], primario["unk_tok"]
+     n_valid = max(0, n_tok - n_lac_tok - n_unk_tok)
+     return {"denominatore_tavolette_reali": int(st.get("tavolette_reali", 0)),
+             "ambito_denominatore": ("con_fixture_sintetiche" if include_synthetic
+-                                    else "senza_fixture_sintetiche"),
++                                    else ("corpus_reale" if exclude_unverified_seed else "senza_fixture_sintetiche")),
+             "unita_totali": n_unit, "token_totali": n_tok,
+             "unita_reali": reali["unita"], "token_reali": reali["token"],
+             "unita_senza_fixture": senza_fixture["unita"],
+@@ -186,7 +187,9 @@ def enrich_algorithm_result(result, *, db=None, denominatore: Optional[int] = No
+     # risultato lo dichiara nei parametri): senza, diagnostica e algoritmo
+     # descriverebbero ambiti diversi (fixture incluse/escluse).
+     include_synthetic = bool(params.get("include_synthetic", False)) if isinstance(params, dict) else False
+-    diag = diagnostics_from_db(db, include_synthetic=include_synthetic) if db is not None else {
++    exclude_unverified_seed = isinstance(params, dict) and params.get("exclude_unverified_seed") is True
++    diag = diagnostics_from_db(db, include_synthetic=include_synthetic,
++                               exclude_unverified_seed=exclude_unverified_seed) if db is not None else {
+         "denominatore_tavolette_reali": denominatore,
+         "ambito_denominatore": ("con_fixture_sintetiche" if include_synthetic
+                                 else "senza_fixture_sintetiche"),
+@@ -237,7 +240,7 @@ def _db_cache(db, name: str) -> dict:
+     return db.__dict__.setdefault("_cache", {}).setdefault(name, {})
+ 
+ 
+-def _load(db: Database, include_synthetic: bool):
++def _load(db: Database, include_synthetic: bool, *, exclude_unverified_seed: bool = False):
+     """Carica (tavolette, unita', token) dal DB. Con cache in memoria sull'istanza
+     del DB (Database._cache, per nome "_load"): la prima chiamata costa ~0,13 s
+     sul corpus completo, le successive con lo stesso contenuto costano ~0 ms.
+@@ -251,12 +254,15 @@ def _load(db: Database, include_synthetic: bool):
+     `provenance` (additivo): serve a _ml_stats per derivare i suoi dizionari
+     da qui invece di rieseguire le query (punto 1)."""
+     cache = _db_cache(db, "_load")
+-    key = (include_synthetic, getattr(db, "revision", 0))
++    key = (include_synthetic, exclude_unverified_seed, getattr(db, "revision", 0))
+     hit = cache.get(key)
+     if hit is not None:
+         return hit
+     where, args = ("", []) if include_synthetic else (
+         "WHERE b.provenance NOT IN (?, ?)", [PROV_SYNTHETIC, PROV_PASTED])
++    if exclude_unverified_seed and not include_synthetic:
++        where += " AND b.provenance != ?"
++        args.append(PROV_USER_SEED)
+     tabs = {r["id"]: dict(r) for r in db.con.execute(
+         f"SELECT b.id,b.site,b.display_id,b.provenance FROM tablets b {where} ORDER BY b.id", args)}
+     units: Dict[str, List[dict]] = defaultdict(list)
+diff --git a/algorithms/distributional.py b/algorithms/distributional.py
+index 9b1f230..9f9b86a 100644
+--- a/algorithms/distributional.py
++++ b/algorithms/distributional.py
+@@ -540,7 +540,7 @@ def sign_distribution_by_site(db: Database, *, include_synthetic: bool = False,
+     segni piu' frequenti del corpus, conteggi per bucket (unico/inizio/mezzo/
+     fine, v. _pos_bucket) dentro le parole. Solo conteggi, nessuna inferenza.
+     """
+-    tabs, units, toks = _load(db, include_synthetic)
++    tabs, units, _ = _load(db, include_synthetic, exclude_unverified_seed=True)
+     per_site: Dict[str, dict] = {}
+     pos_counts: Dict[str, Counter] = defaultdict(Counter)
+     global_counts: Counter = Counter()
+@@ -597,7 +597,8 @@ def sign_distribution_by_site(db: Database, *, include_synthetic: bool = False,
+                           "unico": c.get("unico", 0), "inizio": c.get("inizio", 0),
+                           "mezzo": c.get("mezzo", 0), "fine": c.get("fine", 0)})
+     return AlgorithmResult("sign_distribution_by_site",
+-                           {"include_synthetic": include_synthetic, "top_signs": top_signs},
++                           {"include_synthetic": include_synthetic, "top_signs": top_signs,
++                            "exclude_unverified_seed": not include_synthetic},
+                            ev({"formula": "conteggi per sito e per posizione in parola",
+                                "siti": len(per_site), "segni_distinti_totali": len(global_counts)},
+                               sum(global_counts.values()),
+diff --git a/check_all.py b/check_all.py
+index acbb5dd..33e7f9e 100755
+--- a/check_all.py
++++ b/check_all.py
+@@ -90,7 +90,7 @@ def classify_check(cond: bool, *, unverifiable: bool = False) -> str:
+ def main() -> int:
+     ok = fail = 0
+     amb = 0
+-    outcomes: List[str] = []
++    outcomes: list[str] = []
+ 
+     def check(name, cond, extra=""):
+         nonlocal ok, fail
+@@ -584,6 +584,15 @@ def main() -> int:
+                 except SystemExit as e:  # database assente: uscita pulita codice 2
+                     code = e.code
+             return code, out.getvalue(), err.getvalue()
++        _raw_file = Path(_td) / "snapshot.js"
++        _raw_bytes = 'var x = [\r\n["HT1", {"words": ["𐘀"]}]\r\n];\r\n'.encode("utf-8")
++        _raw_file.write_bytes(_raw_bytes)
++        _snapshot_data = Path(_td) / "snapshot-data"
++        _code, _out, _err = _run_cli(["init", "--file", str(_raw_file), "--data-dir", str(_snapshot_data)])
++        check("CLI init: checksum e copia dello snapshot conservano i byte CRLF",
++              _code == 0 and hashlib.sha256(_raw_bytes).hexdigest() in _out
++              and (_snapshot_data / "LinearAInscriptions.js").read_bytes() == _raw_bytes,
++              _out + _err)
+         _code, _out, _err = _run_cli(["import", str(_file), "--id", "MIA1", "--site", "HT",
+                                       "--source", "esempio dichiarato", "--data-dir", str(_data)])
+         _db = _CliDatabase(str(_data / "corpus.db"), bootstrap=False)
+@@ -884,12 +893,12 @@ def main() -> int:
+     import tempfile as _tempfile
+     import scraper as _scraper_mod
+     _api_context_hyp = {}
+-    with _tempfile.TemporaryDirectory() as _td_api:
++    with _tempfile.TemporaryDirectory() as _td_api, contextlib.ExitStack() as _api_stack:
+         _path_api = str(Path(_td_api) / "corpus.db")
+         _dst_api = _sqlite3.connect(_path_api)
+         db.con.backup(_dst_api)
+         _dst_api.close()
+-        _cc = TestClient(create_app(_path_api))
++        _cc = _api_stack.enter_context(TestClient(create_app(_path_api)))
+         _before = _cc.get("/api/stats").json()
+         _r = _cc.post("/api/import/paste", json={
+             "tablet_id": "HT13", "text": "ka-u-de-ta VIN 5\nku-ro VIN 5", "force": True})
+@@ -1092,12 +1101,12 @@ def main() -> int:
+                       "knossos_cli.py", "main.py",
+                       "notebooks/knossos_algorithm_en.ipynb",
+                       "notebooks/knossos_algorithm_it.ipynb"]
+-    check("Documenti bugfix: STRATEGY corrente con Vercel escluso; CITATION dichiara API 40 percorsi; versione 0.1.0 coerente in 8 file",
++    check("Documenti bugfix: STRATEGY corrente con Vercel escluso; CITATION identifica il progetto; versione 0.1.0 coerente in 8 file",
+           "Aggiornato: 2026-12-14" in _strategy
+           and "Vercel è escluso proprio" in _strategy
+           and "94,0/100" in _strategy
+-          and "FastAPI API with 40 routes" in _citation
+-          and "38 routes" not in _citation
++          and 'title: "Knossos Algorithm"' in _citation
++          and 'repository-code: "https://github.com/vincenttt244/knossos-algorithm"' in _citation
+           and all("0.1.0" in _v and "0.1.0a1" not in _v
+                   for _v in ((BASE / _f).read_text(encoding="utf-8")
+                              for _f in _version_files)), "")
+@@ -1367,6 +1376,18 @@ def main() -> int:
+            and _stfx["unita_reali"] == 7984 and _stfx["token_reali"] == 11025
+            and _stfx["unita_fixture_sintetiche"] == 29 and _stfx["token_fixture_sintetiche"] == 45,
+            extra=str(_stfx))
++    from database import PROV_CORPUS, PROV_USER_SEED
++    from advanced_algorithms import sign_distribution_by_site
++    _scope_db = Database(":memory:")
++    _scope_db.add_tablet("HT1", "ka", provenance=PROV_CORPUS)
++    _scope_db.add_tablet("HT2", "ka-ka-ka", provenance=PROV_USER_SEED)
++    _scope_real = enrich_algorithm_result(sign_distribution_by_site(_scope_db), db=_scope_db)
++    _scope_all = sign_distribution_by_site(_scope_db, include_synthetic=True).risultati[0]
++    check("10 distribuzione: il seed non verificato compare solo su richiesta, diagnostica coerente",
++          _scope_real["risultati"][0]["tavolette"] == _scope_real["diagnostica_standard"]["token_totali"] == 1
++          and _scope_real["risultati"][0]["segni_piu_frequenti"][0]["occorrenze"] == 1
++          and _scope_all["tavolette"] == 2 and _scope_all["segni_piu_frequenti"][0]["occorrenze"] == 4)
++    _scope_db.con.close()
+     _co50 = compute_sign_cooccurrences(db, min_freq=2, top=50)
+     _co_all = compute_sign_cooccurrences(db, min_freq=2, top=100000)
+     check3("packaging alg.8: coppie_ritenute reali freq>=2 prima del taglio = 1.807 (mostrate 50 con top=50)",
+diff --git a/corpus_parser.py b/corpus_parser.py
+index c46b988..947a694 100644
+--- a/corpus_parser.py
++++ b/corpus_parser.py
+@@ -41,7 +41,7 @@ GLYPH_RE = re.compile(r"[\U00010100-\U0001013F\U00010600-\U0001077F]")
+ GLYPH_RUN_RE = re.compile(r"[\U00010100-\U0001013F\U00010600-\U0001077F][\U00010100-\U0001013F\U00010600-\U0001077F\s\[\]+.?…]*")
+ _ENTRY_RE = re.compile(r'\[\s*"((?:[^"\\]|\\.)+)"\s*,\s*\{')
+ 
+-def http_get(url: str, timeout: int = 60) -> str:
++def _http_get(url: str, timeout: int, *, raw: bool):
+     """httpx se disponibile, altrimenti urllib. Solleva eccezione con messaggio chiaro.
+ 
+     Nota 2026-12-09: in ambienti con proxy autenticato via variabili d'ambiente,
+@@ -54,7 +54,7 @@ def http_get(url: str, timeout: int = 60) -> str:
+         import httpx  # type: ignore
+         r = httpx.get(url, headers=headers, timeout=timeout, follow_redirects=True)
+         r.raise_for_status()
+-        return r.text
++        return r.content if raw else r.text
+     except ImportError:
+         pass
+     except Exception as e:
+@@ -64,7 +64,17 @@ def http_get(url: str, timeout: int = 60) -> str:
+         pass  # ricade su urllib (vedi nota sopra)
+     req = urllib.request.Request(url, headers=headers)
+     with urllib.request.urlopen(req, timeout=timeout) as resp:
+-        return resp.read().decode("utf-8", errors="replace")
++        content = resp.read()
++        return content if raw else content.decode("utf-8", errors="replace")
++
++
++def http_get_bytes(url: str, timeout: int = 60) -> bytes:
++    """Legge i byte da conservare nella copia di archivio."""
++    return _http_get(url, timeout, raw=True)
++
++
++def http_get(url: str, timeout: int = 60) -> str:
++    return _http_get(url, timeout, raw=False)
+ 
+ def _extract_json_object(text: str, start: int):
+     """Estrae l'oggetto JSON che inizia a `start` (carattere '{'), rispettando
+@@ -98,9 +108,22 @@ def _sanitize_json_text(s: str) -> str:
+       segno perduto/illeggibile, documentato nel docstring del modulo);
+     - virgole finali prima di `]` o `}` (JSON non le ammette).
+     Usato SOLO come fallback quando il parsing stretto fallisce."""
+-    s = re.sub(r"\\u\{([0-9A-Fa-f]+)\}", lambda m: chr(int(m.group(1), 16)), s)
+-    s = re.sub(r",\s*([}\]])", r"\1", s)
+-    return s
++    def repair(m):
++        token = m.group()
++        if not token.startswith('"'):
++            return ""
++
++        def repair_escape(esc):
++            if not esc[1]:
++                return esc.group()
++            cp = int(esc[1], 16)
++            return json.dumps(chr(cp), ensure_ascii=0xD800 <= cp <= 0xDFFF)[1:-1]
++
++        return re.sub(r"\\u\{([0-9A-Fa-f]+)\}|\\.", repair_escape, token, flags=re.S)
++
++    # Match complete string tokens first; remove structural trailing commas only outside them.
++    return re.sub(r'"(?:[^"\\]|\\.)*"|,\s*(?=[}\]])', repair, s, flags=re.S)
++
+ 
+ 
+ def parse_lineara_js(js_text: str) -> Tuple[List[dict], List[str]]:
+@@ -123,8 +146,8 @@ def parse_lineara_js(js_text: str) -> Tuple[List[dict], List[str]]:
+                 continue
+             try:
+                 obj = json.loads(_sanitize_json_text(obj_text))
+-            except json.JSONDecodeError as e2:
+-                warns.append(f"{m.group(1)}: JSON non valido ({e.msg} @ {e.pos}; dopo sanitizzazione: {e2.msg})")
++            except ValueError as e2:
++                warns.append(f"{m.group(1)}: JSON non valido ({e.msg} @ {e.pos}; dopo sanitizzazione: {e2})")
+                 continue
+             warns.append(f"{m.group(1)}: JSON riparato (virgole finali / escape non standard nel file sorgente)")
+         pos = end
+diff --git a/knossos_cli.py b/knossos_cli.py
+index bcd2d3b..e58e7ef 100644
+--- a/knossos_cli.py
++++ b/knossos_cli.py
+@@ -109,7 +109,7 @@ def _open_db(args, *, require: bool = True):
+ 
+ # --------------------------------------------------------------------- init
+ def cmd_init(args) -> int:
+-    from corpus_parser import DATA_SOURCES, http_get, parse_lineara_js
++    from corpus_parser import DATA_SOURCES, http_get_bytes, parse_lineara_js
+     from database import Database
+     from scraper import import_records
+ 
+@@ -119,13 +119,15 @@ def cmd_init(args) -> int:
+ 
+     if db_file.is_file() and not args.force:
+         db = Database(str(db_file), bootstrap=False)
+-        counts = _corpus_counts(db)
++        try:
++            counts = _corpus_counts(db)
++        finally:
++            db.con.close()
+         if counts["tavolette"] > 0:
+             print(f"Database gia' presente in {db_file} (usa --force per reimportare).")
+             _print_counts(counts)
+             print(PROVENANCE_LINE)
+             return 0
+-        db.con.close()
+ 
+     if args.file:
+         src = Path(args.file).expanduser()
+@@ -133,7 +135,8 @@ def cmd_init(args) -> int:
+             print(f"File non trovato: {src}", file=sys.stderr)
+             return 2
+         try:
+-            body = src.read_text(encoding="utf-8")
++            raw = src.read_bytes()
++            body = raw.decode("utf-8")
+         except (OSError, UnicodeDecodeError) as e:
+             print(f"File non leggibile come testo UTF-8: {src} ({e}). "
+                   "Database esistente non modificato.", file=sys.stderr)
+@@ -144,9 +147,10 @@ def cmd_init(args) -> int:
+         for source in DATA_SOURCES[:2]:  # solo le due sorgenti verificate
+             try:
+                 print(f"Scarico il corpus da {source['url']} ...")
+-                candidate = http_get(source["url"], timeout=60)
++                candidate_raw = http_get_bytes(source["url"], timeout=60)
++                candidate = candidate_raw.decode("utf-8")
+                 if '"words"' in candidate or "parsedInscription" in candidate:
+-                    body, origin = candidate, source["url"]
++                    raw, body, origin = candidate_raw, candidate, source["url"]
+                     break
+                 errors.append(f"{source['url']}: contenuto inatteso")
+             except Exception as e:  # rete assente/timeout/HTTP: dichiarato, mai silenzioso
+@@ -157,7 +161,7 @@ def cmd_init(args) -> int:
+                   "  knossos init --file LinearAInscriptions.js", file=sys.stderr)
+             return 1
+ 
+-    digest = hashlib.sha256(body.encode("utf-8")).hexdigest()
++    digest = hashlib.sha256(raw).hexdigest()
+     # Parse e costruzione in DB temporaneo PRIMA di toccare quello esistente:
+     # una sorgente invalida o un import fallito non distruggono il corpus locale.
+     try:
+@@ -186,7 +190,7 @@ def cmd_init(args) -> int:
+                   file=sys.stderr)
+             return 1
+         # Copia sorgente per riproducibilita', poi sostituzione atomica del DB.
+-        (data_dir / "LinearAInscriptions.js").write_text(body, encoding="utf-8")
++        (data_dir / "LinearAInscriptions.js").write_bytes(raw)
+         os.replace(tmp_db, db_file)
+     except Exception as e:
+         print(f"Import non riuscito ({type(e).__name__}: {e}). "
+@@ -468,6 +472,7 @@ def cmd_import(args) -> int:
+     db = _open_db(args)
+     existing = db.get_tablet(tablet_id)
+     if existing and not args.force:
++        db.con.close()
+         print(f"Non importata: nel database locale esiste gia' {tablet_id} "
+               f"(provenienza: {existing.get('provenance')}).\n"
+               "Per non mescolare i dati, scegli un altro codice con --id, "
+@@ -483,8 +488,14 @@ def cmd_import(args) -> int:
+     canon, mode, notes = normalize_pasted(text)
+     if not re.search(r"(^|\s)\.\d+", text):
+         notes = [n for n in notes if "Numeri di riga" not in n]
+-    preview = db.tk.parse(canon, mode)
++    try:
++        preview = db.tk.parse(canon, mode)
++    except ValueError as e:
++        db.con.close()
++        print(f"File non importato: {e}", file=sys.stderr)
++        return 2
+     if not preview.units:
++        db.con.close()
+         print("File non importato: non ho riconosciuto nessuna unita' della tavoletta. "
+               "Controlla traslitterazione o glifi, una riga per riga della tavoletta.",
+               file=sys.stderr)
+diff --git a/main.py b/main.py
+index 2442fed..812fbc0 100644
+--- a/main.py
++++ b/main.py
+@@ -610,7 +610,7 @@ PHASES = ("check", "base", "advanced", "all")
+ 
+ def build_run_manifest(phase: str, *, db_path: str = ":memory:", seed_user: bool = False,
+                        filters: Optional[Dict[str, Any]] = None, results: Optional[Dict[str, Any]] = None,
+-                       anomalies: Optional[List[Any]] = None) -> dict:
++                       anomalies: Optional[list[Any]] = None) -> dict:
+     """Manifest riproducibile di una esecuzione: parametri espliciti
+     (fase, DB, seed, filtri, hash del dataset), risultati e anomalie.
+     Lo SHA-256 e' quello dello snapshot gia' documentato, mai inventato;
+@@ -640,7 +640,7 @@ def run_phase(phase: str, *, db_path: str = ":memory:", seed_user: bool = False,
+         raise ValueError(f"fase non valida: {phase!r}. Fasi: {', '.join(PHASES)}")
+     filters = dict(filters) if filters else {}
+     results: Dict[str, Any] = {}
+-    anomalies: List[Any] = []
++    anomalies: list[Any] = []
+     if phase in ("check", "all"):
+         import check_all as _ca
+         buf = io.StringIO()
+@@ -684,12 +684,22 @@ def run_phase(phase: str, *, db_path: str = ":memory:", seed_user: bool = False,
+ 
+ # --------------------------------------------------------------------- app
+ def create_app(db_path: str = DB_PATH):
++    from contextlib import asynccontextmanager
++
+     from fastapi import Body, FastAPI, HTTPException, Query            # import locale: i test non lo richiedono
+     from fastapi.responses import FileResponse, JSONResponse, Response
+     from fastapi.staticfiles import StaticFiles
+ 
+     S = State(db_path)
+-    app = FastAPI(title="Piattaforma epigrafica Lineare A", version="0.1.0",
++
++    @asynccontextmanager
++    async def lifespan(_app):
++        try:
++            yield
++        finally:
++            S.db.con.close()
++
++    app = FastAPI(lifespan=lifespan, title="Piattaforma epigrafica Lineare A", version="0.1.0",
+                   description="Esplora e verifica ipotesi su 1.712 tavolette in Lineare A: motore deterministico a regole (nessun LLM). Dati, calcoli e ipotesi separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata.")
+ 
+     def guard(fn, *a, **kw):
+diff --git a/notebooks/knossos_algorithm_en.ipynb b/notebooks/knossos_algorithm_en.ipynb
+index 0f311d8..0d60845 100644
+--- a/notebooks/knossos_algorithm_en.ipynb
++++ b/notebooks/knossos_algorithm_en.ipynb
+@@ -133,6 +133,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "76130b8e",
+    "metadata": {},
+    "source": [
+     "### Quickstart for epigraphists: write it as it comes\n",
+@@ -143,6 +144,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 4,
++   "id": "dd654e24",
+    "metadata": {},
+    "outputs": [
+     {
+diff --git a/notebooks/knossos_algorithm_it.ipynb b/notebooks/knossos_algorithm_it.ipynb
+index 92d606c..6e82ef6 100644
+--- a/notebooks/knossos_algorithm_it.ipynb
++++ b/notebooks/knossos_algorithm_it.ipynb
+@@ -127,6 +127,7 @@
+   },
+   {
+    "cell_type": "markdown",
++   "id": "e98a9eb2",
+    "metadata": {},
+    "source": [
+     "### Guida rapida per epigrafisti: scrivi come ti viene\n",
+@@ -137,6 +138,7 @@
+   {
+    "cell_type": "code",
+    "execution_count": 4,
++   "id": "e2115116",
+    "metadata": {},
+    "outputs": [
+     {
+diff --git a/scraper.py b/scraper.py
+index 35fb8a3..0f0b0eb 100644
+--- a/scraper.py
++++ b/scraper.py
+@@ -301,6 +301,10 @@ def _selftest() -> int:
+           len(recs4) == 1 and "\U0001076b" in recs4[0]["words"], str(w4))
+     check("_sanitize_json_text ripara virgole finali ed escape \\\\u{...} senza toccare i valori",
+           _sanitize_json_text('{"a": [1, 2,], "b": "\\u{1076b}"}') == '{"a": [1, 2], "b": "\U0001076b"}')
++    repaired, _ = parse_lineara_js(r'["TEST1",{"note":"a, } and \\u{1076b}","words":["\u{1076b}"],}]')
++    check("la riparazione rispetta virgole e backslash letterali nelle stringhe",
++          repaired and repaired[0]["note"] == r"a, } and \u{1076b}"
++          and repaired[0]["words"] == ["\U0001076b"])
+     check("_extract_json_object trova la fine dell'oggetto rispettando le stringhe",
+           _extract_json_object('{"a": "}x", "b": 1} resto', 0)[0] == '{"a": "}x", "b": 1}')
+     print("== fallback HTML ==")
+diff --git a/static/index.html b/static/index.html
+index 946282d..cf2fcb5 100644
+--- a/static/index.html
++++ b/static/index.html
+@@ -615,7 +615,7 @@ input:focus,select:focus,textarea:focus{outline:none;border-color:var(--blue);ba
+       <div class="tool-body">
+         <div class="controls">
+           <div class="field"><label for="q-site" data-i18n="label_site">Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:</label><input id="q-site" size="8"></div>
+-          <div class="field grow"><label for="q-text" data-i18n="label_search">Cerca una parola o un segno, per esempio ku-ro:</label><input id="q-text" size="12"></div>
++          <div class="field grow"><label for="q-text" data-i18n="label_search">Filtra per codice di tavoletta, per esempio HT13:</label><input id="q-text" size="12"></div>
+           <label class="check"><input id="q-synth" type="checkbox"> <span data-i18n="label_synth">includi le 3 tavolette di prova inventate</span></label>
+           <button id="btn-tablets" class="btn" type="button" data-i18n="btn_list">Cerca le tavolette</button>
+         </div>
+@@ -1176,7 +1176,7 @@ subtitle:"Esplora 1.712 tavolette in Lineare A della Creta dell'età del Bronzo:
+ status_title:"Versione attuale, in linguaggio comune.",
+ status_text:"Interfaccia attuale in linguaggio comune, con tavolette di esempio interattive, per esplorare e verificare ipotesi sulle 1.712 tavolette del corpus da lineara.xyz, importabile dalla sezione Aggiungi dati. Dati epigrafici certi, calcoli deterministici e ipotesi sono separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata. Le regole R4/R5/R6 dell'analyzer originale non sono disponibili. Il database dei segni è verificato (vedi README_FIX.md). il seed iniziale contiene 2 tavolette reali, 9 tavolette seed utente NON verificate e 3 fixture sintetiche. Gli strumenti sono 21: i 7 originari più 5 nuovi deterministici (co-occorrenze, n-grammi, distribuzione, Zipf, anomalie), più il tipo di segno ML (livello A, integrazione v3/v4), più 4 analisi di ricerca deterministiche (15–18: rete siti-merci, formule ripetute, lacune, confronto tra fonti), più le fonti accademiche salvate nella piattaforma (19), più il contesto storico generale (20: 26 voci, solo storia, niente sistema di scrittura), più le espressioni simili anche danneggiate (21: candidati da verificare, con controllo casuale), più le ipotesi sul contesto dei simboli (22: 74 ipotesi forti livello (b) su 5.684 confronti, dove un segno compare, mai il significato). La distribuzione dei segni (10) mostra anche una vista prudente per i siti piccoli, dato grezzo sempre affiancato. I candidati logogramma D6' (ex algoritmo 14) sono stati rimossi da UI e API il 2026-12-10: precisione held-out 26,8% ± 6,7, circa 3 falsi allarmi su 4 — un prototipo a bassa precisione non è una funzionalità del sito (ml/FALSE_POSITIVES_CLARIFICATION.md).",
+ h_state:"Il sito funziona?", btn_health:"Controlla se il sito risponde", btn_stats:"Mostra i numeri del corpus", out_prompt:"Tocca un pulsante: qui comparirà prima il riepilogo chiaro, poi i dati completi.",
+-h_tablets:"Cerca tra le tavolette", label_site:"Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Cerca una parola o un segno, per esempio ku-ro:", label_synth:"includi le 3 tavolette di prova inventate", btn_list:"Cerca le tavolette",
++h_tablets:"Cerca tra le tavolette", label_site:"Sito, per esempio HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Filtra per codice di tavoletta, per esempio HT13:", label_synth:"includi le 3 tavolette di prova inventate", btn_list:"Cerca le tavolette",
+ label_tablet_id:"Codice della tavoletta, per esempio HT13:", btn_detail:"Apri la tavoletta",
+ h_analyze:"Analizza una tavoletta", label_mode:"Che cosa vuoi analizzare:", label_legacy:"accetta anche i vecchi codici dei segni", btn_analyze:"Analizza",
+ label_paste_text:"Oppure incolla una trascrizione, per esempio ku-ro 10:", btn_analyze_text:"Analizza testo",
+@@ -1224,7 +1224,7 @@ subtitle:"Explore 1,712 Linear A tablets from Bronze Age Crete: count, compare a
+ status_title:"Current version, in plain language.",
+ status_text:"Current plain-language interface, with interactive example tablets, to explore and test hypotheses on the 1,712 tablets of the corpus from lineara.xyz, importable from the Add data section. Certain epigraphic data, deterministic calculations and hypotheses are kept separate and labelled (a)/(b)/(c); no invented translation. Rules R4/R5/R6 from the original analyzer are not available. The sign database is verified (see README_FIX.md). the initial seed contains 2 real tablets, 9 unverified user-seed tablets and 3 synthetic fixtures. There are 21 tools: the original 7 plus 5 new deterministic ones (co-occurrences, n-grams, distribution, Zipf, anomalies), plus the ML sign type (level A, v3/v4 integration), plus 4 deterministic research analyses (15–18: site-commodity network, repeated formulas, gaps, cross-source comparison), plus the academic sources saved in the platform (19), plus the general historical context (20: 26 entries, history only, no writing system), plus similar expressions even when damaged (21: candidates to check, with a random control), plus context hypotheses for symbols (22: 74 strong level (b) hypotheses over 5,684 comparisons, where a sign appears, never its meaning). Sign distribution (10) also shows a careful view for small sites, raw figure always beside it. The D6' logogram candidates (former algorithm 14) were removed from the UI and the API on 2026-12-10: held-out precision 26.8% ± 6.7, about 3 false alarms in 4 — a low-precision prototype is not a site feature (ml/FALSE_POSITIVES_CLARIFICATION.md).",
+ h_state:"Is the site working?", btn_health:"Check that the site responds", btn_stats:"Show the corpus numbers", out_prompt:"Tap a button: a clear summary will appear here first, then the complete data.",
+-h_tablets:"Search the tablets", label_site:"Site, for example HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Search a word or sign, for example ku-ro:", label_synth:"include the 3 invented test tablets", btn_list:"Search the tablets",
++h_tablets:"Search the tablets", label_site:"Site, for example HT = Haghia Triada, KN = Knossos, PH = Phaistos, ZA = Zakros, KH = Khania:", label_search:"Filter by tablet code, for example HT13:", label_synth:"include the 3 invented test tablets", btn_list:"Search the tablets",
+ label_tablet_id:"Tablet code, for example HT13:", btn_detail:"Open the tablet",
+ h_analyze:"Analyse a tablet", label_mode:"What do you want to analyse:", label_legacy:"also accept old sign codes", btn_analyze:"Analyze",
+ label_paste_text:"Or paste a transcription, for example ku-ro 10:", btn_analyze_text:"Analyze text",
+@@ -1843,25 +1843,36 @@ function exQtyText(u){const q=exQty(u);if(!q)return u.translit||L("non nota","no
+ function exNearby(units,pos){for(let i=pos+1;i<Math.min(units.length,pos+4);i++){
+  const u=units[i];if(u.utype==="quantita"||u.utype==="lacuna")return u;
+  if(u.utype==="parola"||u.utype==="divisore"||isTotal(u))return null;}return null;}
+-function exTotals(units){const out=[];let start=0;
++function exTotals(units){const out=[],subtotals=[];let start=0;
+  units.forEach((u,pos)=>{if(!isTotal(u))return;let declared=null,dp=-1;
+   for(let i=pos+1;i<Math.min(units.length,pos+5);i++){
+    if(units[i].utype==="quantita"){declared=units[i];dp=i;break;}
+    if(units[i].utype==="parola"&&!isTotal(units[i]))break;}
+-  const entries=[];let sum=0,gaps=0;
++  const grand=u.translit==="po-to-ku-ro",basisMissing=grand&&!subtotals.length;
++  const entries=grand?subtotals.slice():[];let sum=0,gaps=0;
++  let partial=false;
++  for(const entry of entries){const q=exQty(entry);sum+=q[0]/q[1];
++   partial||=/non valorizzate|unvalued/.test(entry.translit);}
+   for(let i=start;i<pos;i++){if(units[i].utype==="lacuna")gaps++;
+-   if(units[i].utype==="quantita"){const q=exQty(units[i]);if(q){entries.push(units[i]);sum+=q[0]/q[1];}}}
++   if(units[i].utype==="quantita"){const q=exQty(units[i]);if(q){entries.push(units[i]);sum+=q[0]/q[1];partial||=/non valorizzate|unvalued/.test(units[i].translit);}}}
+   const dq=declared?exQty(declared):null;
+-  out.push({unit:u,declared,entries,sum,delta:dq?dq[0]/dq[1]-sum:null,gaps});
++  if(dq&&!grand)subtotals.push(declared);
++  const incomplete=partial||!dq||/non valorizzate|unvalued/.test(declared.translit);
++  out.push({unit:u,declared,entries,sum,delta:basisMissing||incomplete?null:dq[0]/dq[1]-sum,gaps,grand,basisMissing});
+   start=dp>=0?dp+1:pos+1;});return out;}
+ function exTotalText(x){const head=L("Totale ","Total ")+x.unit.translit+
+  L(" alla riga "," on line ")+x.unit.line+": ";
+  if(!x.declared)return head+L("accanto non si legge una quantità dichiarata, quindi il conto non si può chiudere.",
+   "no declared quantity can be read beside it, so the account cannot be closed.");
++ if(x.basisMissing)return head+L("nessun subtotale leggibile su questa faccia; il confronto non si può fare.",
++  "no readable subtotal on this face; a comparison is not possible.");
+  let s=head+L("il totale scritto è ","the written total is ")+exQtyText(x.declared)+
+-  L(". Le quantità visibili prima sono ",". The visible quantities before it are ")+
++  (x.grand?L(". Subtotali e voci residue su questa faccia: ",". Subtotals and remaining entries on this face: "):
++   L(". Le quantità visibili prima sono ",". The visible quantities before it are "))+
+   (x.entries.map(exQtyText).join(" + ")||"0")+" = "+
+   (Number.isInteger(x.sum)?x.sum:x.sum.toFixed(3).replace(/0+$/,"").replace(/\.$/,""))+". ";
++ if(x.delta===null)return s+L("Il confronto è incompleto.","The comparison is incomplete.");
++ if(x.grand)return s+L("Differenza su questa faccia: ","Difference on this face: ")+x.delta.toLocaleString(LANG)+".";
+  if(Math.abs(x.delta)<1e-9)s+=L("Il conto torna esattamente.","The account adds up exactly.");
+  else if(x.delta>0&&x.gaps)s+=L("Manca qualcosa per arrivare al totale: potrebbe stare in una parte mancante, ma è un'ipotesi da verificare, non una certezza.",
+   "Something is missing to reach the total: it could be in a missing part, but that is a hypothesis to check, not a certainty.");
+diff --git a/tablet_3d.py b/tablet_3d.py
+index a4f49e1..a9edc97 100644
+--- a/tablet_3d.py
++++ b/tablet_3d.py
+@@ -618,7 +618,7 @@ function nearbyQty(units,pos){
+  return null;
+ }
+ function localTotals(units){
+- const totals=[];let start=0;
++ const totals=[],subtotals=[];let start=0;
+  units.forEach((u,pos)=>{
+    if(!isTotal(u))return;
+    let declared=null,declaredPos=-1;
+@@ -626,7 +626,9 @@ function localTotals(units){
+      if(units[i].utype==="quantita"){declared=units[i];declaredPos=i;break;}
+      if(units[i].utype==="parola"&&!isTotal(units[i]))break;
+    }
+-   const entries=[];let sum=[0n,1n],unvalued=false,gapsBefore=0;
++   const grand=u.translit==="po-to-ku-ro",basisMissing=grand&&!subtotals.length;
++   const entries=grand?subtotals.slice():[];let sum=[0n,1n],unvalued=false,gapsBefore=0;
++   for(const entry of entries){const q=parseQty(entry);sum=addRat(sum,q.value);unvalued||=q.unvalued;}
+    for(let i=start;i<pos;i++){
+      if(units[i].utype==="lacuna")gapsBefore++;
+      if(units[i].utype!=="quantita")continue;
+@@ -634,9 +636,10 @@ function localTotals(units){
+      entries.push(units[i]);sum=addRat(sum,q.value);unvalued=unvalued||q.unvalued;
+    }
+    const dq=declared?parseQty(declared):null;
+-   totals.push({unit:u,pos:pos,declared:declared,entries:entries,sum:sum,
+-     delta:dq?subRat(dq.value,sum):null,gapsBefore:gapsBefore,
+-     unvalued:unvalued||!!(dq&&dq.unvalued)});
++   if(dq&&!grand)subtotals.push(declared);
++   unvalued||=!!(dq&&dq.unvalued);
++   totals.push({unit:u,pos,declared,entries,sum,gapsBefore,grand,basisMissing,
++     delta:dq&&!basisMissing&&!unvalued?subRat(dq.value,sum):null});
+    start=declaredPos>=0?declaredPos+1:pos+1;
+  });
+  return totals;
+@@ -645,10 +648,15 @@ function totalSentence(x){
+  const head=t("Totale ","Total ")+x.unit.translit+t(" alla riga "," on line ")+x.unit.line+": ";
+  if(!x.declared)return head+t("accanto non si legge una quantita' dichiarata, quindi il conto non si puo' chiudere.",
+    "no declared quantity can be read beside it, so the account cannot be closed.");
++ if(x.basisMissing)return head+t("nessun subtotale leggibile su questa faccia; il confronto non si può fare.",
++   "no readable subtotal on this face; a comparison is not possible.");
+  const entries=x.entries.map(qtyText).join(" + ")||"0";
+  let s=head+t("il totale scritto e' ","the written total is ")+qtyText(x.declared)+
+-   t(". Le quantita' visibili prima sono ",". The visible quantities before it are ")+
++   (x.grand?t(". Subtotali e voci residue su questa faccia: ",". Subtotals and remaining entries on this face: "):
++    t(". Le quantita' visibili prima sono ",". The visible quantities before it are "))+
+    entries+" = "+ratText(x.sum)+". ";
++ if(x.delta===null)return s+t("Il confronto è incompleto.","The comparison is incomplete.");
++ if(x.grand)return s+t("Differenza su questa faccia: ","Difference on this face: ")+ratText(x.delta)+".";
+  if(x.delta[0]===0n)s+=t("Il conto torna esattamente.","The account adds up exactly.");
+  else if(x.delta[0]>0n&&x.gapsBefore>0)s+=t("Mancano ","There is ")+ratText(x.delta)+
+    t(" per arrivare al totale: potrebbe stare in una parte mancante, ma e' un'ipotesi da verificare, non una certezza.",
+@@ -656,8 +664,6 @@ function totalSentence(x){
+  else s+=t("La differenza e' ","The difference is ")+ratText(x.delta)+
+    t(": il conto non torna con i numeri visibili. Non sappiamo perche': errore di chi scriveva, parte danneggiata o altra ragione restano possibilita' aperte.",
+      ": the account does not add up from the visible numbers. We do not know why: a writer's error, a damaged part or another reason remain open possibilities.");
+- if(x.unvalued)s+=t(" Alcune piccole frazioni non hanno ancora un valore sicuro, quindi la somma e' parziale.",
+-   " Some small fractions do not yet have a secure value, so the sum is partial.");
+  return s;
+ }
+ function analysis(){
+@@ -969,7 +975,7 @@ function contextHypotheses(){
+ function hypotheses(){
+  const box=$("k3d-hypotheses");box.replaceChildren();const f=face();let any=false;
+  localTotals(orderedUnits()).forEach(x=>{
+-   if(!x.declared||x.delta[0]===0n)return;any=true;
++   if(!x.delta||x.grand||x.delta[0]===0n)return;any=true;
+    box.appendChild(el("p",(x.delta[0]>0n&&x.gapsBefore>0?L.reconstruction:L.discrepancy)+
+      ": "+totalSentence(x)+t(" Solidita': ipotesi compatibile ma non provata, livello (b).",
+        " Strength: compatible but not proven hypothesis, level (b).")));
+diff --git a/tokenizer.py b/tokenizer.py
+index 48b2524..fefad6c 100644
+--- a/tokenizer.py
++++ b/tokenizer.py
+@@ -324,15 +324,20 @@ def translit_to_glyphs(text: str, db: Optional[SignDB] = None) -> Tuple[str, Lis
+                     warns.append(f"frazione ASCII '{v}' senza glifo noto")
+                     out.append(UNMAPPED)
+             else:
+-                n = int(v)
+-                if n <= 0:
++                digits = v.lstrip("0")
++                if not digits:
+                     warns.append("numero <= 0 ignorato")
+                     continue
+-                place = 10 ** (len(v) - 1)
+-                for ch in str(n):
++                if len(digits) > len(str(max(db.int_glyph, default=0))):
++                    raise ValueError("Numero fuori dall'intervallo dei glifi numerici / Number outside supported numeral range")
++                place = 10 ** (len(digits) - 1)
++                for ch in digits:
+                     d = int(ch)
+                     if d:
+-                        out.append(db.int_glyph[d * place])
++                        glyph = db.int_glyph.get(d * place)
++                        if glyph is None:
++                            raise ValueError("Numero fuori dall'intervallo dei glifi numerici / Number outside supported numeral range")
++                        out.append(glyph)
+                     place //= 10
+         elif k == "sid":
+             sid = _sid_normalize(v)
+@@ -608,6 +613,13 @@ def _selftest() -> int:
+ 
+     print("== tokenizer: tokenizzazione ==")
+     tk = Tokenizer()
++    check("zeri iniziali: 005 conserva il valore 5", tk.parse("ku-ro 005").units[-1].translit == "5")
++    try:
++        tk.parse("ku-ro 100000")
++    except ValueError as exc:
++        check("numerale fuori intervallo: errore leggibile", "outside supported numeral range" in str(exc))
++    else:
++        check("numerale fuori intervallo: errore leggibile", False)
+     ins = tk.parse("ku-ro 12")
+     check("'ku-ro 12' -> parola + quantita' 12",
+           [u.utype for u in ins.units] == [UnitType.WORD, UnitType.QUANTITY] and ins.units[1].quantity()[0] == 12)
