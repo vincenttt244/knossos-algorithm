@@ -1083,13 +1083,12 @@ def main() -> int:
           and 'notebook = ["ipython>=8"]' in _pyproject, "")
     _workflow = (BASE / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
     _ci_pairs = re.findall(r'- os: (\S+)\s+python-version: "([^"]+)"', _workflow)
-    check("CI cross-platform ottimizzata: matrice 6 job Ubuntu/Windows/macOS Python 3.10-3.12, rete solo manuale, cache/timeout/concurrency/permessi minimi, azioni v7",
+    check("CI cross-platform ottimizzata: matrice 5 job Ubuntu/Windows Python 3.10-3.12, macOS sospeso, rete manuale su 2 sistemi, cache/timeout/concurrency/permessi minimi, azioni v7",
           sorted(_ci_pairs) == [
-              ("macos-latest", "3.12"),
               ("ubuntu-latest", "3.10"), ("ubuntu-latest", "3.11"), ("ubuntu-latest", "3.12"),
               ("windows-latest", "3.10"), ("windows-latest", "3.12"),
           ]
-          and all(x in _workflow for x in ("ubuntu-latest", "windows-latest", "macos-latest",
+          and all(x in _workflow for x in ("ubuntu-latest", "windows-latest",
               '"3.10"', '"3.11"', '"3.12"', "workflow_dispatch", "knossos init",
               "python check_all.py", "PYTHONUTF8", "contents: read",
               "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",
@@ -1098,6 +1097,7 @@ def main() -> int:
               "persist-credentials: false", "actions/checkout@v7",
               "actions/setup-python@v7", "actions/upload-artifact@v7",
               "retention-days: 7"))
+          and "macos-latest" not in _workflow
           and _workflow.count("fail-fast: false") == 2
           and "./check.sh" not in _workflow and "shell: bash" not in _workflow
           and "pip install --upgrade pip" not in _workflow, "")
