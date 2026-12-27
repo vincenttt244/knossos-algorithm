@@ -1,9 +1,9 @@
 # CI cross-platform del Knossos Algorithm (copia pubblica snella).
 #
-# Matrice ragionata sui costi: 7 job per push/PR coprono ogni sistema
+# Matrice ragionata sui costi: 6 job per push/PR coprono ogni sistema
 # operativo e ogni Python dichiarato (3.10/3.11/3.12) senza pagare le
 # 9 combinazioni complete a ogni commit. Ubuntu prova tutte le versioni;
-# Windows prova il minimo e il massimo; macOS prova 3.11 e 3.12.
+# Windows prova il minimo e il massimo; macOS prova solo 3.12.
 #
 # Il job principale NON scarica il corpus: installa il pacchetto, esegue
 # self-test dei moduli, comando knossos e smoke dei notebook. Il check
@@ -61,8 +61,6 @@ jobs:
           - os: windows-latest
             python-version: "3.12"
           - os: macos-latest
-            python-version: "3.11"
-          - os: macos-latest
             python-version: "3.12"
     steps:
       - uses: actions/checkout@v7
@@ -85,7 +83,9 @@ jobs:
           python advanced_algorithms.py
           python scraper.py
           python main.py --test
-          python -m unittest test_engines
+      - name: Test G1-G9
+        if: hashFiles('test_engines.py') != ''
+        run: python -m unittest test_engines
       - name: Comando knossos installato
         run: |
           knossos --version
@@ -147,6 +147,7 @@ jobs:
           knossos gaps HT13
           knossos sources
       - name: Test G1-G9 con snapshot e controlli completi
+        if: hashFiles('test_engines.py') != ''
         env:
           KNOSSOS_SNAPSHOT: ${{ github.workspace }}/.ci-corpus/LinearAInscriptions.js
         run: python -m unittest -v test_engines
