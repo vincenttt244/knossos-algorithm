@@ -543,19 +543,16 @@ def cmd_import(args) -> int:
 
 
 def _analysis_data(db, tablet_id: str) -> Optional[dict]:
-    from advanced_algorithms import similar_expressions, solve_tablet_gaps
+    from advanced_algorithms import similar_expressions
     from database import PROV_CORPUS, PROV_PASTED, PROV_SYNTHETIC, normalize_key
 
     key = normalize_key(tablet_id)
     tablet = db.get_tablet(key)
     if not tablet:
         return None
-    units = db.units(key)
-    tokens = db.tokens(key)
-    counts = {}
-    for unit in units:
-        counts[unit["utype"]] = counts.get(unit["utype"], 0) + 1
-
+    from smart_query import DossierView
+    dossier = DossierView.read(db, tablet)
+    units, tokens, counts = dossier.transcription.payload
     warnings = []
     provenance = tablet.get("provenance")
     if provenance == PROV_PASTED:
@@ -574,13 +571,12 @@ def _analysis_data(db, tablet_id: str) -> Optional[dict]:
         warnings.append(f"Segni o parti non riconosciuti: {counts['unknown']} unita'. "
                         "Sono mostrati, non inventati.")
 
-    gaps = solve_tablet_gaps(db, tablet_id=key, include_synthetic=True)
+    gaps = dossier.local_account.payload
     warnings.extend(gaps.avvisi)
 
     from context_hypotheses import hypotheses_for_tablet
     from rich_output import check_questions, context_sentences, corpus_context, line_story
-    from smart_query import linked_faces
-    faces = linked_faces(db, key)
+    faces = dossier.linked.payload
     if faces["facce_collegate"]:
         warnings.append(faces["avviso"])
     context = corpus_context(db, key, units, tokens)

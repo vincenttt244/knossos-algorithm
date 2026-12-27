@@ -1082,8 +1082,14 @@ def main() -> int:
           and '[project.optional-dependencies]' in _pyproject
           and 'notebook = ["ipython>=8"]' in _pyproject, "")
     _workflow = (BASE / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
-    check("CI cross-platform ottimizzata: matrice 7 job Ubuntu/Windows/macOS Python 3.10-3.12, rete solo manuale, cache/timeout/concurrency/permessi minimi, azioni v7",
-          all(x in _workflow for x in ("ubuntu-latest", "windows-latest", "macos-latest",
+    _ci_pairs = re.findall(r'- os: (\S+)\s+python-version: "([^"]+)"', _workflow)
+    check("CI cross-platform ottimizzata: matrice 6 job Ubuntu/Windows/macOS Python 3.10-3.12, rete solo manuale, cache/timeout/concurrency/permessi minimi, azioni v7",
+          sorted(_ci_pairs) == [
+              ("macos-latest", "3.12"),
+              ("ubuntu-latest", "3.10"), ("ubuntu-latest", "3.11"), ("ubuntu-latest", "3.12"),
+              ("windows-latest", "3.10"), ("windows-latest", "3.12"),
+          ]
+          and all(x in _workflow for x in ("ubuntu-latest", "windows-latest", "macos-latest",
               '"3.10"', '"3.11"', '"3.12"', "workflow_dispatch", "knossos init",
               "python check_all.py", "PYTHONUTF8", "contents: read",
               "cancel-in-progress: ${{ github.event_name == 'pull_request' }}",

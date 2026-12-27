@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import logging
+from dataclasses import dataclass
+from knossos_contracts import QuantityObservation
 
 import sqlite3
 from fractions import Fraction
@@ -9,7 +11,7 @@ from typing import Dict
 from typing import List
 from typing import Optional
 from typing import Set
-from typing import Tuple
+from typing import Tuple, TypedDict
 from database import Database
 from database import PROV_SYNTHETIC
 from database import normalize_key
@@ -58,8 +60,20 @@ def _eval_quantity(u: Unit, table: Dict[str, Tuple[Fraction, str]], use_unverifi
     return (None if unval else tot), flags, unval
 
 
-def _build_entries(seq: List[Unit], ops: Dict[Tuple[str, ...], str], table, use_unverified) -> List[dict]:
-    entries: List[dict] = []
+class AccountEntry(TypedDict):
+    units: list[Unit]
+    op: str | None
+    key: str | None
+    value: Fraction | None
+    unvalued: list[str]
+    flags: set[str]
+    lost: bool
+    line: int
+    label: str
+
+
+def _build_entries(seq: List[Unit], ops: Dict[Tuple[str, ...], str], table, use_unverified) -> List[AccountEntry]:
+    entries: List[AccountEntry] = []
     cur: List[Unit] = []
 
     def close(units: List[Unit], q: Optional[Unit], lost: bool = False):
@@ -131,16 +145,72 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
         if not include_synthetic and t.get("provenance") == PROV_SYNTHETIC:
             raise ValueError(f"tavoletta sintetica '{tablet_id}' esclusa (include_synthetic=False)")
         text, mode = t["raw_text"], t["mode"] or "auto"
+    policy = AccountingPolicy(use_unverified_fractions, tuple((fraction_overrides or {}).items()))
+    parsed = parse_account(text, mode, policy, tablet_id)
+    return solve_entries(parsed, context_subtotals).result
+
+
+@dataclass(frozen=True)
+class AccountingPolicy:
+    use_unverified_fractions: bool = True
+    overrides: tuple[tuple[str, tuple[Fraction, str]], ...] = ()
+
+    def fractions(self):
+        return {**FRACTION_TABLE, **dict(self.overrides)}
+
+
+@dataclass(frozen=True)
+class ParsedAccount:
+    tablet_id: str | None
+    policy: AccountingPolicy
+    entries: tuple[AccountEntry, ...]
+    warnings: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class AccountingRun:
+    result: AlgorithmResult
+    # One ordered ledger per total, keyed by that total's entry index.
+    contributions: dict[int, list[QuantityObservation]]
+
+
+def parse_account(text, mode="auto", policy=AccountingPolicy(), tablet_id=None):
     tk = Tokenizer()
     ins = tk.parse(text, mode)
-    sd = tk.db
-    table = dict(FRACTION_TABLE)
-    table.update(fraction_overrides or {})
-    ops = {tuple(v["ids"]): k for k, v in sd.operators.items()}
+    ops = {tuple(v["ids"]): k for k, v in tk.db.operators.items()}
     seq = [u for u in ins.units if u.utype != UnitType.DIVIDER]
-    entries = _build_entries(seq, ops, table, use_unverified_fractions)
-    avvisi = list(ins.warnings)
+    entries = _build_entries(seq, ops, policy.fractions(), policy.use_unverified_fractions)
+    return ParsedAccount(tablet_id, policy, tuple(entries), tuple(ins.warnings))
+
+
+def _incomplete_total(row, omissions):
+    """Preserve the visible delta without claiming complete reconciliation."""
+    row.update(stato="incompleto", completo=False, voci_non_valutate=omissions,
+               motivo="voci perdute o non valorizzate: somma parziale",
+               coincidenza_numerica=row.get("delta") == "0",
+               interpretazione_modello="Il delta riguarda solo i valori visibili.")
+
+
+def _omission(entry, source):
+    return {"tablet_id": source, "riga": entry["line"], "operatore": entry["op"],
+            "motivo": "lacuna" if entry["lost"] else "non_valorizzata",
+            "frazioni": entry["unvalued"]}
+
+
+def solve_entries(parsed: ParsedAccount, context_subtotals=None) -> AccountingRun:
+    tablet_id, entries = parsed.tablet_id, parsed.entries
+    table = parsed.policy.fractions()
+    use_unverified_fractions = parsed.policy.use_unverified_fractions
+    avvisi = list(parsed.warnings)
     ctx = {k: Fraction(str(v)) for k, v in (context_subtotals or {}).items()}
+    ledgers = {}
+    index = {id(row): i for i, row in enumerate(entries)}
+
+    def observe(row, reason):
+        return QuantityObservation(tablet_id, index[id(row)], row["line"], row["op"],
+                                   row["key"], row["value"], reason, tuple(sorted(row["flags"])),
+                                   tuple(row["unvalued"]))
+
     results: List[dict] = []
     last_total: Dict[Optional[str], int] = {}
     prev_ku_ro_total: Optional[Fraction] = None  # ultimo ku-ro dichiarato (qualsiasi bene) in questa tavoletta
@@ -148,6 +218,7 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
     for pos, e in enumerate(entries):
         if e["op"] not in ("ku-ro", "po-to-ku-ro"):
             continue
+        ledger = ledgers[pos] = [observe(e, "declared")]
         K = e["key"]
         # Segmento: per un totale con chiave-bene, dalla fine dell'ultimo
         # totale dello STESSO bene; per un totale senza chiave (gran totale),
@@ -164,7 +235,13 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
         rec = {"operatore": e["op"], "riga": e["line"], "chiave_bene": K, "totale_dichiarato_T": _fs(T)}
         flags: Set[str] = set(e["flags"])
         if T is None:
-            rec.update(stato="non_risolvibile", motivo="totale con frazioni non valorizzate: " + ",".join(e["unvalued"]))
+            if e["lost"]:
+                reason = "totale mancante per lacuna"
+            elif e["unvalued"]:
+                reason = "totale con frazioni non valorizzate: " + ",".join(e["unvalued"])
+            else:
+                reason = "valore del totale non disponibile"
+            rec.update(stato="non_risolvibile", motivo=reason)
             results.append({**rec, **ev({"formula": "Δ = T − Σ vᵢ"}, 0, "nessuna inferenza possibile")})
             continue
         if e["op"] == "po-to-ku-ro":
@@ -184,10 +261,22 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
             last_ku = max((i for i, x in enumerate(entries[:pos]) if x["op"] == "ku-ro"), default=-1)
             leftover = [x for x in entries[last_ku + 1:pos]
                         if x["op"] is None and not x["lost"] and x["value"] is not None and (K is None or x["key"] == K)]
+            omitted = [x for i, x in enumerate(entries[:pos])
+                       if x["value"] is None and (K is None or x["key"] in (None, K))
+                       and (x["op"] == "ku-ro" or (i > last_ku and x["op"] is None))]
+            ledger.extend(observe(x, "excluded:lost" if x["lost"] else "excluded:unvalued")
+                          for x in omitted)
+            if omitted:
+                rec["voci_non_valutate"] = [_omission(x, tablet_id) for x in omitted]
+            ledger.extend(observe(x, "subtotal") for x in parts)
+            ledger.extend(QuantityObservation(k, None, None, None, None, v, "context")
+                          for k, v in ctx.items())
             if not parts and not ctx:
+                ledger.extend(observe(x, "excluded:no-subtotal") for x in leftover)
                 rec.update(stato="non_risolvibile", motivo="nessun ku-ro locale ne' sub-totale di contesto")
                 results.append({**rec, **ev({"formula": "Δ = T − Σ ku-ro"}, 0, "nessuna inferenza possibile")})
                 continue
+            ledger.extend(observe(x, "residual") for x in leftover)
             S += sum((x["value"] for x in leftover), Fraction(0))
             n = len(parts) + len(ctx) + len(leftover)
             D = T - S
@@ -198,6 +287,8 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
                                         "gran totale coerente con la somma dei totali" if D == 0 else
                                         "il gran totale non coincide con la somma dei totali (errore dello scriba, sottomisura non registrata o sub-totale mancante)",
                                         unverified_fraction="unverified_fraction" in flags)})
+            if omitted:
+                _incomplete_total(results[-1], rec["voci_non_valutate"])
             continue
 
         # Il totale dichiarato di questo ku-ro diventa il riferimento per un
@@ -210,6 +301,12 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
         missing = [x for x in seg if x["lost"] and (K is None or x["key"] in (K, None))]
         known = [x for x in items if x["value"] is not None]
         unval = [x for x in items if x["value"] is None]
+        reasons = {id(x): "addend" for x in known}
+        reasons.update({id(x): "excluded:unvalued" for x in unval})
+        reasons.update({id(x): "excluded:lost" for x in missing})
+        partial = unval or any(x["value"] is None for x in deficits)
+        reasons.update({id(x): "excluded:partial" if partial else "deficit" for x in deficits})
+        ledger.extend(observe(x, reasons.get(id(x), "excluded:operator-or-commodity")) for x in seg)
         for x in items:
             flags |= x["flags"]
         trunc = [x["label"] or f"r{x['line']}" for x in items if "lacuna_dopo_quantita" in x["flags"]]
@@ -232,7 +329,12 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
         kiro_val = [x for x in deficits if x["value"] is not None]
         kiro_unval = [x for x in deficits if x["value"] is None]
         if kiro_unval:
-            rec.update(stato="non_risolvibile", motivo="deficit ki-ro con frazioni non valorizzate: " + ",".join(sum((x["unvalued"] for x in kiro_unval), [])))
+            letters = [letter for x in kiro_unval for letter in x["unvalued"]]
+            reasons = ["lacuna"] if any(x["lost"] for x in kiro_unval) else []
+            if letters:
+                reasons.append("frazioni non valorizzate: " + ",".join(letters))
+            rec.update(stato="non_risolvibile", motivo="deficit ki-ro: " + (
+                "; ".join(reasons) or "valore non disponibile"))
             results.append({**rec, **ev({"formula": "Δ = T − Σ vᵢ", "T": _fs(T), "somma_parziale": _fs(S)}, n, "somma parziale: nessuna inferenza",
                                         unverified_fraction="unverified_fraction" in flags)})
             continue
@@ -259,6 +361,9 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
                 # e' esatto e il fatto e' dichiarato nel record. Il Δ riportato
                 # e' quello cumulativo (0); il Δ grezzo resta registrato.
                 rec["stato"] = "esatto"
+                prior = next(x for x in reversed(entries[:pos])
+                             if x["op"] == "ku-ro" and x["value"] is not None)
+                ledger.append(observe(prior, "cumulative"))
                 rec["cumulativo"] = True
                 rec["totale_precedente_sommato"] = _fs(prev_before)
                 rec["delta_senza_totale_precedente"] = _fs(D)
@@ -299,6 +404,10 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
             interp = "piu' lacune numeriche: esiste solo il vincolo sulla loro somma, non una soluzione unica"
         results.append({**rec, **ev(metrica, n, interp, unverified_fraction="unverified_fraction" in flags)})
 
+    for row in results:
+        delta = row.get("delta")
+        row.setdefault("coincidenza_numerica", None if delta is None else delta == "0")
+        row.setdefault("completo", row["stato"] in ("esatto", "discrepanza_esatta"))
     n_tot = sum(r["campione_n"] for r in results)
     if any(r.get("unverified_fraction") for r in results):
         avvisi.append("Il risultato dipende da frazioni NON di consenso (unverified_fraction): "
@@ -307,15 +416,16 @@ def solve_tablet_gaps(db: Optional[Database] = None, *, tablet_id: Optional[str]
                       "Corazza et al. 2021 (non consenso); H=1/16 e A=1/24 sono tentativi dichiarati "
                       "dagli stessi autori. W, X, Y e le altre frazioni restano non valorizzate.")
     ok = sum(1 for r in results if r["stato"] in ("esatto", "ricostruito"))
-    return AlgorithmResult("solve_tablet_gaps", {"tablet_id": tablet_id, "use_unverified_fractions": use_unverified_fractions},
+    result = AlgorithmResult("solve_tablet_gaps", {"tablet_id": tablet_id, "use_unverified_fractions": use_unverified_fractions},
                            ev({"verifiche": len(results), "esatte_o_ricostruite": ok, "aritmetica": "fractions.Fraction (esatta)"},
                               n_tot, "verifica contabile esatta; le cause delle discrepanze restano ipotesi",
                               unverified_fraction=any(r.get("unverified_fraction") for r in results)),
                            results, avvisi)
+    return AccountingRun(result, ledgers)
 
 
 def _leftover_after_last_kuro(db: Database, tablet_id: str, *, use_unverified_fractions: bool = True,
-                              include_synthetic: bool = True):
+                              include_synthetic: bool = True, omissions=None):
     """Somma (e voci) delle voci valorizzate non-operatore dopo l'ultimo ku-ro
     di una tavoletta: voci non coperte da alcun sub-totale. Nel conto di un
     gran totale po-to-ku-ro vanno incluse: es. il "ku-da 1" di HT122a r.19
@@ -332,6 +442,9 @@ def _leftover_after_last_kuro(db: Database, tablet_id: str, *, use_unverified_fr
     seq = [u for u in ins.units if u.utype != UnitType.DIVIDER]
     entries = _build_entries(seq, ops, dict(FRACTION_TABLE), use_unverified_fractions)
     last_ku = max((i for i, x in enumerate(entries) if x["op"] == "ku-ro"), default=-1)
+    if omissions is not None:
+        omissions.extend(_omission(x, tablet_id) for x in entries[last_ku + 1:]
+                         if x["op"] is None and x["value"] is None)
     left = [x for x in entries[last_ku + 1:] if x["op"] is None and not x["lost"] and x["value"] is not None]
     return sum((x["value"] for x in left), Fraction(0)), left
 
@@ -377,6 +490,7 @@ def link_tablet_faces(db: Database, tablet_id: str, *, include_synthetic: bool =
     # _load filtra le sintetiche se include_synthetic=False; per coerenza usa lo stesso filtro
     # ma db.get_tablet deve restare la fonte per l'esistenza. Le facce candidate sono in tabs.
     facce = []
+    omissions = []
     ctx: Dict[str, Fraction] = {}
     avvisi: List[str] = []
     for tid in sorted(tabs):
@@ -395,6 +509,7 @@ def link_tablet_faces(db: Database, tablet_id: str, *, include_synthetic: bool =
         try:
             res_altro = solve_tablet_gaps(db, tablet_id=tid, use_unverified_fractions=use_unverified_fractions, include_synthetic=include_synthetic)
         except (KeyError, ValueError, TypeError, ZeroDivisionError, AttributeError, sqlite3.Error) as e:
+            omissions.append({"tablet_id": tid, "motivo": "errore_subtotale"})
             logger.debug("link_tablet_faces: solve_tablet_gaps su %s non riuscito (%s: %s)", tid, type(e).__name__, e)
             avvisi.append(f"faccia {tid}: solve_tablet_gaps non riuscito ({e}); faccia ignorata nel contesto")
             continue
@@ -404,6 +519,7 @@ def link_tablet_faces(db: Database, tablet_id: str, *, include_synthetic: bool =
                 ku_ro = Fraction(r["totale_dichiarato_T"])
                 break
         if ku_ro is None:
+            omissions.append({"tablet_id": tid, "motivo": "subtotale_non_disponibile"})
             avvisi.append(f"faccia {tid}: nessun ku-ro dichiarato; faccia elencata ma senza sub-totale")
             display = tabs[tid].get("display_id") or tid
             facce.append({"id": display, "tablet_id": tid, "ku_ro_totale": None})
@@ -416,16 +532,22 @@ def link_tablet_faces(db: Database, tablet_id: str, *, include_synthetic: bool =
         # (HT122b: 65 + 31 = 96 contro 97). Chiave separata in ctx, cosi' il
         # residuo resta visibile negli addendi del gran totale.
         try:
-            left_sum, _left = _leftover_after_last_kuro(db, tid, use_unverified_fractions=use_unverified_fractions, include_synthetic=include_synthetic)
+            left_sum, _left = _leftover_after_last_kuro(
+                db, tid, use_unverified_fractions=use_unverified_fractions,
+                include_synthetic=include_synthetic, omissions=omissions)
         except (KeyError, ValueError, TypeError, ZeroDivisionError, AttributeError, sqlite3.Error) as e:
             logger.debug("link_tablet_faces: residui dopo ku-ro su %s non calcolabili (%s: %s)", tid, type(e).__name__, e)
             avvisi.append(f"faccia {tid}: residui dopo ku-ro non calcolabili ({e}); residuo ignorato")
-            left_sum = Fraction(0)
+            omissions.append({"tablet_id": tid, "motivo": "errore_residui"})
+            left_sum = None
         if left_sum:
             ctx[f"{display} (voci dopo ku-ro)"] = left_sum
     # solve sulla tavoletta richiesta con contesto
     sol = solve_tablet_gaps(db, tablet_id=key, context_subtotals={k: str(v) for k, v in ctx.items()} if ctx else None,
                             use_unverified_fractions=use_unverified_fractions, include_synthetic=include_synthetic)
+    for row in sol.risultati:
+        if omissions and row["operatore"] == "po-to-ku-ro" and "delta" in row:
+            _incomplete_total(row, row.get("voci_non_valutate", []) + omissions)
     avvisi.extend(sol.avvisi)
     if not facce:
         avvisi.append(f"nessuna altra faccia collegata trovata per {t.get('display_id') or key} (base {base})")

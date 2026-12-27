@@ -1,3 +1,7 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:5a451a629d16b90e21a4363766be5335f1913df5902b1746d2dc6e356505da08 -->
+
 # Knossos Algorithm — Strategia
 ## Aggiornato: 2026-12-14 — Stato corrente e piano verso 94,0/100
 
@@ -11,10 +15,10 @@ solo dopo soglia raggiunta e cancelli scientifici separati. Corpus reale 1.712
 tavolette, 7.984 unità, 11.025 token, 62 siti; **21 strumenti**
 numerati 1-22 (14 assente); 55 fonti; API 40 percorsi OpenAPI;
 interfaccia HTML solo luogo di test;
-`./check.sh` 522 controlli, 0 FAIL, 2 ambigui dichiarati. **Vercel è escluso proprio**:
+Verifica G1–G9: `./check.sh` con snapshot; due ambiguità documentate. **Vercel è escluso proprio**:
 vecchia idea abbandonata, non via di lancio e non da condividere su
 GitHub. Cuore del progetto: comando `knossos`, notebook EN/IT e
-libreria Python. Copia pubblica snella locale, 62 file,
+libreria Python. Copia pubblica snella locale,
 ML selezionato solo prove chiave e report aggiornati; archivio completo
 separato, nessuna cancellazione decisa. Niente pubblicato senza
 decisione di Vincenzo.
@@ -185,3 +189,5 @@ cancello e controllo casuale. Sito e interfaccia locale sono solo
 supporto opzionale o vetrina leggera, non cuore del progetto né prova
 di serietà. La prova telefono non è un blocco del lancio. Lancio:
 GitHub, Zenodo, PyPI, comando e notebook.
+
+<!-- /coderabbit-ai-generated:v1 -->

@@ -1,3 +1,7 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9694bb210d79a3f0a0622965027ca027f0413e536b2d945176035cac55f26896 -->
+
 # Knossos Algorithm — Protocollo di ricerca
 ## Lineare A, piattaforma di epigrafia computazionale
 
@@ -204,8 +208,7 @@ il 2026-12-10; i numeri misurati non sono stati modificati. Ogni
 report ML porta in testa la nota di sostituzione.
 
 - Collocazioni con `min_freq=2` sul corpus completo danno **0 risultati**:
-  corretto, non un bug — solo 68 bigrammi distinti di parole complete
-  (una voce per riga nelle liste amministrative).
+  corretto, non un bug — 10 bigrammi distinti di parole complete adiacenti nella stessa riga. Il conteggio storico di 68 usa il flusso filtrato, anche con unità interposte.
 - Zipf: il campione (622 tipi) è troppo piccolo per testare la legge;
   la UI lo dichiara.
 - Il DB **memorizzava** `sign_id` None come stringa `"None"` (2.254 unità,
@@ -231,7 +234,7 @@ escluse), con denominatore dichiarato. Livelli da
   per difetto, mai stimati.
 - **16. Formule ripetute oltre ku-ro** (`repeated_formulas`,
   `GET /api/advanced/formulas`): 886 parole complete, 622 distinte,
-  107 parole ripetute in ≥2 tavolette; 68 bigrammi distinti, 0 ripetuti
+  107 parole ripetute in ≥2 tavolette; 68 bigrammi distinti nel flusso filtrato, 10 realmente adiacenti, 0 ripetuti
   in ≥2 tavolette. Top: `sa-ra2` 19/19 (solo HT), `ki-ro` 13 in 10
   tavolette, `a-ta-i-*301-wa-ja` 8 in 8 tavolette e 5 siti. Controllo:
   ku-ro 28 in 27 tavolette, po-to-ku-ro 2 in 2.
@@ -681,3 +684,5 @@ e `GET /api/advanced/academic-sources/summary`, sezione UI
 7 atti, 5 monografie, 5 risorse di progetto, 3 edizioni primarie,
 3 capitoli handbook, 2 dataset, 2 istituzionali, 2 tesi, 1 preprint.
 Limiti: 13 voci senza DOI né URL, 6 senza anno (campi null dichiarati).
+
+<!-- /coderabbit-ai-generated:v1 -->

@@ -31,6 +31,8 @@ from __future__ import annotations
 import math
 import re
 from typing import Optional
+from dataclasses import dataclass
+from knossos_contracts import CorpusScope, RunProvenance, EvidenceEnvelope, digest
 
 # ------------------------------------------------------------ preset
 # Valori dichiarati. Il cancello delle ipotesi di contesto (strumento
@@ -289,6 +291,45 @@ def linked_faces(db, tablet_id: str) -> dict:
 
 
 # ---------------------------------------------------------------- dossier
+@dataclass(frozen=True)
+class DossierView:
+    transcription: EvidenceEnvelope
+    local_account: EvidenceEnvelope
+    linked: EvidenceEnvelope
+
+    @classmethod
+    def read(cls, db, tablet):
+        from algorithms.accounting import parse_account, solve_entries
+        key = tablet["id"]
+        epoch = db.snapshot_key()
+        if db.get_tablet(key) != tablet:
+            raise RuntimeError("Tablet changed before dossier read; retry")
+        units, tokens = db.units(key), db.tokens(key)
+        counts = {}
+        for unit in units:
+            counts[unit["utype"]] = counts.get(unit["utype"], 0) + 1
+        params = {"tablet_id": key, "provenance": tablet.get("provenance")}
+        scope = CorpusScope("explicit-tablet")
+        transcription = (units, tokens, counts)
+        local = solve_entries(parse_account(tablet["raw_text"], tablet["mode"] or "auto",
+                                            tablet_id=key)).result
+        faces = linked_faces(db, key)
+        companions = [db.get_tablet(c["id"] if isinstance(c, dict) else c)
+                      for c in faces["facce_collegate"]]
+        if db.snapshot_key() != epoch:
+            raise RuntimeError("Corpus changed during dossier read; retry")
+        return cls(
+            EvidenceEnvelope(RunProvenance("storage", scope, digest(transcription), params, "1"),
+                             "transcription", transcription),
+            EvidenceEnvelope(RunProvenance("accounting", scope, digest(tablet),
+                                           {**params, "use_unverified_fractions": True}, "1"),
+                             "calculation", local),
+            EvidenceEnvelope(RunProvenance("linked_faces", CorpusScope("face-candidates"),
+                                           digest([tablet, *companions]),
+                                           {**params, "include_synthetic": True}, "1"),
+                             "linked-calculation", faces))
+
+
 def tablet_dossier(db, tablet_id: str, *, mode: Optional[str] = None,
                    lang: str = "it") -> dict:
     """Dossier completo per tavoletta, una sola chiamata.
@@ -299,8 +340,7 @@ def tablet_dossier(db, tablet_id: str, *, mode: Optional[str] = None,
     controllo. Dati certi, calcoli e ipotesi separati."""
     from advanced_algorithms import (academic_sources,
                                      cross_source_comparison,
-                                     similar_expressions,
-                                     solve_tablet_gaps)
+                                     similar_expressions)
     from context_hypotheses import hypotheses_for_tablet
     from database import PROV_CORPUS, PROV_PASTED, PROV_SYNTHETIC, normalize_key
     from rich_output import check_questions, context_sentences, corpus_context, line_story
@@ -315,11 +355,8 @@ def tablet_dossier(db, tablet_id: str, *, mode: Optional[str] = None,
         tablet = db.get_tablet(key)
     if tablet is None:
         raise KeyError(f"tavoletta '{tablet_id}' non trovata nel database locale")
-    units = db.units(key)
-    tokens = db.tokens(key)
-    counts = {}
-    for u in units:
-        counts[u["utype"]] = counts.get(u["utype"], 0) + 1
+    dossier = DossierView.read(db, tablet)
+    units, tokens, counts = dossier.transcription.payload
     warnings = []
     provenance = tablet.get("provenance")
     if provenance == PROV_PASTED:
@@ -334,9 +371,9 @@ def tablet_dossier(db, tablet_id: str, *, mode: Optional[str] = None,
         warnings.append(f"Parti mancanti o danneggiate: {counts['lacuna']} "
                         "unita' lacuna. Le somme possono essere incomplete.")
 
-    faces = linked_faces(db, key)
+    faces = dossier.linked.payload
     warnings.append(faces["avviso"])
-    gaps = solve_tablet_gaps(db, tablet_id=key, include_synthetic=True)
+    gaps = dossier.local_account.payload
     warnings.extend(gaps.avvisi)
     try:
         cross = cross_source_comparison(db, tablet_id=key).to_dict()

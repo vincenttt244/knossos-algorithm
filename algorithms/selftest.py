@@ -212,7 +212,10 @@ def _selftest() -> int:
         check("multiface su tavoletta inesistente -> KeyError", False)
     except KeyError:
         check("multiface su tavoletta inesistente -> KeyError", True)
-    # collocazioni
+    # The seed has no adjacent word pairs; do not bridge nonword units.
+    check("collocazioni: nessun ponte nel seed",
+          not extract_collocations(db5, min_freq=1, include_synthetic=True).risultati)
+    db5.add_tablet("PAIR1", "ka-ra ku-ro", mode="translit", provenance=PROV_SYNTHETIC)
     col = extract_collocations(db5, min_freq=1, include_synthetic=True)
     check("collocazioni: risultati presenti con PMI", bool(col.risultati) and all("pmi" in c for c in col.risultati), str(col.risultati[:1]))
     check("collocazioni: campi epistemici", all(has_ev(c) for c in col.risultati) and has_ev(col.evidenza))

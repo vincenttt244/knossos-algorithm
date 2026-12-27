@@ -8,7 +8,6 @@ import logging
 
 import math
 import sqlite3
-import sys
 from collections import Counter
 from collections import defaultdict
 from itertools import combinations
@@ -23,7 +22,9 @@ from corpus_tools import CorpusTools
 from database import Database, disk_cache_load, disk_cache_store
 logger = logging.getLogger(__name__)
 from .accounting import link_tablet_faces, solve_tablet_gaps
-from .common import AlgorithmResult, ENTROPY_THRESHOLD, _clean_sids, _db_cache, _fs, _load, _pos_bucket, _word_sign_seqs, ev
+from knossos_contracts import RunProvenance, EvidenceEnvelope, digest
+from .common import analysis_scope, read_view
+from .common import AlgorithmResult, ENTROPY_THRESHOLD, _clean_sids, _fs, _load, _pos_bucket, _word_sign_seqs, ev
 
 
 # =============================================================================
@@ -174,8 +175,9 @@ def detect_morpheme_boundaries(db: Database, *, threshold: float = ENTROPY_THRES
             node.end += 1
     cands, evaluated = [], 0
 
-    def walk(node: _TrieNode, path: Tuple[str, ...]):
-        nonlocal evaluated
+    stack = [(root, ())]
+    while stack:
+        node, path = stack.pop()
         if len(path) >= min_prefix_len:
             n_cont = sum(c.count for c in node.children.values())
             if n_cont >= min_occ:
@@ -198,16 +200,8 @@ def detect_morpheme_boundaries(db: Database, *, threshold: float = ENTROPY_THRES
                         **ev({"formula": "H(X|P) = −Σ p(xᵢ|P) log₂ p(xᵢ|P)", "H": round(H, 6), "soglia": threshold, "k_successori": len(counts)}, n_cont,
                              "ipotesi: P e' una radice e i segni successivi sono suffissi flessionali candidati. L'entropia alta compare anche "
                              "dopo liste di nomi propri diversi: serve controllo sul ruolo posizionale (modulo Kober)")})
-        for s, c in node.children.items():
-            walk(c, path + (s,))
-
-    import sys
-    old = sys.getrecursionlimit()
-    sys.setrecursionlimit(max(old, 5000))
-    try:
-        walk(root, ())
-    finally:
-        sys.setrecursionlimit(old)
+        for sign, child in reversed(node.children.items()):
+            stack.append((child, (*path, sign)))
     cands.sort(key=lambda c: (-c["entropia_bit"], -c["campione_n"], c["radice"]))
     avvisi = []
     if n_words < 100:
@@ -359,6 +353,8 @@ def extract_collocations(db: Database, *, min_freq: int = 2, top: int = 50,
             for u in us_sorted:
                 uni[u["translit"]] += 1
             for a, b in zip(us_sorted, us_sorted[1:]):
+                if b["seq"] != a["seq"] + 1:
+                    continue
                 bi[(a["translit"], b["translit"])] += 1
                 n_bi += 1
     n_uni = sum(uni.values())
@@ -380,7 +376,9 @@ def extract_collocations(db: Database, *, min_freq: int = 2, top: int = 50,
             "pmi": round(pmi, 6), "campione_n_voce": f,
             **ev({"formula": "PMI = log2(P(x,y)/(P(x)*P(y)))", "pmi": round(pmi, 6),
                   "freq_bigramma": f, "freq_x": uni[x], "freq_y": uni[y]}, f,
-                 "coppia di parole adiacenti piu' frequente del caso (ipotesi distribuzionale); "
+                 ("PMI negativo: frequenza inferiore al prodotto delle marginali; " if pmi < 0 else
+                  "PMI positivo: frequenza superiore al prodotto delle marginali; " if pmi > 0 else
+                  "PMI nullo: frequenza pari al prodotto delle marginali; ") +
                  "con campione piccolo il PMI e' instabile e non prova una locuzione"),
         })
     if sort_by == "pmi":
@@ -443,7 +441,7 @@ def compute_sign_cooccurrences(db: Database, *, min_freq: int = 2, top: int = 50
                     **ev({"formula": "Jaccard = |righe(A) ∩ righe(B)| / |righe(A) ∪ righe(B)|",
                           "righe_con_entrambi": f, "righe_con_A": len(lines_with[a]),
                           "righe_con_B": len(lines_with[b])}, f,
-                         "i due segni ricorrono nelle stesse righe piu' spesso del caso; non prova una relazione funzionale")})
+                         "quota di righe condivise sulle righe con almeno un segno della coppia; non prova una relazione funzionale")})
     out.sort(key=lambda d: (-d["frequenza"], -d["jaccard"], d["segno_1"], d["segno_2"]))
     # Conteggio reale PRIMA del taglio top: prima 'coppie_ritenute' era
     # len(out) dopo il taglio (es. 50 con top=50), non le coppie con
@@ -540,7 +538,8 @@ def sign_distribution_by_site(db: Database, *, include_synthetic: bool = False,
     segni piu' frequenti del corpus, conteggi per bucket (unico/inizio/mezzo/
     fine, v. _pos_bucket) dentro le parole. Solo conteggi, nessuna inferenza.
     """
-    tabs, units, _ = _load(db, include_synthetic, exclude_unverified_seed=True)
+    view = read_view(db, analysis_scope(include_synthetic, site=True))
+    tabs, units = view.tablets, view.units
     per_site: Dict[str, dict] = {}
     pos_counts: Dict[str, Counter] = defaultdict(Counter)
     global_counts: Counter = Counter()
@@ -784,6 +783,9 @@ def repeated_formulas(db: Database, *, min_tablets: int = 2, top: int = 50,
     tabs, units, _ = _load(db, include_synthetic)
     word_stats: Dict[str, dict] = defaultdict(lambda: {"frequenza": 0, "tavolette": set(), "siti": set()})
     bi_stats: Dict[Tuple[str, str], dict] = defaultdict(lambda: {"frequenza": 0, "tavolette": set(), "siti": set()})
+    # Compatibility diagnostic only: distinct pairs in the filtered word stream.
+    # Never use that stream to infer physical adjacency.
+    filtered_pairs = set()
     n_words = 0
     for tid, tab in tabs.items():
         site = tab.get("site") or "?"
@@ -798,6 +800,9 @@ def repeated_formulas(db: Database, *, min_tablets: int = 2, top: int = 50,
         for line, us in by_line.items():
             for a, b in zip(us, us[1:]):
                 k = (a["translit"], b["translit"])
+                filtered_pairs.add(k)
+                if b["seq"] != a["seq"] + 1:
+                    continue
                 bi_stats[k]["frequenza"] += 1
                 bi_stats[k]["tavolette"].add(tid)
                 bi_stats[k]["siti"].add(site)
@@ -840,7 +845,9 @@ def repeated_formulas(db: Database, *, min_tablets: int = 2, top: int = 50,
                                "parole_complete_totali": n_words,
                                "parole_distinte": len(word_stats),
                                "parole_ripetute_ritenute": len(words_out),
-                               "bigrammi_distinti": len(bi_stats),
+                               "bigrammi_distinti": len(filtered_pairs),
+                               "base_bigrammi_distinti": "storico: flusso filtrato, anche non adiacenti",
+                               "bigrammi_adiacenti_distinti": len(bi_stats),
                                "bigrammi_ripetuti_ritenuti": len(bi_out),
                                "livello_valutazione": "(a) corroborato per i conteggi; "
                                                      "(b) compatibile ma non provato per l'ipotesi 'formula'"},
@@ -971,6 +978,11 @@ def _smith_waterman(a, b):
             H[i][j] = max(0, H[i - 1][j - 1] + s, H[i - 1][j] - 1, H[i][j - 1] - 1)
             if H[i][j] > best[0]:
                 best = (H[i][j], i, j)
+    return _traceback(a, b, H, best)
+
+
+def _traceback(a, b, H, best):
+    # Ties: diagonal, then up, then left. Keep the first maximum.
     score, i, j = best
     end_a, end_b = i, j
     aa, bb = [], []
@@ -1037,7 +1049,7 @@ def similar_expressions(db: Database, *, threshold: float = 0.75, top: int = 50,
               "include_synthetic": bool(include_synthetic)}
     mem_key = (float(threshold), bool(include_synthetic),
                getattr(db, "revision", 0))
-    mem = _db_cache(db, "_similar_expressions")
+    epoch, mem = db.cache_generation("_similar_expressions")
     canonical = mem.get(mem_key)
     if canonical is None:
         cached = disk_cache_load(
@@ -1052,7 +1064,9 @@ def similar_expressions(db: Database, *, threshold: float = 0.75, top: int = 50,
                 include_synthetic=bool(include_synthetic)).to_dict()
             disk_cache_store(
                 db, "similar-expressions", _similar_code_version(), params,
-                canonical)
+                canonical, epoch=epoch)
+        if db.snapshot_key() != epoch:
+            raise RuntimeError("Corpus changed during alignment; retry")
         mem.clear()
         mem[mem_key] = canonical
     out = copy.deepcopy(canonical)
@@ -1064,29 +1078,14 @@ def similar_expressions(db: Database, *, threshold: float = 0.75, top: int = 50,
                            out["evidenza"], out["risultati"], out["avvisi"])
 
 
-def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top: int = 50,
-                        include_synthetic: bool = False) -> AlgorithmResult:
-    """Algoritmo 21. Espressioni simili, anche danneggiate.
-
-    In parole semplici: prende le espressioni lunghe che si ripetono
-    (almeno 4 segni, almeno 3 volte, in almeno 3 tavolette) e cerca parole
-    quasi uguali, anche incomplete o con un segno diverso. Ogni candidato
-    mostra il confronto segno per segno. Sono candidati da verificare a
-    mano, non scoperte automatiche: la somiglianza non prova che sia la
-    stessa espressione. Nota tecnica: allineamento locale Smith-Waterman,
-    punteggio normalizzato sul modello; soglia predefinita 0,75, quella
-    della prova offline con controllo casuale (13 candidati contro media
-    2,79 su 200 mescolamenti, p empirico 0,005). Livello (a) punteggi e conteggi, (b) ipotesi
-    che il candidato sia una variante della stessa espressione.
-    """
-    if not 0.5 <= float(threshold) <= 1.0:
-        raise ValueError("threshold (somiglianza minima) tra 0,5 e 1,0")
-    if not 1 <= int(top) <= 500:
-        raise ValueError("top (quanti candidati mostrare) tra 1 e 500")
-    tabs, units, _ = _load(db, include_synthetic)
+def extract_expressions(view):
+    tabs, units = view.tablets, view.units
     words = []
     for tid, tab in tabs.items():
         us = units.get(tid, [])
+        positions = defaultdict(list)
+        for token in view.tokens.get(tid, ()):
+            positions[token["unit_seq"]].append(token["sign_id"])
         for pos, u in enumerate(us):
             if u["utype"] == "parola":
                 sids = tuple(_clean_sids(u.get("sign_ids")))
@@ -1094,9 +1093,29 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
                     words.append({"tablet_id": tid, "sito": tab.get("site") or "?",
                                   "translit": u["translit"], "signs": sids,
                                   "complete": bool(u["complete"]),
+                                  "seq": u["seq"], "provenance": tab["provenance"],
+                                  "positions": positions[u["seq"]], "glyphs": u["glyphs"],
+                                  "restored": bool(u["restored"]),
                                   "line": u.get("line"),
                                   "contesto_vicino": " ".join(
                                       x["translit"] for x in us[max(0, pos - 2):pos + 3])})
+    return words
+
+
+_MIN_OCCURRENCES = 3
+_MIN_LENGTH = 4
+_MIN_TABLETS = 3
+_MAX_LENGTH_DELTA = 2
+
+
+def _expression_source(word):
+    # Keep the original slots separate from the historical compact scoring key.
+    return {key: word[key] for key in (
+        "tablet_id", "provenance", "seq", "line", "positions", "glyphs",
+        "complete", "restored", "contesto_vicino")}
+
+
+def _templates(words):
     freq: Counter = Counter(w["signs"] for w in words)
     tablets_of: Dict[tuple, set] = defaultdict(set)
     translit_of: Dict[tuple, str] = {}
@@ -1104,7 +1123,7 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
         tablets_of[w["signs"]].add(w["tablet_id"])
         translit_of.setdefault(w["signs"], w["translit"])
     templates = [s for s, c in freq.items()
-                 if c >= 3 and len(s) >= 4 and len(tablets_of[s]) >= 3]
+                 if c >= _MIN_OCCURRENCES and len(s) >= _MIN_LENGTH and len(tablets_of[s]) >= _MIN_TABLETS]
     templates.sort(key=lambda s: (-freq[s], s))
     exact = sum(freq[tpl] for tpl in templates)
     # Raggruppa le occorrenze uguali sulla stessa tavoletta: il candidato
@@ -1112,14 +1131,19 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
     grouped: Dict[tuple, dict] = {}
     for w in words:
         key = (w["tablet_id"], w["signs"], w["translit"], w["complete"])
-        g = grouped.setdefault(key, {**w, "occorrenze": 0, "righe": []})
+        g = grouped.setdefault(key, {**w, "occorrenze": 0, "righe": [], "fonti": []})
+        g["fonti"].append(_expression_source(w))
         g["occorrenze"] += 1
         if w["line"] is not None and w["line"] not in g["righe"]:
             g["righe"].append(w["line"])
+    return freq, tablets_of, translit_of, templates, exact, grouped
+
+
+def _rank_candidates(templates, grouped, threshold, freq, tablets_of, translit_of, incomplete):
     candidates = []
     for tpl in templates:
         for w in grouped.values():
-            if w["signs"] == tpl or abs(len(w["signs"]) - len(tpl)) > 2:
+            if w["signs"] == tpl or abs(len(w["signs"]) - len(tpl)) > _MAX_LENGTH_DELTA:
                 continue
             score, aa, bb, span_a, span_b = _smith_waterman(tpl, w["signs"])
             normalized = score / (2 * len(tpl))
@@ -1141,6 +1165,7 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
                 "espressione_modello": translit_of.get(tpl),
                 "segni_modello": "-".join(tpl),
                 "modello_occorrenze": freq[tpl],
+                "modello_incomplete": incomplete[tpl],
                 "modello_tavolette": len(tablets_of[tpl]),
                 "modello_base_piccola": freq[tpl] <= 3,
                 "candidato": w["translit"],
@@ -1152,6 +1177,7 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
                 "occorrenze_candidato_su_tavoletta": w["occorrenze"],
                 "contesto_vicino": w["contesto_vicino"],
                 "candidato_completo": w["complete"],
+                "fonti_candidato": w["fonti"],
                 "punteggio": score,
                 "somiglianza": round(normalized, 4),
                 "forza_candidato": ("più solido" if normalized >= 0.8
@@ -1171,13 +1197,18 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
     candidates.sort(key=lambda d: (-d["somiglianza"], d["segni_modello"],
                                    d["tavoletta_candidato"], d["segni_candidato"],
                                    d["candidato"]))
+    return candidates
+
+
+def _historical_control(words, templates, threshold, include_synthetic):
     # Controllo casuale ricalcolato offline per le soglie provate
     # (200 mescolamenti, seme fisso; tool21_sensitivity.py). Vale solo
-    # per il corpus reale dichiarato: con dati diversi non si applica.
+    # per il corpus reale dichiarato. I conteggi sono solo un controllo
+    # di compatibilita': mancano manifest originale e script di replica.
     _controlli = {0.6: (24, 13.09, 0.005), 0.7: (14, 4.22, 0.005),
                   0.75: (13, 2.79, 0.005), 0.8: (10, 0.92, 0.005),
                   0.9: (0, 0.0, 1.0)}
-    _corpus_dichiarato = (not include_synthetic and len(words) == 1326
+    _dimensioni_compatibili = (not include_synthetic and len(words) == 1326
                           and len(templates) == 7)
     _valori = _controlli.get(float(threshold))
     controllo = {
@@ -1191,20 +1222,81 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
                                     "media_controllo_casuale": v[1],
                                     "p_empirico": v[2]}
                            for k, v in _controlli.items()},
-        "applicabile_a_questa_soglia": bool(_valori and _corpus_dichiarato),
+        # Legacy boolean means verified applicability, not a matching size.
+        "applicabile_a_questa_soglia": False,
+        "applicabilita": ("non_verificata" if _valori and _dimensioni_compatibili
+                          else "non_applicabile"),
+        "esperimento_ricostruibile": False,
+        "origine": "controllo_storico_offline",
     }
-    if _valori and _corpus_dichiarato:
+    if _valori and _dimensioni_compatibili:
         controllo.update({"candidati_veri_a_questa_soglia": _valori[0],
                           "media_controllo_casuale": _valori[1],
                           "p_empirico": _valori[2]})
         controllo["spiegazione_semplice"] += (
-            f" A questa soglia i candidati veri sono {_valori[0]}, "
-            f"contro una media di {_valori[1]} mescolando i segni a caso.")
+            f" Nella prova storica a questa soglia: {_valori[0]} candidati, "
+            f"media casuale {_valori[1]}. Applicabilità ai dati correnti non verificata.")
     else:
         controllo["avviso"] = ("Il controllo casuale dichiarato vale per il corpus "
                                "reale (1.326 parole, 7 modelli, senza tavolette di prova) "
                                "e per le soglie 0,6 / 0,7 / 0,75 / 0,8 / 0,9: "
                                "per questa richiesta non si applica.")
+    return controllo
+
+
+def alignment_evidence(db, *, threshold=0.75, top=50, include_synthetic=False):
+    """Audit companion. Historical control eligibility is not proof of replication."""
+    view = read_view(db, analysis_scope(include_synthetic))
+    words = extract_expressions(view)
+    result = _similar_expressions_uncached(db, threshold=threshold, top=top,
+                                          include_synthetic=include_synthetic, view=view)
+    control = result.evidenza["controllo_casuale"]
+    source = [(tid, dict(tab), [dict(u) for u in view.units.get(tid, ())],
+               [dict(t) for t in view.tokens.get(tid, ())])
+              for tid, tab in view.tablets.items()]
+    config = {**result.parametri, "occurrences_sha256": digest(words),
+              "template_min_occurrences": _MIN_OCCURRENCES, "min_length": _MIN_LENGTH,
+              "min_tablets": _MIN_TABLETS,
+              "max_length_difference": _MAX_LENGTH_DELTA, "scores": [2, -1, -1],
+              "control_seed": 20261211, "permutations": 200,
+              "control_thresholds": list(control["soglie_provate"]),
+              "control_sha256": digest(control), "original_control_input_verified": False,
+              "result_sha256": digest(result.to_dict())}
+    run = RunProvenance("similar_expressions", view.scope, digest(source), config,
+                        "1:" + _similar_code_version())
+    return EvidenceEnvelope(run, "approximate-candidates", result)
+
+
+def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top: int = 50,
+                        include_synthetic: bool = False, view=None) -> AlgorithmResult:
+    """Algoritmo 21. Espressioni simili, anche danneggiate.
+
+    In parole semplici: prende le espressioni lunghe che si ripetono
+    (almeno 4 segni, almeno 3 volte, in almeno 3 tavolette) e cerca parole
+    quasi uguali, anche incomplete o con un segno diverso. Ogni candidato
+    mostra il confronto segno per segno. Sono candidati da verificare a
+    mano, non scoperte automatiche: la somiglianza non prova che sia la
+    stessa espressione. Nota tecnica: allineamento locale Smith-Waterman,
+    punteggio normalizzato sul modello; soglia predefinita 0,75, quella
+    della prova offline con controllo casuale (13 candidati contro media
+    2,79 su 200 mescolamenti, p empirico 0,005). Livello (a) punteggi e conteggi, (b) ipotesi
+    che il candidato sia una variante della stessa espressione.
+    """
+    if not 0.5 <= float(threshold) <= 1.0:
+        raise ValueError("threshold (somiglianza minima) tra 0,5 e 1,0")
+    if not 1 <= int(top) <= 500:
+        raise ValueError("top (quanti candidati mostrare) tra 1 e 500")
+    view = view or read_view(db, analysis_scope(include_synthetic))
+    words = extract_expressions(view)
+    freq, tablets_of, translit_of, templates, exact, grouped = _templates(words)
+    contributors = {tpl: [] for tpl in templates}
+    for word in words:
+        if word["signs"] in contributors:
+            contributors[word["signs"]].append(_expression_source(word))
+    incomplete = {tpl: sum(not item["complete"] for item in items)
+                  for tpl, items in contributors.items()}
+    candidates = _rank_candidates(templates, grouped, threshold, freq, tablets_of, translit_of, incomplete)
+    controllo = _historical_control(words, templates, threshold, include_synthetic)
     return AlgorithmResult(
         "similar_expressions",
         {"threshold": float(threshold), "top": int(top),
@@ -1224,11 +1316,13 @@ def _similar_expressions_uncached(db: Database, *, threshold: float = 0.75, top:
            "non scoperte automatiche e nessuna lettura nuova",
            espressioni_modello_elenco=[
                {"espressione": translit_of.get(s), "segni": "-".join(s),
-                "occorrenze": freq[s], "tavolette": len(tablets_of[s])}
+                "occorrenze": freq[s], "tavolette": len(tablets_of[s]),
+                "incomplete": incomplete[s], "fonti": contributors[s]}
                for s in templates],
            controllo_casuale=controllo),
         candidates[:int(top)],
         ["Attenzione: sono candidati da verificare, non scoperte automatiche. "
          "Una parola simile puo' essere un nome diverso o una coincidenza.",
+         "Punteggio sui soli ID noti: le posizioni ignote (null) restano nelle fonti, anche dei modelli.",
          "Il dato 'incompleto' non dice dove manca il pezzo: il confronto gestisce "
          "bene le parole troncate alla fine, non prova lacune interne."])
