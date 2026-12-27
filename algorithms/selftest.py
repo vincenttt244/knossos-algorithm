@@ -93,11 +93,26 @@ def _selftest() -> int:
     r = solve_tablet_gaps(text="ma-ka-ri-te ki-ro u-mi-na-si 1\nku-ro 1").risultati[0]
     check("ki-ro in mezzo alla voce non e' un deficit (HT117A: esatto)", r["stato"] == "esatto" and r["somma_addendi"] == "1", str(r))
     r = solve_tablet_gaps(text="da-ta-ru 4\nki-ro 1\nku-ro 5").risultati[0]
-    check("deficit ki-ro incluso nel totale dovuto (4+1=5 esatto)", r["stato"] == "esatto" and r.get("deficit_ki_ro_sommato") == "1", str(r))
+    check("deficit ki-ro incluso nel totale dovuto (4+1=5 esatto)",
+          r["stato"] == "esatto" and r.get("deficit_ki_ro_sommato") == "1"
+          and r["sum_known_S"] == "5" and r["n_segment_entries"] == 2, str(r))
     rr = solve_tablet_gaps(text="da-ta-ru 10\nku-ro 10\nda-ta-ru 5\nku-ro 15").risultati
     check("totale cumulativo (10 + 5 = 15 esatto, flag cumulativo)", rr[1]["stato"] == "esatto" and rr[1].get("cumulativo") is True and rr[1]["delta"] == "0", str(rr[1]))
     rr = solve_tablet_gaps(text="da-ta-ru OLIV 10\nku-ro OLIV 10\nku-ro 5").risultati
     check("gran totale senza chiave: segmento vuoto, voci non ri-sommate (S=0)", rr[1]["somma_addendi"] == "0" and rr[1]["delta"] == "5", str(rr[1]))
+    rr = solve_tablet_gaps(text="da-ta-ru 10\nku-ro 10\nku-ro 10").risultati
+    check("G1-18: segmento vuoto non diventa cumulativo esatto",
+          rr[1]["stato"] == "discrepanza_esatta" and rr[1]["sum_known_S"] == "0"
+          and rr[1]["n_segment_entries"] == 0 and rr[1].get("cumulativo") is not True
+          and rr[1]["delta"] == "10", str(rr[1]))
+    rr = solve_tablet_gaps(text="da-ta-ru OLIV 10\nku-ro OLIV 10\nda-ta-ru VIN 20\nku-ro OLIV 10").risultati
+    check("G1-18: voci di altra chiave non alimentano il totale cumulativo",
+          rr[1]["stato"] == "discrepanza_esatta" and rr[1]["sum_known_S"] == "0"
+          and rr[1].get("cumulativo") is not True and rr[1]["delta"] == "10", str(rr[1]))
+    r = solve_tablet_gaps(text="da-ta-ru 10\nku-ro 10").risultati[0]
+    check("G1-BR/G1-B2: somma nota e numero voci espliciti nell'esatto",
+          r["stato"] == "esatto" and r["sum_known_S"] == "10"
+          and r["n_segment_entries"] == 1 and r["delta"] == "0", str(r))
 
     print("== 1b. diagnostica standard additiva (2026-12-11) ==")
     _res = solve_tablet_gaps(text="da-ta-ru VIN 5\nke-ra-mi VIN [...]\npa-ta-ne VIN 3\nku-ro VIN 10")
