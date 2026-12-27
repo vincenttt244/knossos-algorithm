@@ -1,0 +1,3 @@
+# Byte-pinned artifacts must survive Windows checkouts.
+ml/sign_type_nb.json -text
+cross_corpus_2026-12-10/alignment.json -text

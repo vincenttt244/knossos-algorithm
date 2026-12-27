@@ -33,6 +33,10 @@ di stabilita': descrive, non conferma in modo indipendente.
 from __future__ import annotations
 
 import hashlib
+from copy import deepcopy
+from dataclasses import dataclass
+from functools import lru_cache
+from types import MappingProxyType
 import json
 import math
 import random
@@ -265,11 +269,9 @@ def _wilson(a, n, z=1.959964):
     return (max(0.0, centre - half), min(1.0, centre + half))
 
 
-_SPLIT_CACHE = {}
+@lru_cache(maxsize=4096)
 def _split_half(tablet_id):
-    if tablet_id not in _SPLIT_CACHE:
-        _SPLIT_CACHE[tablet_id] = hashlib.md5(tablet_id.encode()).digest()[0] % 2
-    return _SPLIT_CACHE[tablet_id]
+    return hashlib.md5(tablet_id.encode()).digest()[0] % 2
 
 
 def _diff(occs, entity, context):
@@ -500,7 +502,7 @@ def _add_stability(chosen, by_kind):
         h["supporto_concentrato"] = concentrated
 
     return {
-        "criteri": STABILITY_GATE,
+        "criteri": dict(STABILITY_GATE),
         "alta": sum(h["stabilita_etichetta"] == "alta" for h in chosen),
         "cautela": sum(h["stabilita_etichetta"] == "cautela" for h in chosen),
         "supporto_concentrato": sum(h["supporto_concentrato"] for h in chosen),
@@ -523,7 +525,6 @@ def _category(context):
     return context
 
 
-_BRUTE_CACHE = {}
 _CONTEXT_CODE_VERSION = None
 
 
@@ -546,30 +547,113 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
     file: a corpus/codice invariati evita bootstrap e stabilita' a ogni
     processo; qualunque scrittura nel DB invalida automaticamente.
     """
-    from database import db_content_fingerprint
-    try:
-        fingerprint = db_content_fingerprint(db)
-    except OSError:
-        fingerprint = f"unreadable:{id(getattr(db, 'con', db))}"
-    cache_key = (fingerprint, getattr(db, "revision", None), bootstrap)
-    if cache_key in _BRUTE_CACHE:
-        return _BRUTE_CACHE[cache_key]
+    return deepcopy(_cached_contexts(db, bootstrap=bootstrap))
+
+
+def _cached_contexts(db, *, bootstrap):
+    """Private cache; never hand its mutable rows to a caller."""
+    epoch, cache = db.cache_generation("context_hypotheses")
+    cache_key = (epoch, bootstrap)
+    hit = cache.get(cache_key)
+    if hit is not None:
+        return hit
     from database import disk_cache_load, disk_cache_store
     disk_params = {"bootstrap": bool(bootstrap)}
     cached = disk_cache_load(
         db, "context-hypotheses", _context_code_version(), disk_params)
+    if db.snapshot_key() != epoch:
+        raise RuntimeError("Corpus changed during cache lookup; retry")
     if (isinstance(cached, dict)
             and isinstance(cached.get("chosen"), list)
             and isinstance(cached.get("tests"), list)
             and isinstance(cached.get("meta"), dict)):
         result = (cached["chosen"], cached["tests"], cached["meta"])
-        _BRUTE_CACHE.clear()
-        _BRUTE_CACHE[cache_key] = result
+        cache.clear()
+        cache[cache_key] = result
         return result
-    occ = _occurrences(db)
+    table = OccurrenceTable.read(db)
+    chosen, tests, meta = test_contexts(table, bootstrap=bootstrap)
+    if db.snapshot_key() != epoch:
+        raise RuntimeError("Corpus changed during context analysis; retry")
+    result = (chosen, tests, meta)
+    disk_cache_store(
+        db, "context-hypotheses", _context_code_version(), disk_params,
+        {"chosen": chosen, "tests": tests, "meta": meta}, epoch=epoch)
+    cache.clear()
+    cache[cache_key] = result
+    return result
+
+
+@dataclass(frozen=True)
+class OccurrenceTable:
+    universes: MappingProxyType
+
+    @classmethod
+    def read(cls, db):
+        groups = {k: [] for k in ("word", "sign_in_word", "isolated_sign")}
+        for o in _occurrences(db):
+            # Freeze existing encounter order: stable ties depend on it.
+            groups[o["kind"]].append(MappingProxyType({**o, "contexts": tuple(o["contexts"])}))
+        return cls(MappingProxyType({k: tuple(v) for k, v in groups.items()}))
+
+
+@dataclass(frozen=True)
+class ContingencyCounts:
+    joint: int
+    entity: int
+    context: int
+    universe: int
+
+    def cells(self):
+        a = self.joint
+        c = self.context - a
+        return a, self.entity - a, c, self.universe - self.entity - c
+
+
+@dataclass(frozen=True)
+class ContextGate:
+    min_word: int = GATE["min_word_occurrences"]
+    min_sign: int = GATE["min_sign_occurrences"]
+    min_joint: int = GATE["min_context_with_entity"]
+    min_effect: float = GATE["min_abs_diff"]
+    min_odds: float = GATE["min_odds_ratio"]
+    max_q: float = GATE["max_q_fdr"]
+    split_effect: float = GATE["split_min_abs_diff"]
+    replicates: int = GATE["bootstrap_replicates"]
+    min_context: int = 20
+    per_entity: int = 3
+    bootstrap_seed: int = 20261212
+    digits: int = 4
+    odds_digits: int = 3
+
+    def eligible(self, kind, entity, label, context, total, size):
+        if not self.min_context <= total <= size - self.min_context:
+            return False
+        if entity in ("ku-ro", "po-to-ku-ro") and ("quantita" in context or "ku-ro" in context):
+            return False
+        if kind == "sign_in_word" and label in ("ku", "ro") and "ku-ro" in context:
+            return False
+        return context != "cooccur_word_" + entity and (
+            kind == "word" or context != "cooccur_sign_" + label)
+
+    def passes(self, row):
+        return (row["a"] >= self.min_joint and abs(row["diff"]) >= self.min_effect
+                and (row["odds_ratio"] >= self.min_odds or row["odds_ratio"] <= 1 / self.min_odds)
+                and row["q_fdr"] < self.max_q)
+
+    @staticmethod
+    def priority(test):
+        return (int(test["context"].startswith(("site_", "object_"))),
+                -abs(test["diff"]), test["q_fdr"])
+
+
+def test_contexts(table: OccurrenceTable, *, bootstrap=True):
+    """Pure calculation. Round effects before gating, never p or q."""
+    gate = ContextGate()
+    by_kind = table.universes
     tests = []
-    for kind in ("word", "sign_in_word", "isolated_sign"):
-        occs = [o for o in occ if o["kind"] == kind]
+    no_comparator = []
+    for kind, occs in by_kind.items():
         n_total = len(occs)
         ent_n = Counter(o["entity"] for o in occs)
         labels = {}
@@ -579,30 +663,18 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
             glyphs.setdefault(o["entity"], o["glyph"])
         ctx_n = Counter(c for o in occs for c in o["contexts"])
         joint = Counter((o["entity"], c) for o in occs for c in o["contexts"])
-        min_n = GATE["min_word_occurrences"] if kind == "word" \
-            else GATE["min_sign_occurrences"]
+        min_n = gate.min_word if kind == "word" else gate.min_sign
         for entity, n in ent_n.items():
             if n < min_n:
                 continue
+            if n == n_total:
+                no_comparator.append({"kind": kind, "entity": entity, "n": n})
+                continue
             for context, total_ctx in ctx_n.items():
-                if total_ctx < 20 or total_ctx > n_total - 20:
+                if not gate.eligible(kind, entity, labels[entity], context, total_ctx, n_total):
                     continue
-                # Tautologie e artefatti da escludere prima:
-                if entity in ("ku-ro", "po-to-ku-ro") and (
-                        "quantita" in context or "ku-ro" in context):
-                    continue
-                # ku/ro inside ku-ro itself would be tautological.
-                if kind == "sign_in_word" and labels.get(entity) in ("ku", "ro") \
-                        and "ku-ro" in context:
-                    continue
-                if context == "cooccur_word_" + entity:
-                    continue
-                if kind != "word" and context == \
-                        "cooccur_sign_" + labels.get(entity, ""):
-                    continue
-                a = joint.get((entity, context), 0)
-                b, c = n - a, total_ctx - a
-                d = n_total - n - c
+                counts = ContingencyCounts(joint.get((entity, context), 0), n, total_ctx, n_total)
+                a, b, c, d = counts.cells()
                 p1, p0 = a / n, c / (n_total - n)
                 diff = p1 - p0
                 one = _hypergeom_tail(a, b, c, d, greater=diff > 0)
@@ -614,10 +686,10 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
                     "label": labels.get(entity), "glyph": glyphs.get(entity),
                     "context": context, "a": a, "n": n,
                     "context_total": total_ctx, "universe_n": n_total,
-                    "quota": round(p1, 4), "quota_altri": round(p0, 4),
-                    "diff": round(diff, 4), "odds_ratio": round(odds, 3),
+                    "quota": round(p1, gate.digits), "quota_altri": round(p0, gate.digits),
+                    "diff": round(diff, gate.digits), "odds_ratio": round(odds, gate.odds_digits),
                     "atteso_caso": round(n * total_ctx / n_total, 2),
-                    "p": p_value, "wilson95": [round(lo, 4), round(hi, 4)],
+                    "p": p_value, "wilson95": [round(lo, gate.digits), round(hi, gate.digits)],
                 })
     # FDR Benjamini-Hochberg su tutti i confronti eleggibili.
     tests.sort(key=lambda t: t["p"])
@@ -626,8 +698,6 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
     for i in range(m - 1, -1, -1):
         q = min(q, tests[i]["p"] * m / (i + 1))
         tests[i]["q_fdr"] = min(1.0, q)
-    by_kind = {kind: [o for o in occ if o["kind"] == kind]
-               for kind in ("word", "sign_in_word", "isolated_sign")}
     # Partizione una sola volta: stessi sottoinsiemi e stesse differenze,
     # senza ricalcolare l'hash di split per ogni candidato.
     halves_by_kind = {
@@ -637,20 +707,16 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
     }
     strong = []
     for t in tests:
-        if not (t["a"] >= GATE["min_context_with_entity"]
-                and abs(t["diff"]) >= GATE["min_abs_diff"]
-                and (t["odds_ratio"] >= GATE["min_odds_ratio"]
-                     or t["odds_ratio"] <= 1 / GATE["min_odds_ratio"])
-                and t["q_fdr"] < GATE["max_q_fdr"]):
+        if not gate.passes(t):
             t["livello"] = "(c) non supportato o troppo debole"
             continue
         halves = [
             _diff(sub, t["entity"], t["context"])
             for sub in halves_by_kind[t["kind"]]
         ]
-        t["split_diff"] = [None if h is None else round(h, 4) for h in halves]
+        t["split_diff"] = [None if h is None else round(h, gate.digits) for h in halves]
         replicated = all(h is not None and h * t["diff"] > 0
-                         and abs(h) >= GATE["split_min_abs_diff"]
+                         and abs(h) >= gate.split_effect
                          for h in halves)
         if not replicated:
             t["livello"] = "(b) debole, non replicata nelle due metà"
@@ -660,14 +726,12 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
     # Deduplica: per entita' al massimo 3, una per categoria di contesto,
     # le piu' forti per |diff| poi q. Evita dieci copie dello stesso fatto.
     # Contesti di registro prima di sito/tipo oggetto, a parita' di forza.
-    strong.sort(key=lambda t: (
-        1 if t["context"].startswith(("site_", "object_")) else 0,
-        -abs(t["diff"]), t["q_fdr"]))
+    strong.sort(key=gate.priority)
     chosen, per_entity, per_cat = [], Counter(), set()
     for t in strong:
         key = (t["kind"], t["entity"])
         cat = (key, _category(t["context"]))
-        if per_entity[key] >= 3 or cat in per_cat:
+        if per_entity[key] >= gate.per_entity or cat in per_cat:
             continue
         chosen.append(t)
         per_entity[key] += 1
@@ -677,16 +741,20 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
         for t in chosen:
             lo, hi = _bootstrap_ci(
                 by_kind[t["kind"]], t["entity"], t["context"],
-                replicates=GATE["bootstrap_replicates"])
-            t["bootstrap95_diff"] = [round(lo, 4), round(hi, 4)]
-            if lo is None or (lo <= 0 <= hi):
+                replicates=gate.replicates, seed=gate.bootstrap_seed)
+            if lo is None or hi is None:
+                t["bootstrap95_diff"] = [None, None]
+                t["livello"] = "intervallo bootstrap non disponibile"
+                continue
+            t["bootstrap95_diff"] = [round(lo, gate.digits), round(hi, gate.digits)]
+            if lo <= 0 <= hi:
                 t["livello"] = "(b) debole, intervallo bootstrap include 0"
             else:
                 kept.append(t)
         chosen = kept
-    stability = _add_stability(chosen, by_kind)
+    stability = _add_stability(chosen, by_kind if chosen else {})
     meta = {
-        "cancello_dichiarato_prima": GATE,
+        "cancello_dichiarato_prima": dict(GATE),
         "data_cancello": "2026-12-12",
         "provenienza_dati": (
             "Ricalcolato dal corpus principale presente nel database locale "
@@ -700,7 +768,10 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
             "vicinanza, riga, tavoletta, sito, tipo di oggetto e "
             "co-occorrenza; FDR Benjamini-Hochberg su tutti i confronti "
             "eleggibili; replicazione nelle due meta' del corpus divise per "
-            "tavoletta; bootstrap per tavoletta con seme fisso."),
+            "tavoletta; " + ("bootstrap per tavoletta con seme fisso." if bootstrap
+                            else "bootstrap disattivato.")),
+        "bootstrap": bootstrap,
+        "senza_comparatore": no_comparator,
         "occorrenze": {k: len(v) for k, v in by_kind.items()},
         "confronti_eleggibili": m,
         "ipotesi_forti_prima_deduplica": len(strong),
@@ -709,13 +780,7 @@ def brute_force_context_hypotheses(db, *, bootstrap=True):
         "nota": ("Pattern di contesto, non significati. Livello (b) "
                  "compatibile ma non provato; il resto (c) o debole."),
     }
-    result = (chosen, tests, meta)
-    disk_cache_store(
-        db, "context-hypotheses", _context_code_version(), disk_params,
-        {"chosen": chosen, "tests": tests, "meta": meta})
-    _BRUTE_CACHE.clear()
-    _BRUTE_CACHE[cache_key] = result
-    return result
+    return chosen, tests, meta
 
 
 def hypothesis_sentence(h, lang="it"):
@@ -800,7 +865,7 @@ def _localized_stability(item, lang):
 
 def hypotheses_for_tablet(db, units, lang="it", limit=8):
     """Ipotesi forti che riguardano segni/parole presenti sulla tavoletta."""
-    strong, _tests, meta = brute_force_context_hypotheses(db)
+    strong, _tests, meta = _cached_contexts(db, bootstrap=True)
     present_words = {u.get("translit") for u in units
                      if u.get("utype") == "parola" and u.get("complete")}
     present_sign_word, present_isolated = set(), set()
@@ -819,13 +884,13 @@ def hypotheses_for_tablet(db, units, lang="it", limit=8):
             or (h["kind"] == "isolated_sign"
                 and h["entity"] in present_isolated))
         if present:
-            item = dict(h)
+            item = deepcopy(h)
             item["frase"] = hypothesis_sentence(h, lang)
             item["contesto_label"] = context_label(h["context"], lang)
             out.append(_localized_stability(item, lang))
         if len(out) >= limit:
             break
-    return {"ipotesi": out, "meta": meta,
+    return {"ipotesi": out, "meta": deepcopy(meta),
             "nota": ("Solo ipotesi che superano il cancello dichiarato. "
                      "Pattern di contesto livello (b), mai significati.")}
 
@@ -864,7 +929,7 @@ def query_context_hypotheses(db, *, tablet_id=None, sign=None, word=None,
     if category is not None and category not in CATEGORIES:
         raise ValueError(
             "category non valida; valori ammessi: " + ", ".join(CATEGORIES))
-    strong, _tests, meta = brute_force_context_hypotheses(db)
+    strong, _tests, meta = _cached_contexts(db, bootstrap=True)
     present = None
     if tablet_id:
         from database import normalize_key
@@ -892,7 +957,7 @@ def query_context_hypotheses(db, *, tablet_id=None, sign=None, word=None,
             continue
         if category and _category(h["context"]) != category:
             continue
-        item = dict(h)
+        item = deepcopy(h)
         item["categoria_contesto"] = _category(h["context"])
         item["contesto_label"] = context_label(h["context"], lang)
         item["frase"] = hypothesis_sentence(h, lang)
@@ -913,7 +978,7 @@ def query_context_hypotheses(db, *, tablet_id=None, sign=None, word=None,
         "filtri": {"tablet_id": tablet_id, "sign": sign, "word": word,
                    "category": category, "lang": lang, "limit": limit},
         "categorie_disponibili": list(CATEGORIES),
-        "meta": meta,
+        "meta": deepcopy(meta),
         "avvisi": [
             ("Ipotesi sul contesto dei simboli, livello (b) compatibile "
              "ma non provato: dicono dove un segno compare e con cosa, "

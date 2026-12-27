@@ -17,6 +17,7 @@ import unicodedata
 from dataclasses import dataclass, field
 from enum import Enum
 from fractions import Fraction
+from itertools import pairwise
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
 
@@ -378,6 +379,58 @@ _GLYPH_RE = re.compile(r"""
 """, re.X | re.S)
 
 
+@dataclass(frozen=True)
+class UnitProjection:
+    seq: int
+    unit: Unit
+    previous_content: str
+    next_content: str
+    in_header: bool
+    preservation_complete: bool
+    restored: bool
+
+    def storage_row(self, key):
+        u = self.unit
+        return (key, self.seq, u.line, u.utype.value, u.glyphs, u.translit,
+                " ".join(s for s in u.sign_ids if s is not None),
+                u.isolation, u.left, u.right, self.previous_content, self.next_content,
+                int(self.in_header), int(self.preservation_complete), int(self.restored))
+
+
+def _content_neighbors(units, indices, boundary):
+    # Content spans lines; the separate left/right fields remain line-local.
+    neighbors = [boundary] * len(units)
+    for i in indices:
+        neighbors[i] = boundary
+        if units[i].utype != UnitType.DIVIDER:
+            boundary = units[i].utype.value
+    return neighbors
+
+
+def project_units(ins: Inscription):
+    flat = ins.units
+    indices = range(len(flat))
+    previous = _content_neighbors(flat, indices, "inizio")
+    following = _content_neighbors(flat, reversed(indices), "fine")
+    by_idx = {t.index: t for t in ins.tokens}
+    header = True
+    for seq, u in enumerate(flat):
+        if u.utype == UnitType.QUANTITY:
+            header = False
+        complete = int(u.utype not in (UnitType.UNKNOWN, UnitType.LACUNA))
+        first, last = u.tokens[0], u.tokens[-1]
+        if u.utype == UnitType.WORD:
+            lt, rt = by_idx.get(first.index - 1), by_idx.get(last.index + 1)
+            if any(t.ttype == TokenType.UNKNOWN or t.restored for t in u.tokens):
+                complete = 0
+            if lt is not None and lt.ttype == TokenType.LACUNA and not first.space_before:
+                complete = 0
+            if rt is not None and rt.ttype == TokenType.LACUNA and not rt.space_before:
+                complete = 0
+        yield UnitProjection(seq, u, previous[seq], following[seq], header,
+                             bool(complete), any(t.restored for t in u.tokens))
+
+
 class Tokenizer:
     def __init__(self, db: Optional[SignDB] = None, *, legacy_aliases: bool = False,
                  space_separates_words: bool = True,
@@ -551,6 +604,9 @@ class Tokenizer:
                     elif (u.left in ("divisore", "line_start")) and (u.right in ("divisore", "line_end")) \
                             and ("divisore" in (u.left, u.right)):
                         u.utype, u.isolation = UnitType.ISOLATED, "soft"
+            # The following single may have become a sigla or isolated sign.
+            for left, right in pairwise(units):
+                left.right = right.utype.value
             lines.append(units)
         return lines
 

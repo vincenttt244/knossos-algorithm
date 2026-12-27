@@ -17,8 +17,10 @@ try:
     import networkx as nx
 except ImportError:  # ripiego in Python puro
     nx = None
-from .common import AlgorithmResult, FRACTION_TABLE, _fs, _load, ev
-from .ml_signtype import _parse_qty_ml
+from .common import AlgorithmResult, FRACTION_TABLE, _fs, ev
+from dataclasses import dataclass
+from knossos_contracts import QuantityObservation, decode_quantity, quantity_evidence
+from .common import CorpusReadView, analysis_scope, read_view
 
 
 # =============================================================================
@@ -60,6 +62,8 @@ def _brandes(adj: Dict[str, List[str]], normalized: bool = True) -> Dict[str, fl
 
 
 def _qval(sd: SignDB, sign_ids: str, table) -> Optional[Fraction]:
+    if not sign_ids.strip():
+        return None
     tot = Fraction(0)
     for sid in sign_ids.split():
         e = sd.by_id.get(sid)
@@ -72,48 +76,73 @@ def _qval(sd: SignDB, sign_ids: str, table) -> Optional[Fraction]:
             if item is None:
                 return None
             tot += item[0]
+        else:
+            return None
     return tot
 
 
-def build_administrative_network(db: Database, *, weight_mode: str = "frequenza", include_synthetic: bool = False,
-                                 top: int = 10, hub_percentile: float = 90.0, force_pure: bool = False,
-                                 include_graph: bool = True) -> AlgorithmResult:
-    """Algoritmo 3. Archi: luogo -> [marcatore isolato] -> soggetto(destinatario) -> merce. Il marcatore e' il segno
-    isolato tra divisori (strict) nell'intestazione. Betweenness NON pesata (i pesi non sono distanze)."""
-    if weight_mode not in ("frequenza", "quantita"):
-        raise ValueError("weight_mode in {frequenza, quantita}")
-    ct = CorpusTools(db)
+@dataclass(frozen=True)
+class GraphProjection:
+    nodes: dict[str, dict]
+    edges: dict[tuple[str, str], dict]
+    unvalued: int
+
+
+def project_graph(view: CorpusReadView, ct: CorpusTools) -> GraphProjection:
     sd = ct.sd
-    tabs, units, _ = _load(db, include_synthetic)
+    tabs, units = view.tablets, view.units
     op_ids = {" ".join(v["ids"]) for v in sd.operators.values()}
     nodes: Dict[str, dict] = {}
     edges: Dict[Tuple[str, str], dict] = {}
 
-    def node(nid: str, typ: str, label: str, **flags):
-        d = nodes.setdefault(nid, {"id": nid, "type": typ, "label": label, "n_tavolette": 0, "flags": {}})
-        d["flags"].update({k: True for k, v in flags.items() if v})
-        return d
+    memberships = defaultdict(set)
 
-    def edge(a: str, b: str, qty: Optional[Fraction] = None):
-        e = edges.setdefault((a, b), {"source": a, "target": b, "freq": 0, "qty": Fraction(0)})
+    def node(nid: str, typ: str, label: str, **flags):
+        d = nodes.setdefault(nid, {"id": nid, "type": typ, "label": label, "occurrences": 0, "flags": {}})
+        memberships[nid].add(tid)
+        d["n_tavolette"] = len(memberships[nid])
+        d["occurrences"] += 1
+        d["flags"].update({k: True for k, v in flags.items() if v})
+
+    def edge(a, b, unit, *, quantity=None, value=None, marker=None, commodity=None):
+        e = edges.setdefault((a, b), {"source": a, "target": b, "freq": 0, "qty": None,
+                                      "known_sum": None, "valued": 0, "observations": []})
         e["freq"] += 1
-        if qty is not None:
-            e["qty"] += qty
+        observation = {"tablet_id": tid, "provenance": tab["provenance"], "seq": unit["seq"],
+                       "line": unit["line"], "sign_ids": unit["sign_ids"], "site": site,
+                       "marker_seq": marker, "commodity_seq": commodity}
+        e["observations"].append(observation)
+        if quantity is None:
+            e["quantity_status"] = "not_applicable"
+            return
+        observation.update(quantity_seq=quantity["seq"], amount=_fs(value),
+                           reading=quantity_evidence(quantity["translit"]))
+        if value is not None:
+            e["valued"] += 1
+            e["known_sum"] = value if e["known_sum"] is None else e["known_sum"] + value
+        complete = e["valued"] == e["freq"]
+        e["qty"] = e["known_sum"] if complete else None
+        if complete:
+            e["quantity_status"] = "known" if e["qty"] else "zero"
+        elif e["valued"] or observation["reading"]["status"] == "partial" or e.get("quantity_status") == "partial":
+            e["quantity_status"] = "partial"
+        else:
+            e["quantity_status"] = "unvalued"
 
     unval_q = 0
     for tid, tab in tabs.items():
         us = [u for u in units.get(tid, []) if u["utype"] != "divisore"]
         site = tab["site"] or "?"
         L = f"luogo:{site}"
-        node(L, "luogo", site)["n_tavolette"] += 1
+        node(L, "luogo", site)
         markers = [u for u in us if u["utype"] == "segno_isolato" and u["isolation"] == "strict" and u["in_header"]]
         mnodes = []
         for m in markers:
             mid = f"marcatore:{m['sign_ids']}"
             node(mid, "marcatore_isolato", m["translit"], contiene_A346=("A346" in m["sign_ids"].split()),
-                 contiene_AB118=("AB118" in m["sign_ids"].split()))["n_tavolette"] += 1
-            mnodes.append(mid)
-            edge(L, mid)
+                 contiene_AB118=("AB118" in m["sign_ids"].split()))
+            mnodes.append((mid, m["seq"]))
+            edge(L, mid, m)
         cur: List[dict] = []
         for u in us:
             cur.append(u)
@@ -131,18 +160,35 @@ def build_administrative_network(db: Database, *, weight_mode: str = "frequenza"
                 unval_q += 1
             for s in subj:
                 sid = f"soggetto:{s['translit']}"
-                node(sid, "soggetto", s["translit"], contiene_AB118=("AB118" in s["sign_ids"].split()))["n_tavolette"] += 1
-                for src in (mnodes or [L]):
-                    edge(src, sid)
+                node(sid, "soggetto", s["translit"], contiene_AB118=("AB118" in s["sign_ids"].split()))
+                for src, marker in (mnodes or [(L, None)]):
+                    edge(src, sid, s, marker=marker)
                 if logo is not None:
                     gid = f"merce:{logo['sign_ids']}"
-                    node(gid, "merce", ct.label(logo["sign_ids"].split()[0]))["n_tavolette"] += 1
-                    edge(sid, gid, q)
+                    node(gid, "merce", ct.label(logo["sign_ids"].split()[0]))
+                    edge(sid, gid, s, quantity=u, value=q, commodity=logo["seq"])
             cur = []
 
+    return GraphProjection(nodes, edges, unval_q)
+
+
+def build_administrative_network(db: Database, *, weight_mode: str = "frequenza", include_synthetic: bool = False,
+                                 top: int = 10, hub_percentile: float = 90.0, force_pure: bool = False,
+                                 include_graph: bool = True) -> AlgorithmResult:
+    """Algoritmo 3. Archi: luogo -> [marcatore isolato] -> soggetto(destinatario) -> merce. Il marcatore e' il segno
+    isolato tra divisori (strict) nell'intestazione. Betweenness NON pesata (i pesi non sono distanze)."""
+    if weight_mode not in ("frequenza", "quantita"):
+        raise ValueError("weight_mode in {frequenza, quantita}")
+    view = read_view(db, analysis_scope(include_synthetic))
+    graph = project_graph(view, CorpusTools(db))
+    tabs = view.tablets
+    nodes, edges, unval_q = graph.nodes, graph.edges, graph.unvalued
     # ---- grafo e metriche
+    def uses_amount(e):
+        return weight_mode == "quantita" and e["known_sum"] is not None and e["known_sum"] > 0
+
     def w(e):
-        return float(e["qty"]) if (weight_mode == "quantita" and nodes[e["source"]]["type"] == "soggetto" and e["qty"] > 0) else float(e["freq"])
+        return float(e["known_sum"] if uses_amount(e) else e["freq"])
 
     adj = {n: [] for n in nodes}
     for (a, b) in edges:
@@ -153,7 +199,7 @@ def build_administrative_network(db: Database, *, weight_mode: str = "frequenza"
         for n, d in nodes.items():
             G.add_node(n, type=d["type"])
         for (a, b), e in edges.items():
-            G.add_edge(a, b, weight=w(e), freq=e["freq"], qty=float(e["qty"]))
+            G.add_edge(a, b, weight=w(e), freq=e["freq"], qty=e["qty"])
         btw = nx.betweenness_centrality(G, normalized=True)          # weight=None: archi non pesati
         indeg, outdeg = dict(G.in_degree()), dict(G.out_degree())
     else:
@@ -194,8 +240,10 @@ def build_administrative_network(db: Database, *, weight_mode: str = "frequenza"
            "test_hub": hubs}
     if include_graph:
         res["grafo"] = {"nodes": [{**d, "flags": sorted(d["flags"])} for d in nodes.values()],
-                        "edges": [{"source": a, "target": b, "weight": w(e), "freq": e["freq"], "qty": _fs(e["qty"])}
-                                  for (a, b), e in edges.items()]}
+                        "edges": [{**e, "weight": w(e), "qty": _fs(e["qty"]),
+                                   "known_sum": _fs(e["known_sum"]),
+                                   "weight_basis": "known_sum" if uses_amount(e) else "frequency"}
+                                  for e in edges.values()]}
     avvisi = []
     if unval_q:
         avvisi.append(f"{unval_q} quantita' con frazioni non valorizzate: peso 'quantita' non calcolabile per quegli archi.")
@@ -244,14 +292,14 @@ def _median_fraction(vals: List[Fraction]) -> Optional[Fraction]:
 def _following_quantity(units_sorted: List[dict], idx: int):
     """(quantita' Fraction|None, non_valorizzata, lacuna_dopo) per l'unita'
     in posizione idx: prima unita' non-divisore che segue. Se e' una
-    quantita', valore con _parse_qty_ml (testa prima di '('; '(+N frazioni
+    quantita', valore con decode_quantity (testa prima di '('; '(+N frazioni
     non valorizzate)' => non valorizzata, valore parziale non sommabile);
     se e' una lacuna, la quantita' puo' essere perduta o troncata."""
     for v in units_sorted[idx + 1:]:
         if v["utype"] == "divisore":
             continue
         if v["utype"] == "quantita":
-            val, unv = _parse_qty_ml(v.get("translit"))
+            val, unv = decode_quantity(v.get("translit"))
             return val, unv, False
         if v["utype"] == "lacuna":
             return None, False, True
@@ -259,26 +307,19 @@ def _following_quantity(units_sorted: List[dict], idx: int):
     return None, False, False
 
 
-def site_commodity_network(db: Database, *, include_synthetic: bool = False,
-                           top: int = 200) -> AlgorithmResult:
-    """Algoritmo 15 (nuovo 2026-12-10). Rete siti-merci.
+@dataclass(frozen=True)
+class SiteAggregation:
+    groups: dict[tuple[str, str], dict]
+    sites: dict[str, dict]
+    logograms: int
+    observations: tuple[QuantityObservation, ...]
 
-    Metodo: per ogni unita' logogramma con glossa verificata (GRA/VIN/VIR/
-    OLIV/OLE) si registra il sito della tavoletta e la quantita' che segue
-    immediatamente il logogramma (prima unita' non-divisore dopo di esso).
-    Somma e mediana sono calcolate SOLO sulle quantita' valorizzate (senza
-    frazioni non valorizzate, cioe' translit senza '(+N frazioni non
-    valorizzate)'); le quantita' con frazioni non valorizzate sono contate
-    a parte e mai sommate; le quantita' assenti e le lacune subito dopo il
-    logogramma sono contate a parte. 'Tavolette con ku-ro' = tavolette del
-    gruppo che contengono almeno un'unita' parola 'ku-ro' (e, separatamente,
-    'po-to-ku-ro'). Livello (a) per i conteggi; livello (b) per ogni
-    interpretazione funzionale (es. 'sito specializzato in una merce'):
-    i conteggi non provano una funzione amministrativa.
-    """
-    tabs, units, _ = _load(db, include_synthetic)
+
+def aggregate_sites(view: CorpusReadView) -> SiteAggregation:
+    tabs, units = view.tablets, view.units
     agg: Dict[Tuple[str, str], dict] = {}
     per_site: Dict[str, dict] = {}
+    observations = []
     n_logo = 0
     for tid, tab in tabs.items():
         site = tab.get("site") or "?"
@@ -312,14 +353,48 @@ def site_commodity_network(db: Database, *, include_synthetic: bool = False,
             if has_ptkuro:
                 row["tavolette_con_po_to_ku_ro"].add(tid)
             val, unv, lac = _following_quantity(us, i)
+            reason = ("damaged" if lac else "unvalued" if unv else
+                      "missing" if val is None else "included")
+            head = None if unv and not val else val
+            row.setdefault("observations", []).append({
+                "tablet_id": tid, "provenance": tab["provenance"], "seq": u["seq"],
+                "line": u["line"], "sign_ids": u["sign_ids"], "reason": reason,
+                "value": None if unv else _fs(val), "numeric_head": _fs(head)})
+            observations.append(QuantityObservation(
+                tid, u["seq"], u["line"], None, gloss, None if unv else val, reason,
+                ("unvalued_fraction",) if unv else (), numeric_head=head))
             if lac:
                 row["n_lacuna_dopo_logogramma"] += 1
-            elif val is None:
-                row["n_quantita_assente"] += 1
             elif unv:
                 row["n_quantita_non_valorizzate"] += 1
+            elif val is None:
+                row["n_quantita_assente"] += 1
             else:
                 row["quantita_valorizzate"].append(val)
+    return SiteAggregation(agg, per_site, n_logo, tuple(observations))
+
+
+def site_commodity_network(db: Database, *, include_synthetic: bool = False,
+                           top: int = 200) -> AlgorithmResult:
+    """Algoritmo 15 (nuovo 2026-12-10). Rete siti-merci.
+
+    Metodo: per ogni unita' logogramma con glossa verificata (GRA/VIN/VIR/
+    OLIV/OLE) si registra il sito della tavoletta e la quantita' che segue
+    immediatamente il logogramma (prima unita' non-divisore dopo di esso).
+    Somma e mediana sono calcolate SOLO sulle quantita' valorizzate (senza
+    frazioni non valorizzate, cioe' translit senza '(+N frazioni non
+    valorizzate)'); le quantita' con frazioni non valorizzate sono contate
+    a parte e mai sommate; le quantita' assenti e le lacune subito dopo il
+    logogramma sono contate a parte. 'Tavolette con ku-ro' = tavolette del
+    gruppo che contengono almeno un'unita' parola 'ku-ro' (e, separatamente,
+    'po-to-ku-ro'). Livello (a) per i conteggi; livello (b) per ogni
+    interpretazione funzionale (es. 'sito specializzato in una merce'):
+    i conteggi non provano una funzione amministrativa.
+    """
+    view = read_view(db, analysis_scope(include_synthetic))
+    tabs = view.tablets
+    summary = aggregate_sites(view)
+    agg, per_site, n_logo = summary.groups, summary.sites, summary.logograms
     out = []
     for (site, gloss), row in sorted(agg.items(), key=lambda kv: (-len(kv[1]["tavolette"]), kv[0][0], kv[0][1])):
         vals = row["quantita_valorizzate"]
@@ -327,6 +402,8 @@ def site_commodity_network(db: Database, *, include_synthetic: bool = False,
         out.append({"sito": site, "glossa": gloss, "tavolette": len(row["tavolette"]),
                     "unita_logogramma": row["unita_logogramma"],
                     "quantita_valorizzate_n": len(vals),
+                    "quantita_completa": len(vals) == row["unita_logogramma"],
+                    "osservazioni": row["observations"],
                     "quantita_totale": _fs(tot), "quantita_mediana": _fs(_median_fraction(vals)),
                     "quantita_minima": _fs(min(vals)) if vals else None,
                     "quantita_massima": _fs(max(vals)) if vals else None,
@@ -350,7 +427,7 @@ def site_commodity_network(db: Database, *, include_synthetic: bool = False,
                                                              for g in VERIFIED_LOGOGRAM_GLOSSES},
                      "unita_logogramma_totali": sum(srow["unita_logogramma"].values())})
     avvisi = []
-    if any(r["quantita_non_valorizzate_n"] for r in out):
+    if any(r["n_quantita_non_valorizzate"] for r in agg.values()):
         avvisi.append("Alcune quantita' hanno frazioni non valorizzate e sono escluse da somma e mediana: "
                       "i totali sono parziali per difetto, mai stimati.")
     return AlgorithmResult("site_commodity_network",

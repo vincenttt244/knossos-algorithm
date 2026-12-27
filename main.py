@@ -78,7 +78,6 @@ DB_PATH = os.environ.get("LINEARA_DB", "corpus.db")          # su Vercel Databas
 logger = logging.getLogger(__name__)
 ALLOWED_HOSTS = {"lineara.xyz", "www.lineara.xyz", "raw.githubusercontent.com", "github.com",
                  "mwenge.github.io", "www.people.ku.edu", "people.ku.edu"}
-MIN_REAL_FOR_FREQUENCY = 100     # sotto questa soglia la frequenza di corpus NON e' usata come premessa
 MAX_API_TEXT_BYTES = 256 * 1024  # coerente con knossos import: 256 KB
 MAX_API_TEXT_LINES = 500         # coerente con knossos import: 500 righe
 
@@ -119,18 +118,6 @@ def _check_url(url: str) -> None:
         return
     if u.scheme != "https" or (u.hostname or "") not in ALLOWED_HOSTS:
         raise ValueError(f"URL non consentito ({u.hostname}). Host ammessi: {sorted(ALLOWED_HOSTS)}")
-
-
-def _corpus_frequency(S: State) -> Tuple[Optional[Dict[str, int]], Optional[int]]:
-    if S.db.stats()["tavolette_reali"] < MIN_REAL_FOR_FREQUENCY:
-        return None, None
-    # 2026-12-11 punto 4: placeholder parametrico, mai interpolazione di stringa in SQL.
-    rows = S.db.con.execute(
-        "SELECT t.sign_id, COUNT(*) n FROM tokens t JOIN tablets b ON b.id=t.tablet_id "
-        "WHERE b.provenance != ? AND t.sign_id IS NOT NULL GROUP BY t.sign_id",
-        (PROV_SYNTHETIC,)).fetchall()
-    freq = {r["sign_id"]: r["n"] for r in rows}
-    return freq, sum(freq.values())
 
 
 # ------------------------------------------------------------------ handler
@@ -209,9 +196,7 @@ def h_analyze(S: State, payload: Dict[str, Any]) -> dict:
     ctx = payload.get("context_subtotals") or {}
     if not isinstance(ctx, dict):
         raise ValueError("context_subtotals deve essere un oggetto {etichetta: valore}")
-    freq, total = _corpus_frequency(S)
-    an = Analyzer(Tokenizer(legacy_aliases=bool(payload.get("legacy_aliases"))),
-                  corpus_frequency=freq, corpus_total_tokens=total)
+    an = Analyzer(Tokenizer(legacy_aliases=bool(payload.get("legacy_aliases"))))
     res = an.analyze(text, tid, mode=mode, context_subtotals=ctx)
     out = json.loads(res.to_json())
     out["report_testuale"] = res.report()
@@ -690,14 +675,29 @@ def create_app(db_path: str = DB_PATH):
     from fastapi.responses import FileResponse, JSONResponse, Response
     from fastapi.staticfiles import StaticFiles
 
-    S = State(db_path)
+    # ASGI import and schema inspection must not open or bootstrap a corpus.
+    from threading import Lock
+
+    class LazyState:
+        instance = None
+        lock = Lock()
+
+        def __getattr__(self, name):
+            with self.lock:
+                if self.instance is None:
+                    self.instance = State(db_path)
+                return getattr(self.instance, name)
+
+    S = LazyState()
 
     @asynccontextmanager
     async def lifespan(_app):
         try:
             yield
         finally:
-            S.db.con.close()
+            if S.instance is not None:
+                S.instance.db.con.close()
+                S.instance = None
 
     app = FastAPI(lifespan=lifespan, title="Piattaforma epigrafica Lineare A", version="0.1.0",
                   description="Esplora e verifica ipotesi su 1.712 tavolette in Lineare A: motore deterministico a regole (nessun LLM). Dati, calcoli e ipotesi separati ed etichettati (a)/(b)/(c); nessuna traduzione inventata.")
@@ -963,7 +963,19 @@ def _selftest() -> int:
         check("tavoletta inesistente -> KeyError", False)
     except KeyError:
         check("tavoletta inesistente -> KeyError", True)
-    a = h_analyze(S, {"tablet_id": "HT13"})
+    # The single-tablet analysis does not consume corpus-wide statistics.
+    queries: list[str] = []
+    S.db.con.set_trace_callback(queries.append)
+    try:
+        a = h_analyze(S, {"tablet_id": "HT13"})
+        tablet_queries = queries[:]
+        queries.clear()
+        h_analyze(S, {"text": "ku-ro 5", "mode": "translit"})
+    finally:
+        S.db.con.set_trace_callback(None)
+    check("analisi locale: un lookup per tavoletta, nessuna query per testo fornito",
+          len(tablet_queries) == 1 and "FROM tablets WHERE id=" in tablet_queries[0]
+          and not queries, str((tablet_queries, queries)))
     check("analisi HT13 reale: ku-ro 130½ vs somma 131 -> 'discrepante' (come segnalano le fonti)",
           a["calcoli_deterministici"] and a["calcoli_deterministici"][0]["esito"] == "discrepante"
           and a["calcoli_deterministici"][0]["somma_calcolata"] == "131", str(a["calcoli_deterministici"]))

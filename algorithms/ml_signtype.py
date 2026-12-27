@@ -2,6 +2,10 @@
 from __future__ import annotations
 
 import json
+import hashlib
+from copy import deepcopy
+from functools import lru_cache
+from knossos_contracts import decode_quantity, quantity_evidence
 import math
 import re
 from collections import Counter
@@ -78,15 +82,83 @@ SIGN_TYPE_CLASSES = ["frazione", "lacuna", "logogramma", "numero", "sillabogramm
 _SIGN_TYPE_MODEL: Optional[dict] = None
 
 
+MODEL_SHA256 = "e1523d4aaba6d5c51a961f69ba66fc41fdab33abaecdade553825e04b39a3bc7"
+FEATURES_V4 = frozenset("""
+    prev_utype next_utype prev_content next_content line_b in_header unit_len_b
+    pos_in_unit_b is_first is_last site qty_next_b has_kuro kuro_total_b
+    n_logo_other_b n_units_b face context lunga n_words_b cooc_line_n_b
+    cooc_line_top cooc_tab_top cooc_tab_n_b ng_prev ng_next ng_pair dist_pos_tab_b
+    dist_line_rel_b dist_site_logo_rate_b
+""".split())
+
+
+def validate_model(model):
+    """Check the exported categorical NB tables before inference."""
+    try:
+        classes = ["logogramma", "sillabogramma"]
+        meta = model["meta"]
+        sizes = model["nclass"]
+        priors = model["prior"]
+        if (model["classes"] != classes or meta["classi_modello"] != classes
+                or set(sizes) != set(classes) or set(priors) != set(classes)
+                or any(type(n) is not int or n <= 0 for n in sizes.values())
+                or sum(sizes.values()) != meta["n_righe_allenamento"]):
+            raise ValueError("invalid training class counts")
+        for value in (model["alpha"], model["temperature"], *priors.values()):
+            if type(value) not in (float, int) or not math.isfinite(value) or value <= 0:
+                raise ValueError("invalid prior, smoothing or temperature")
+        if (not math.isclose(sum(priors.values()), 1) or model["alpha"] != meta["alpha"]
+                or model["temperature"] != meta["temperatura"] or not meta["corpus"]
+                or not meta["fonte"] or not meta["temperatura_scelta"]
+                or not meta["accuratezza_held_out"] or not meta["avvertenze"]):
+            raise ValueError("invalid v4 metadata")
+        if set(model["feat_vals"]) != FEATURES_V4:
+            raise ValueError("incompatible feature schema")
+        keys = set()
+        for feature, values in model["feat_vals"].items():
+            if not isinstance(values, list) or not values or len(set(values)) != len(values):
+                raise ValueError("invalid feature vocabulary")
+            totals = Counter()
+            for value in values:
+                key = feature + chr(31) + value
+                keys.add(key)
+                row = model["counts"][key]
+                if not isinstance(row, dict) or set(row) - set(classes) or any(
+                        type(n) is not int or n < 0 for n in row.values()):
+                    raise ValueError("invalid conditional counts")
+                totals.update(row)
+            if totals != sizes:
+                raise ValueError("inconsistent feature totals: " + feature)
+        if keys != set(model["counts"]):
+            raise ValueError("unexpected feature counts")
+    except (KeyError, TypeError, AttributeError, OverflowError) as exc:
+        raise ValueError("invalid sign_type_nb v4 schema") from exc
+
+
+@lru_cache(maxsize=1)
+def _verified_model(raw):
+    if hashlib.sha256(raw).hexdigest() != MODEL_SHA256:
+        raise ValueError("sign_type_nb.json: digest mismatch; restore bundled v4 artifact")
+    model = json.loads(raw)
+    validate_model(model)
+    return model
+
+
+def _model():
+    return _verified_model(SIGN_TYPE_MODEL_PATH.read_bytes())
+
+
 def load_sign_type_model() -> dict:
-    """Carica (con cache) i pesi NB esportati in ml/sign_type_nb.json."""
-    global _SIGN_TYPE_MODEL
-    if _SIGN_TYPE_MODEL is None:
-        if not SIGN_TYPE_MODEL_PATH.exists():
-            raise FileNotFoundError(f"modello tipo-segno assente: {SIGN_TYPE_MODEL_PATH} "
-                                    "(rigenerare con ml/export_sign_type_nb.py)")
-        _SIGN_TYPE_MODEL = json.loads(SIGN_TYPE_MODEL_PATH.read_text(encoding="utf-8"))
-    return _SIGN_TYPE_MODEL
+    return deepcopy(_model())
+
+
+def model_provenance():
+    meta = _model()["meta"]
+    return {"schema": "feat_dist/v4", "sha256": MODEL_SHA256,
+            "features": sorted(FEATURES_V4), "training": meta["corpus"],
+            "training_sha256": None, "rows": meta["n_righe_allenamento"],
+            "source": meta["fonte"], "temperature": meta["temperatura"],
+            "calibration": meta["temperatura_scelta"]}
 
 
 def _bucket_n_ml(n: int, edges: Tuple[int, ...]) -> str:
@@ -96,18 +168,7 @@ def _bucket_n_ml(n: int, edges: Tuple[int, ...]) -> str:
     return f"n>{edges[-1]}"
 
 
-def _parse_qty_ml(translit: Optional[str]) -> Tuple[Optional[Fraction], bool]:
-    """Come ml/context_recognition.py parse_qty: (valore, frazione non valorizzata)."""
-    if translit is None:
-        return None, False
-    unv = "(+" in translit
-    head = translit.split("(")[0].strip()
-    if head in ("", "-"):
-        return None, unv
-    try:
-        return Fraction(head), unv
-    except (ValueError, ZeroDivisionError):
-        return None, unv
+_parse_qty_ml = decode_quantity  # compatibility alias
 
 
 def _bucket_qty_ml(v: Optional[Fraction]) -> str:
@@ -233,12 +294,14 @@ def _ml_stats(db: Database, include_synthetic: bool) -> dict:
     lunga = {tid: sum(1 for u in us if u["utype"] == "parola") >= 5
              for tid, us in units.items()}
     kuro: Dict[str, Optional[Fraction]] = {}
+    kuro_raw = {}
     for tid, us in units.items():
         for i, u in enumerate(us):
             if u["utype"] == "parola" and u["translit"] == "ku-ro":
                 tot = None
                 for v in us[i + 1:]:
                     if v["utype"] == "quantita":
+                        kuro_raw[tid] = v["translit"]
                         tot, _ = _parse_qty_ml(v["translit"])
                         break
                     if v["utype"] != "divisore":
@@ -262,7 +325,7 @@ def _ml_stats(db: Database, include_synthetic: bool) -> dict:
         tab_signs[tid] = cnt
         tab_max_line[tid] = max([u["line"] for u in us], default=1)
     out = {"tabs": tabs, "units": units, "freq": freq, "site_rate": site_rate,
-           "ctx": ctx, "lunga": lunga, "kuro": kuro, "line_signs": line_signs,
+           "ctx": ctx, "lunga": lunga, "kuro": kuro, "kuro_raw": kuro_raw, "line_signs": line_signs,
            "tab_signs": tab_signs, "tab_max_line": tab_max_line}
     cache.clear()
     cache[key] = out
@@ -423,7 +486,7 @@ def _sign_type_result(model: dict, feat: dict, sign_id: Optional[str],
     full = {c: 0.0 for c in SIGN_TYPE_CLASSES}
     for p, c in proba:
         full[c] = round(p, 4)
-    meta = model["meta"]
+    meta = deepcopy(model["meta"])
     return {"predizione_ml": {"tipo": proba[0][1], "probabilita": round(proba[0][0], 4),
                               "probabilita_per_tipo": [{"tipo": c, "probabilita": full[c]}
                                                        for c, _ in sorted(full.items(), key=lambda kv: -kv[1])]},
@@ -475,7 +538,7 @@ def predict_sign_type(db: Database, tablet_id: str, unit_seq: int, sign_index: i
         raise ValueError(f"sign_index={sign_index} fuori intervallo per questa unita' "
                          f"({len(toks)} segni)")
     j = int(sign_index)
-    model = load_sign_type_model()
+    model = _model()
     if u["utype"] == "lacuna":
         # 0 segni: il tipo e' noto per assenza, non va predetto (v3
         # prediceva logogramma p=0,999 su HT13 seq 7: errore corretto qui).
@@ -494,11 +557,16 @@ def predict_sign_type(db: Database, tablet_id: str, unit_seq: int, sign_index: i
                                  origine="deterministica: unita' quantita', tipo "
                                          "dalla categoria del segno, modello non consultato",
                                  proba_override={known: 1.0},
+                                 quantity_evidence=quantity_evidence(u.get("translit")),
                                  tablet_id=tid, unit_seq=int(unit_seq), sign_index=j,
                                  contesto=stats["ctx"][tid], sito=stats["tabs"][tid]["site"],
                                  translit=u.get("translit"), utype=u["utype"])
     feat = _sign_type_features(stats, tid, idx, u, j, toks, cat_by_id)
+    nxt = us[idx + 1] if idx + 1 < len(us) else None
+    raw = nxt["translit"] if nxt and nxt["utype"] == "quantita" else None
     return _sign_type_result(model, feat, toks[j], types[j],
+                             qty_next_evidence=quantity_evidence(raw),
+                             kuro_evidence=quantity_evidence(stats["kuro_raw"].get(tid)),
                              tablet_id=tid, unit_seq=int(unit_seq), sign_index=j,
                              contesto=stats["ctx"][tid], sito=stats["tabs"][tid]["site"],
                              translit=u.get("translit"), utype=u["utype"])
@@ -525,9 +593,13 @@ def predict_sign_type_free(db: Database, *, word: str, position: int = 0, site: 
     if not isinstance(site, str):
         raise ValueError(f"site deve essere una stringa, non {type(site).__name__}")
     site = site.strip().upper()
-    sids = _clean_sids(word)
+    sids = word.split() if isinstance(word, str) else []
+    registry = SignDB.default().by_id
+    for sid in sids:
+        if sid not in registry:
+            raise ValueError(f"sign_id sconosciuto: {sid}; separare gli ID con spazi")
     if not sids:
-        raise ValueError("word vuota: servono sign_id separati da spazi")
+        raise ValueError("word vuota o non valida: servono sign_id separati da spazi")
     if not (0 <= int(position) < len(sids)):
         raise ValueError(f"position={position} fuori intervallo per {len(sids)} segni")
     j = int(position)
@@ -557,8 +629,9 @@ def predict_sign_type_free(db: Database, *, word: str, position: int = 0, site: 
             "ng_prev": ng_prev, "ng_next": ng_next, "ng_pair": f"{ng_prev}|{ng_next}",
             "dist_pos_tab_b": "q4", "dist_line_rel_b": "q4",
             "dist_site_logo_rate_b": _site_rate_bucket_ml(stats["site_rate"].get(site.upper()))}
-    model = load_sign_type_model()
+    model = _model()
     return _sign_type_result(model, feat, sids[j], None,
+                             qty_next_evidence=quantity_evidence(qty_next),
                              modalita="libera", parola=sids, position=j, sito=site.upper(),
                              contesto=context)
 

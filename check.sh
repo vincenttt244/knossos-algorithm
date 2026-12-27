@@ -17,5 +17,6 @@ for m in tokenizer database corpus_tools corpus_parser advanced_algorithms scrap
   "$PY" "$m.py"
 done
 "$PY" main.py --test
+"$PY" -m unittest test_engines
 "$PY" check_all.py "$@"
 echo "check.sh: TUTTO OK"

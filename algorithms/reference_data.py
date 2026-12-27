@@ -2,6 +2,8 @@
 from __future__ import annotations
 
 import json
+import hashlib
+from copy import deepcopy
 from collections import Counter
 from pathlib import Path
 from typing import Dict
@@ -34,7 +36,7 @@ _ALIGNMENT_CACHE: Dict[str, object] = {}
 
 
 def _load_alignment(alignment_path: Optional[Path] = None) -> dict:
-    """Carica cross_corpus_2026-12-10/alignment.json (con cache su mtime).
+    """Carica cross_corpus_2026-12-10/alignment.json (con cache sul digest).
     Il file contiene, per fonte, conteggi aggregati e liste di divergenze
     (solo le tavolette NON identiche e NON assenti); NON contiene il testo
     delle fonti ne' il nostro testo, e NON elenca per tavoletta le
@@ -43,15 +45,118 @@ def _load_alignment(alignment_path: Optional[Path] = None) -> dict:
         Path(__file__).resolve().parent.parent / "cross_corpus_2026-12-10" / "alignment.json")
     if not path.exists():
         raise FileNotFoundError(f"file di allineamento assente: {path}")
-    key = str(path)
-    mtime = path.stat().st_mtime
+    raw = path.read_bytes()
+    key = hashlib.sha256(raw).hexdigest()
+    if alignment_path is None and key != "e0343c93753323b5435233554a9ac78a20d90759826bb1a479947f660d6a324e":
+        raise ValueError("unexpected bundled alignment digest")
     hit = _ALIGNMENT_CACHE.get(key)
-    if hit is not None and hit[0] == mtime:
-        return hit[1]
-    data = json.loads(path.read_text(encoding="utf-8"))
-    _ALIGNMENT_CACHE.clear()
-    _ALIGNMENT_CACHE[key] = (mtime, data)
-    return data
+    if hit is None:
+        hit = json.loads(raw)
+        validate_alignment(hit)
+        _ALIGNMENT_CACHE.clear()
+        _ALIGNMENT_CACHE[key] = hit
+    return deepcopy(hit)
+
+
+def _count(value):
+    return type(value) is int and value >= 0
+
+
+def _valid_counts(counts, total):
+    allowed = {"identical", "absent_in_source", "length_diff", "segmentation_only",
+               "reading_divergence", "not_comparable"}
+    return (isinstance(counts, dict) and not set(counts) - allowed
+            and all(_count(v) for v in counts.values()) and sum(counts.values()) == total)
+
+
+def _percentage(summary, key, numerator, denominator):
+    value = summary.get(key)
+    return (type(value) in (int, float)
+            and value == round(100 * numerator / max(1, denominator), 1))
+
+
+def _identifier(value, *, source_key=False):
+    # Local identity uses database.normalize_key. The edition join in
+    # align.norm_id additionally removes periods (e.g. HT154.).
+    if not isinstance(value, str) or not value.isprintable():
+        raise ValueError("invalid alignment identifier")
+    local = normalize_key(value)
+    joined = local.replace(".", "")
+    if not joined or value != (joined if source_key else local):
+        raise ValueError("invalid alignment identifier")
+    return joined
+
+
+def validate_alignment(data):
+    """Accept the dated legacy outcome file or an explicit v1 projection."""
+    if not isinstance(data, dict) or type(data.get("n_ours")) is not int or data["n_ours"] < 0:
+        raise ValueError("invalid alignment header")
+    if "schema" not in data:
+        if data.get("generated") != "2026-12-10":
+            raise ValueError("unknown legacy alignment edition")
+    elif (not _count(data["schema"]) or data["schema"] != 1 or data.get("normalizer") != "2026-12-10"
+          or not _count(data.get("divergence_cap")) or data["divergence_cap"] != 400 or not data.get("generated")):
+        raise ValueError("unsupported alignment schema or normalizer")
+    local_ids = set()
+    source_only = set()
+    for source in CROSS_SOURCE_SOURCES:
+        summary = data.get(source)
+        rows = data.get(source + "_divergences")
+        if not isinstance(summary, dict) or not isinstance(rows, list):
+            raise ValueError("missing comparison: " + source)
+        total = data["n_ours"]
+        counts = summary.get("counts")
+        if (not _valid_counts(counts, total) or not _count(summary.get("n_compared"))
+                or summary["n_compared"] != total):
+            raise ValueError("inconsistent comparison totals: " + source)
+        absent = counts.get("absent_in_source", 0)
+        present = total - absent
+        records = summary.get("n_source_records")
+        only = summary.get("only_in_source_n")
+        ids = summary.get("only_in_source")
+        if (not _count(records) or not _count(only)
+                or not isinstance(ids, list) or len(ids) != min(40, only)
+                or len({_identifier(i, source_key=True) for i in ids}) != len(ids)):
+            raise ValueError("inconsistent source coverage: " + source)
+        source_only.update(ids)
+        if "n_documents" in summary or "merged_faces" in summary:
+            documents, merged = summary.get("n_documents"), summary.get("merged_faces")
+            # SigLA skips documents without a join key; they can add to
+            # the document count but never to the normalized source count.
+            if not _count(documents) or not _count(merged) or documents < records + merged \
+                    or (merged and not records):
+                raise ValueError("inconsistent document coverage: " + source)
+        identical = counts.get("identical", 0)
+        if (not _percentage(summary, "identical_pct_of_compared", identical, total)
+                or not _percentage(summary, "identical_pct_of_present", identical, present)):
+            raise ValueError("inconsistent percentages: " + source)
+        # Some legacy fixtures omit the entire known-sign breakdown.
+        # When supplied, both fields must cover the same absent tablets.
+        pct = "known_signs_identical_pct_of_present"
+        if "known_signs_counts" in summary or pct in summary:
+            known = summary.get("known_signs_counts")
+            if (not _valid_counts(known, total) or known.get("absent_in_source", 0) != absent
+                    or known.get("identical", 0) < identical
+                    or not _percentage(summary, pct, known.get("identical", 0), present)):
+                raise ValueError("inconsistent known signs: " + source)
+        divergent = {k: v for k, v in counts.items() if k not in ("identical", "absent_in_source")}
+        if (len(rows) != min(400, sum(divergent.values()))
+                or any(not isinstance(r, dict) or not isinstance(r.get("id"), str) or not r["id"].strip()
+                       or not isinstance(r.get("outcome"), str) or r["outcome"] not in divergent
+                       for r in rows)
+                or len({r["id"] for r in rows}) != len(rows)
+                or Counter(r["outcome"] for r in rows) - Counter(divergent)):
+            raise ValueError("inconsistent divergence coverage: " + source)
+        local_ids.update(r["id"] for r in rows)
+        # Each listed join key needs one source record. Each unlisted
+        # present tablet adds at most one (identical or beyond the cap).
+        listed = {_identifier(r["id"]) for r in rows}
+        minimum = max(1 if present else 0, len(listed))
+        maximum = len(listed) + present - len(rows)
+        if not minimum <= records - only <= maximum:
+            raise ValueError("inconsistent matched source records: " + source)
+    if len(local_ids) > data["n_ours"] or source_only.intersection(i.replace(".", "") for i in local_ids):
+        raise ValueError("inconsistent local and source-only identifiers")
 
 
 def cross_source_comparison(db: Optional[Database] = None, *, tablet_id: Optional[str] = None,
@@ -112,7 +217,7 @@ def cross_source_comparison(db: Optional[Database] = None, *, tablet_id: Optiona
                         **ev({"formula": "conteggi per esito dal file di allineamento (denominatore n_confrontate)",
                               "n_confrontate": s["n_confrontate"]}, s["n_confrontate"] or 0,
                              "riepilogo aggregato per fonte; le divergenze mancanti nel file "
-                             "(SigLA: 68) non sono conteggiate due volte, sono assenti dall'elenco")})
+                             f"(SigLA: {summary['sigla']['divergenze_mancanti_nel_file']}) non sono conteggiate due volte, sono assenti dall'elenco")})
         return AlgorithmResult("cross_source_comparison",
                                {"tablet_id": None, "modalita": "riepilogo",
                                 "fonti": list(CROSS_SOURCE_SOURCES)},

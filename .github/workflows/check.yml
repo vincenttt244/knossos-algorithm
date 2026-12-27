@@ -85,6 +85,7 @@ jobs:
           python advanced_algorithms.py
           python scraper.py
           python main.py --test
+          python -m unittest test_engines
       - name: Comando knossos installato
         run: |
           knossos --version
@@ -126,6 +127,7 @@ jobs:
         os: [ubuntu-latest, windows-latest, macos-latest]
     env:
       LINEARA_NO_NETWORK: "0"
+      KNOSSOS_DATA_DIR: ${{ github.workspace }}/.ci-corpus
     steps:
       - uses: actions/checkout@v7
         with:
@@ -144,7 +146,11 @@ jobs:
           knossos check
           knossos gaps HT13
           knossos sources
-      - name: Check completo (522 controlli attesi)
+      - name: Test G1-G9 con snapshot e controlli completi
+        env:
+          KNOSSOS_SNAPSHOT: ${{ github.workspace }}/.ci-corpus/LinearAInscriptions.js
+        run: python -m unittest -v test_engines
+      - name: Check completo del corpus
         run: python check_all.py
       - name: Esecuzione notebook EN/IT
         run: |

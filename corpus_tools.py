@@ -21,6 +21,7 @@ from collections import Counter, defaultdict
 from fractions import Fraction
 from typing import Dict, Iterable, List, Optional, Tuple
 
+from knossos_contracts import CorpusScope
 from database import PROV_SYNTHETIC, Database
 from tokenizer import SignDB, Tokenizer, translit_to_glyphs
 
@@ -102,13 +103,13 @@ class CorpusTools:
         self.sd = signdb or SignDB.default()
 
     # ------------------------------------------------------------ utilita'
-    def _prov_clause(self, include_synthetic: bool, alias: str = "tb") -> Tuple[str, List[str]]:
-        """Clausola di provenienza PARAMETRIZZATA (2026-12-11 punto 4):
-        ritorna (frammento SQL con placeholder '?', args). Mai interpolazione
-        di stringa in SQL, nemmeno per costanti interne."""
-        if include_synthetic:
-            return "", []
-        return f" AND {alias}.provenance != ?", [PROV_SYNTHETIC]
+    @staticmethod
+    def search_scope(include_synthetic):
+        return CorpusScope("search", () if include_synthetic else (PROV_SYNTHETIC,))
+
+    def _prov_clause(self, include_synthetic, alias="tb"):
+        clause, args = self.search_scope(include_synthetic).predicate(alias)
+        return (" AND " + clause if clause else ""), args
 
     def label(self, sign_id: Optional[str], glyph: str = "") -> str:
         if sign_id is None or sign_id == "None":   # "None" letterale: solo DB legacy, vedi database.repair_legacy_none_sign_ids
@@ -154,25 +155,57 @@ class CorpusTools:
     def kwic(self, query: str, *, width: int = 4, include_synthetic: bool = False, limit: int = 1000) -> dict:
         ids, note = self.resolve_sign(query)
         if not ids:
-            return {"query": query, "nota": note, "occorrenze": [], "statistiche": {}, "totale": 0}
+            return self._render_kwic(query, ids, note, (), 0)
+        # Serialize writers on this connection. External commits change
+        # data_version: discard the whole attempt, including its SQL limit.
+        for _ in range(3):
+            with self.db._write_lock:
+                epoch = self.db.snapshot_key()
+                rows = self._matching_tokens(ids, include_synthetic, limit)
+                total = len(rows)
+                if limit >= 0 and total == limit:
+                    clause, args = self._prov_clause(include_synthetic)
+                    marks = ",".join("?" * len(ids))
+                    total = self.db.con.execute(
+                        "SELECT count(*) FROM tokens t "
+                        "JOIN units u ON u.tablet_id=t.tablet_id AND u.seq=t.unit_seq "
+                        "JOIN tablets tb ON tb.id=t.tablet_id "
+                        f"WHERE t.sign_id IN ({marks}) {clause}", ids + args).fetchone()[0]
+                contexts = self._contexts(rows, width, epoch)
+                result = self._render_kwic(query, ids, note, contexts, total)
+                if self.db.snapshot_key() == epoch:
+                    return result
+        raise RuntimeError("Corpus changed repeatedly during KWIC; retry")
+
+    def _matching_tokens(self, ids, include_synthetic, limit):
         ph = ",".join("?" * len(ids))
         prov_sql, prov_args = self._prov_clause(include_synthetic)
-        rows = self.db.con.execute(
+        return self.db.con.execute(
             f"""SELECT t.tablet_id, t.idx, t.line, t.glyph, t.sign_id, t.pos_in_unit, t.unit_len,
                        u.utype, u.isolation, tb.display_id, tb.provenance
                 FROM tokens t JOIN units u ON u.tablet_id=t.tablet_id AND u.seq=t.unit_seq
                 JOIN tablets tb ON tb.id=t.tablet_id
                 WHERE t.sign_id IN ({ph}) {prov_sql}
                 ORDER BY t.tablet_id, t.idx LIMIT ?""", ids + prov_args + [limit]).fetchall()
-        cache: Dict[str, List[dict]] = {}
-        occ, cnt = [], Counter()
+
+    def _contexts(self, rows, width, epoch):
+        # ORDER BY tablet_id, idx makes a single tablet buffer sufficient.
+        previous = None
         for r in rows:
-            toks = cache.setdefault(r["tablet_id"], self.db.tokens(r["tablet_id"]))
-            i = r["idx"]
-            cls = self._position_class(r)
+            if r["tablet_id"] != previous:
+                previous = r["tablet_id"]
+                toks = self.db.tokens(previous)
+            # Avoid a PRAGMA for every tablet: only check early when the
+            # index cannot be read. The final check covers same-size edits.
+            if r["idx"] >= len(toks) and self.db.snapshot_key() != epoch:
+                return
+            yield (r, self._position_class(r), self._ctx(toks, r["idx"], -1, width),
+                   self._ctx(toks, r["idx"], +1, width))
+
+    def _render_kwic(self, query, ids, note, contexts, matched):
+        occ, cnt = [], Counter()
+        for r, cls, left, right in contexts:
             cnt[cls] += 1
-            left = self._ctx(toks, i, -1, width)
-            right = self._ctx(toks, i, +1, width)
             occ.append({"tavoletta": r["display_id"], "tablet_id": r["tablet_id"], "riga": r["line"],
                         "provenienza": r["provenance"],
                         "sinistra": [{"glifo": g, "lettura": l} for g, l in left],
@@ -184,7 +217,12 @@ class CorpusTools:
         warn = None
         if total and total < 30:
             warn = f"Solo {total} occorrenze: le percentuali di posizione non sono statisticamente affidabili."
-        return {"query": query, "sign_ids": ids, "nota": note, "totale": total, "occorrenze": occ,
+        if total < matched:
+            warn = (f"Statistiche e tavolette sul campione restituito ({total}/{matched}). "
+                    + (warn or "")).strip()
+        return {"query": query, "sign_ids": ids, "nota": note, "totale": matched, "occorrenze": occ,
+                "restituite": total, "troncato": total < matched,
+                "base_statistiche": "occorrenze_restituite",
                 "statistiche": stats, "avviso": warn,
                 "tavolette_coinvolte": len({o["tablet_id"] for o in occ})}
 
@@ -244,9 +282,13 @@ class CorpusTools:
         sql = f"""SELECT u.tablet_id, u.sign_ids, u.prev_content, u.next_content, u.in_header, tb.display_id
                   FROM units u JOIN tablets tb ON tb.id=u.tablet_id
                   WHERE u.utype='parola' {'AND u.complete=1 AND u.restored=0' if only_complete else ''}
-                  {prov_sql}"""
+                  {prov_sql} ORDER BY u.tablet_id, u.seq"""
+        return self._lexical_forms(self.db.con.execute(sql, prov_args))
+
+    @staticmethod
+    def _lexical_forms(rows):
         forms: Dict[Tuple[str, ...], dict] = {}
-        for r in self.db.con.execute(sql, prov_args):
+        for r in rows:
             key = tuple(r["sign_ids"].split())
             f = forms.setdefault(key, {"freq": 0, "tablets": set(), "roles": Counter()})
             f["freq"] += 1
@@ -410,13 +452,14 @@ class CorpusTools:
                    include_synthetic: bool = False) -> str:
         buf = io.StringIO()
         if kind == "kwic":
-            res = self.kwic(query, width=width, include_synthetic=include_synthetic)
+            # One ordered, epoch-checked read; SQLite LIMIT -1 is unlimited.
+            res = self.kwic(query, width=width, include_synthetic=include_synthetic, limit=-1)
             w = csv.writer(buf)
-            w.writerow(["tavoletta", "riga", "contesto_sinistro", "segno", "contesto_destro", "posizione", "provenienza"])
+            w.writerow(["tavoletta", "riga", "contesto_sinistro", "segno", "contesto_destro", "posizione", "provenienza", "totale", "troncato"])
             for o in res["occorrenze"]:
                 w.writerow([o["tavoletta"], o["riga"], " ".join(x["lettura"] for x in o["sinistra"]),
                             o["centro"]["lettura"] + " " + o["centro"]["glifo"],
-                            " ".join(x["lettura"] for x in o["destra"]), o["posizione"], o["provenienza"]])
+                            " ".join(x["lettura"] for x in o["destra"]), o["posizione"], o["provenienza"], res["totale"], res["troncato"]])
         else:
             rows = self._unit_rows(tablet_ids or self.db.corpus_ids(include_synthetic))
             w = csv.DictWriter(buf, fieldnames=list(rows[0]) if rows else ["tavoletta"])

@@ -1,3 +1,7 @@
+<!-- coderabbit-ai-generated:v1 -->
+
+<!-- coderabbit-ai-generated-section:v1:9740101cb2dce4b1111645805482767e5d756725b3b280df96e3e9356611603f -->
+
 # Knossos Algorithm — Linear A
 
 **A research platform for studying Linear A tablets from Bronze Age
@@ -51,7 +55,7 @@ researchers stays below.
 | Tools | 21 tools numbered 1–22 (no. 14 removed, never reused) |
 | Academic sources in the platform | 55, with stated limits |
 | General historical context | 26 entries, history only, each with source and level |
-| Tests | `./check.sh` ALL OK, 522 checks, 0 FAIL, 2 stated ambiguities |
+| Tests | [G1–G9 contracts and database refresh](ENGINE_ARCHITECTURE.md); 35 engine tests plus corpus regression checks on the pinned snapshot |
 
 The 3 synthetic test tablets and the 9 unverified seed tablets are
 excluded from real-corpus counts and always labelled.
@@ -105,7 +109,7 @@ historical notes do not mean those files are part of this public copy.
     to repeated expressions, shown sign by sign. They are candidates
     to check by hand, not automatic discoveries: 13 candidates at
     similarity 0.75, against a 2.79 average over 200 sign shuffles
-    at random in the control test.
+    in the historical control. Its applicability to the current run is unverified.
 22. **Context hypotheses for symbols** — where a sign or word appears
     and with what, numbers with their base and chance expectation.
     Only 74 strong patterns over 5,684 eligible comparisons pass the
@@ -223,7 +227,7 @@ From a repository clone, for development:
 python3 -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e ".[notebook]"
 knossos init               # download the declared corpus source locally
-./check.sh                 # expected: ALL OK, 522 checks, 0 FAIL
+KNOSSOS_SNAPSHOT=/path/to/LinearAInscriptions.js ./check.sh  # includes corpus tests
 ```
 
 `corpus.db` is a generated artefact, not a source, and is not
@@ -384,7 +388,7 @@ come calcolati; sotto resta il JSON completo per i ricercatori.
 | Strumenti | 21 strumenti numerati 1–22 (n. 14 rimosso, mai riusato) |
 | Fonti accademiche nella piattaforma | 55, con limiti dichiarati |
 | Contesto storico generale | 26 voci, solo storia, ognuna con fonte e livello |
-| Test | `./check.sh` TUTTO OK, 522 controlli, 0 FAIL, 2 ambigui dichiarati |
+| Test | [Contratti G1–G9 e ricostruzione del database](ENGINE_ARCHITECTURE.md); 35 test dei motori e controlli del corpus sullo snapshot verificato |
 
 Le 3 tavolette di prova sintetiche e le 9 tavolette seed non
 verificate sono escluse dai conteggi del corpus reale e sempre
@@ -440,7 +444,7 @@ facciano parte di questa copia pubblica.
     espressioni ripetute, mostrate segno per segno. Sono candidati da
     verificare a mano, non scoperte automatiche: 13 candidati a
     somiglianza 0,75, contro una media di 2,79 su 200 mescolamenti dei segni a
-    caso nella prova di controllo.
+    caso nel controllo storico. L’applicabilità al calcolo corrente non è verificata.
 22. **Ipotesi sul contesto dei simboli** — dove un segno o una parola
     compare e con cosa, numeri con base e atteso a caso. Solo 74
     pattern forti su 5.684 confronti eleggibili superano il cancello
@@ -563,7 +567,7 @@ Da clone della repository, per sviluppo:
 python3 -m venv .venv && source .venv/bin/activate  # Windows: .venv\Scripts\activate
 pip install -e ".[notebook]"
 knossos init               # scarica localmente la fonte corpus dichiarata
-./check.sh                 # atteso: TUTTO OK, 522 controlli, 0 FAIL
+KNOSSOS_SNAPSHOT=/percorso/LinearAInscriptions.js ./check.sh  # include i test del corpus
 ```
 
 `corpus.db` è un artefatto generato, non una fonte, e non è versionato.
@@ -661,3 +665,5 @@ Contributi benvenuti se rispettano le regole del progetto: numeri con
 denominatore e numerosità, fonti verificabili con DOI o URL, nessuna
 etichetta inventata, risultati negativi documentati, `./check.sh`
 verde. Prima di aprire una proposta sostanziale, leggi `RESEARCH.md`.
+
+<!-- /coderabbit-ai-generated:v1 -->

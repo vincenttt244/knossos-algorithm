@@ -2,6 +2,9 @@
 from __future__ import annotations
 
 import logging
+from types import MappingProxyType
+from functools import cached_property
+from knossos_contracts import CorpusScope
 
 import sqlite3
 from collections import defaultdict
@@ -230,39 +233,52 @@ def _fs(x: Optional[Fraction]) -> Optional[str]:
 
 
 def _db_cache(db, name: str) -> dict:
-    """Cache in memoria per nome, sull'istanza del DB (2026-12-11 punto 1).
-    Via Database._get_cache(): azzerata quando db.revision aumenta.
-    Fallback per oggetti DB senza _get_cache: dict in db.__dict__ (chiave
-    (include_synthetic, revision) dei chiamanti)."""
+    """Use the database generation; adapters without invalidation do not cache."""
     get = getattr(db, "_get_cache", None)
     if callable(get):
         return get(name)
-    return db.__dict__.setdefault("_cache", {}).setdefault(name, {})
+    return {}  # Unknown write semantics: do not retain results.
 
 
-def _load(db: Database, include_synthetic: bool, *, exclude_unverified_seed: bool = False):
-    """Carica (tavolette, unita', token) dal DB. Con cache in memoria sull'istanza
-    del DB (Database._cache, per nome "_load"): la prima chiamata costa ~0,13 s
-    sul corpus completo, le successive con lo stesso contenuto costano ~0 ms.
-    Le tavolette importate dall'utente (testo_incollato) restano separate
-    dal corpus e sono escluse dal caricamento di default, come le fixture.
-    Invalidazione: la cache e' chiave (include_synthetic, db.revision);
-    Database.revision cresce a ogni scrittura (add_tablet / repair), quindi
-    dopo un import la cache viene ricaricata e _get_cache azzera tutto.
-    Le strutture restituite sono CONDIVISE tra chiamate: i chiamanti non devono
-    mutarle (tutti gli algoritmi le leggono soltanto). `tabs` include ora
-    `provenance` (additivo): serve a _ml_stats per derivare i suoi dizionari
-    da qui invece di rieseguire le query (punto 1)."""
-    cache = _db_cache(db, "_load")
-    key = (include_synthetic, exclude_unverified_seed, getattr(db, "revision", 0))
-    hit = cache.get(key)
-    if hit is not None:
-        return hit
-    where, args = ("", []) if include_synthetic else (
-        "WHERE b.provenance NOT IN (?, ?)", [PROV_SYNTHETIC, PROV_PASTED])
-    if exclude_unverified_seed and not include_synthetic:
-        where += " AND b.provenance != ?"
-        args.append(PROV_USER_SEED)
+def analysis_scope(include_synthetic=False, *, site=False):
+    if include_synthetic:
+        return CorpusScope("all")
+    excluded = (PROV_SYNTHETIC, PROV_PASTED)
+    if site:
+        return CorpusScope("site", excluded + (PROV_USER_SEED,))
+    return CorpusScope("analysis", excluded)
+
+
+@dataclass(frozen=True)
+class CorpusReadView:
+    scope: CorpusScope
+    epoch: tuple
+    tablets: MappingProxyType
+    units: MappingProxyType
+    tokens: MappingProxyType
+
+    @cached_property
+    def rows(self):
+        return self.tablets, self.units, self.tokens
+
+
+def read_view(db: Database, scope: CorpusScope) -> CorpusReadView:
+    """Ordered, immutable rows. A write retires the entire local generation."""
+    with db._write_lock:
+        epoch, cache = db.cache_generation("_load")
+        if scope not in cache:
+            view = _read_rows(db, scope, epoch)
+            if db.snapshot_key() != epoch:
+                raise RuntimeError("Corpus changed during read; retry")
+            if len(cache) >= 3:
+                cache.pop(next(iter(cache)))
+            cache[scope] = view
+        return cache[scope]
+
+
+def _read_rows(db, scope, epoch):
+    clause, args = scope.predicate("b")
+    where = "WHERE " + clause if clause else ""
     tabs = {r["id"]: dict(r) for r in db.con.execute(
         f"SELECT b.id,b.site,b.display_id,b.provenance FROM tablets b {where} ORDER BY b.id", args)}
     units: Dict[str, List[dict]] = defaultdict(list)
@@ -271,10 +287,17 @@ def _load(db: Database, include_synthetic: bool, *, exclude_unverified_seed: boo
     toks: Dict[str, List[dict]] = defaultdict(list)
     for r in db.con.execute(f"SELECT t.* FROM tokens t JOIN tablets b ON b.id=t.tablet_id {where} ORDER BY t.tablet_id,t.idx", args):
         toks[r["tablet_id"]].append(dict(r))
-    result = (tabs, units, toks)
-    cache.clear()          # una sola versione per istanza: le vecchie revisioni non servono piu'
-    cache[key] = result
-    return result
+    def freeze(groups):
+        return MappingProxyType({k: tuple(map(MappingProxyType, rows)) for k, rows in groups.items()})
+
+    return CorpusReadView(scope, epoch, MappingProxyType({k: MappingProxyType(v) for k, v in tabs.items()}),
+                          freeze(units), freeze(toks))
+
+
+def _load(db: Database, include_synthetic: bool, *, exclude_unverified_seed: bool = False):
+    """Legacy unpacking adapter; readers must not modify shared rows."""
+    view = read_view(db, analysis_scope(include_synthetic, site=exclude_unverified_seed))
+    return view.rows
 
 
 def _pos_bucket(rank: int, n: int) -> str:

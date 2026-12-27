@@ -31,7 +31,7 @@ import time
 from pathlib import Path
 from typing import Dict, Iterable, List, Optional, Tuple
 
-from tokenizer import Inscription, TokenType, Tokenizer, UnitType
+from tokenizer import Inscription, Tokenizer, project_units
 
 PROV_CORPUS = "corpus_lineara_xyz"
 PROV_SECONDARY = "trascrizione_secondaria"
@@ -123,6 +123,8 @@ def _disk_cache_path(db, name: str, version: str, params) -> Optional[Path]:
     if not raw_path or raw_path == ":memory:" or str(raw_path).startswith("file:"):
         return None
     db_path = Path(raw_path)
+    if db.con.in_transaction or Path(str(db_path) + "-wal").exists():
+        return None  # Main file digest cannot identify uncommitted/WAL pages.
     try:
         key_src = json.dumps(
             {"db_sha256": db_content_fingerprint(db), "version": version,
@@ -151,10 +153,10 @@ def disk_cache_load(db, name: str, version: str, params):
         return None
 
 
-def disk_cache_store(db, name: str, version: str, params, value) -> bool:
+def disk_cache_store(db, name: str, version: str, params, value, *, epoch=None) -> bool:
     """Scrive JSON in modo atomico; un errore di cache non blocca il calcolo."""
     path = _disk_cache_path(db, name, version, params)
-    if path is None:
+    if path is None or (epoch is not None and db.snapshot_key() != epoch):
         return False
     tmp = None
     try:
@@ -237,7 +239,7 @@ class Database:
         self.tk = tokenizer or Tokenizer()
         self.revision = 0          # incrementato a ogni scrittura: invalida le cache in memoria (vedi advanced_algorithms._load)
         self._cache: dict = {}     # cache in memoria, per nome: {"_load": {...}, "_ml_stats": {...}}
-        self._cache_revision: int = 0  # revisione a cui si riferisce _cache; se != revision la cache viene azzerata
+        self._cache_revision = None  # revisione a cui si riferisce _cache; se != revision la cache viene azzerata
         self.bootstrap_report: dict = {"eseguito": False}
         self._write_lock = threading.RLock()  # rende atomici controllo esistenza + scrittura
         self.con = sqlite3.connect(self.path, check_same_thread=False)
@@ -248,14 +250,29 @@ class Database:
         if bootstrap and self.is_empty():
             self.bootstrap(network=network)
 
+    def snapshot_key(self):
+        """Connection-local epoch including writes committed by other connections."""
+        return (self.revision, self.con.total_changes, self.con.in_transaction,
+                self.con.execute("PRAGMA data_version").fetchone()[0])
+
     def _get_cache(self, name: str) -> dict:
         """Cache in memoria per nome (2026-12-11, pulizia ingegneristica punto 1).
         Azzerata quando db.revision aumenta (scrittura/import): la cache non
         puo' mai riferirsi a un contenuto piu' vecchio del DB."""
-        if getattr(self, "_cache_revision", 0) != self.revision:
-            self._cache = {}
-            self._cache_revision = self.revision
-        return self._cache.setdefault(name, {})
+        return self.cache_generation(name)[1]
+
+    def cache_generation(self, name: str):
+        """Acquire one generation and its namespace together."""
+        with self._write_lock:
+            epoch = self.snapshot_key()
+            # ROLLBACK TO does not rewind total_changes or end the outer
+            # transaction. Never retain or reuse any namespace inside it.
+            if self.con.in_transaction:
+                return epoch, {}
+            if self._cache_revision != epoch:
+                self._cache = {}
+                self._cache_revision = epoch
+            return epoch, self._cache.setdefault(name, {})
 
     def init_schema(self) -> None:
         self.con.executescript(SCHEMA)
@@ -388,31 +405,12 @@ class Database:
         return changed
 
     def _store_structure(self, cur, key: str, ins: Inscription):
-        flat = ins.units
-        content_idx = [i for i, u in enumerate(flat) if u.utype != UnitType.DIVIDER]
-        first_q = next((i for i, u in enumerate(flat) if u.utype == UnitType.QUANTITY), len(flat))
-        by_idx = {t.index: t for t in ins.tokens}
-        for seq, u in enumerate(flat):
-            prev = next((flat[j].utype.value for j in reversed(content_idx) if j < seq), "inizio")
-            nxt = next((flat[j].utype.value for j in content_idx if j > seq), "fine")
-            complete = int(u.utype not in (UnitType.UNKNOWN, UnitType.LACUNA))
-            first, last = u.tokens[0], u.tokens[-1]
-            if u.utype == UnitType.WORD:
-                lt, rt = by_idx.get(first.index - 1), by_idx.get(last.index + 1)
-                if any(t.ttype == TokenType.UNKNOWN or t.restored for t in u.tokens):
-                    complete = 0
-                if lt is not None and lt.ttype == TokenType.LACUNA and not first.space_before:
-                    complete = 0
-                if rt is not None and rt.ttype == TokenType.LACUNA and not rt.space_before:
-                    complete = 0
-            cur.execute("INSERT INTO units VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)",
-                        (key, seq, u.line, u.utype.value, u.glyphs, u.translit, " ".join(s for s in u.sign_ids if s is not None),
-                         u.isolation, u.left, u.right, prev, nxt, int(seq < first_q), complete,
-                         int(any(t.restored for t in u.tokens))))
-            for p, t in enumerate(u.tokens):
+        for row in project_units(ins):
+            cur.execute("INSERT INTO units VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", row.storage_row(key))
+            for p, t in enumerate(row.unit.tokens):
                 cur.execute("INSERT INTO tokens VALUES(?,?,?,?,?,?,?,?,?,?,?)",
-                            (key, t.index, t.line, t.glyph, t.sign_id, t.ttype.value, seq, p, len(u.tokens),
-                             int(t.restored), int(t.space_before)))
+                            (key, t.index, t.line, t.glyph, t.sign_id, t.ttype.value,
+                             row.seq, p, len(row.unit.tokens), int(t.restored), int(t.space_before)))
 
     # -------------------------------------------------------------- lettura
     def get_tablet(self, tablet_id: str) -> Optional[dict]:
