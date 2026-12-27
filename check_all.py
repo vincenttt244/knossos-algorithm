@@ -1082,7 +1082,7 @@ def main() -> int:
           and '[project.optional-dependencies]' in _pyproject
           and 'notebook = ["ipython>=8"]' in _pyproject, "")
     _workflow = (BASE / ".github" / "workflows" / "check.yml").read_text(encoding="utf-8")
-    _ci_pairs = re.findall(r'- os: (\\S+)\\s+python-version: "([^"]+)"', _workflow)
+    _ci_pairs = re.findall(r'- os: (\S+)\s+python-version: "([^"]+)"', _workflow)
     check("CI cross-platform ottimizzata: matrice 6 job Ubuntu/Windows/macOS Python 3.10-3.12, rete solo manuale, cache/timeout/concurrency/permessi minimi, azioni v7",
           sorted(_ci_pairs) == [
               ("macos-latest", "3.12"),
